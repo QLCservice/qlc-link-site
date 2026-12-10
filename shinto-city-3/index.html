@@ -329,6 +329,9 @@ div.ftile{border-style:solid;background:#F4F1EA;box-shadow:none;}
 .pt-all:active{background:#F3EEE3;}
 .tiles{flex:0 0 auto;grid-auto-rows:minmax(56px,auto);}
 /* ===== PARTNER END ===== */
+/* ===== POLISH START ===== */
+#qlcTextSizeToggle{position:absolute!important;top:10px!important;right:12px!important;bottom:auto!important;padding:5px 12px!important;font-size:12px!important;font-weight:700!important;transform:none!important;opacity:1!important;pointer-events:auto!important;box-shadow:none!important;background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid #D8BD8A!important;z-index:30!important;}
+/* ===== POLISH END ===== */
 </style>
 
 <div class="qtop">
@@ -374,12 +377,12 @@ div.ftile{border-style:solid;background:#F4F1EA;box-shadow:none;}
   <h2 id="ptH">暮らしを、もっと助けるサービス</h2>
   <p class="pt-lead">家事・パソコン・お出かけまで。QLCがご紹介する専門会社が、お手伝いします。</p>
   <div class="pt-grid">
-    <a class="pt-tile" href="#others"><span class="pt-ic">🧹</span><span class="pt-tt">クリーニング・修理</span></a>
-    <a class="pt-tile" href="#others"><span class="pt-ic">🤝</span><span class="pt-tt">家事・くらし</span></a>
-    <a class="pt-tile" href="#others"><span class="pt-ic">💻</span><span class="pt-tt">パソコン・スマホ</span></a>
-    <a class="pt-tile" href="#others"><span class="pt-ic">🚗</span><span class="pt-tt">お出かけ・お車</span></a>
-    <a class="pt-tile" href="#others"><span class="pt-ic">📦</span><span class="pt-tt">お届け・宅配</span></a>
-    <a class="pt-tile" href="#others"><span class="pt-ic">♻️</span><span class="pt-tt">買取・収納・引越</span></a>
+    <a class="pt-tile" data-i="0" href="#others"><span class="pt-ic">🧹</span><span class="pt-tt">クリーニング・修理</span></a>
+    <a class="pt-tile" data-i="1" href="#others"><span class="pt-ic">🤝</span><span class="pt-tt">家事・くらし</span></a>
+    <a class="pt-tile" data-i="2" href="#others"><span class="pt-ic">💻</span><span class="pt-tt">パソコン・スマホ</span></a>
+    <a class="pt-tile" data-i="3" href="#others"><span class="pt-ic">🚗</span><span class="pt-tt">お出かけ・お車</span></a>
+    <a class="pt-tile" data-i="4" href="#others"><span class="pt-ic">📦</span><span class="pt-tt">お届け・宅配</span></a>
+    <a class="pt-tile" data-i="5" href="#others"><span class="pt-ic">♻️</span><span class="pt-tt">買取・収納・引越</span></a>
   </div>
   <p class="pt-note">※各専門会社へ直接お申込みいただくサービスです（フロントのお取次ぎではありません）。</p>
   <a class="pt-all" href="#others">すべてのサービスを見る ›</a>
@@ -657,6 +660,20 @@ div.ftile{border-style:solid;background:#F4F1EA;box-shadow:none;}
     if (hs === '#others' || /^#p-/.test(hs)) window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', view); view();
+})();
+</script>
+<script>/* POLISH-JS */
+(function(){
+  document.addEventListener('click', function(e){
+    var t = e.target.closest && e.target.closest('.pt-tile'); if (!t) return;
+    var i = parseInt(t.getAttribute('data-i'), 10);
+    setTimeout(function(){
+      var ds = document.querySelectorAll('#others details');
+      if (isNaN(i) || !ds[i]) return;
+      ds[i].open = true;
+      try { ds[i].scrollIntoView({block:'start'}); } catch (x) {}
+    }, 150);
+  });
 })();
 </script>
 </body>
