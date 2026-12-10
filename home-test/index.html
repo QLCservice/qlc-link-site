@@ -293,70 +293,80 @@
   }
 
 /* =====================================================
- * 試作：スマホ型／一覧型を、同じHTMLで切り替える
+ * 試作 v2：スマホ型（全サービスをアイコンのグリッドで見渡す）／一覧型（現行）を、同じHTMLで切り替える
  * <html data-view="simple|list"> を、JSが画面幅（767px以下＝simple）・?view=・sessionStorage で決める。
- * 一覧型＝いまの本番トップそのまま。スマホ型＝カテゴリのボタン→そのカテゴリの一覧。
+ * 一覧型＝いまの本番トップそのまま。スマホ型＝カテゴリ見出し＋3列アイコン。説明は「くわしく」で表示。
+ * よくある質問・お問い合わせは、下から出るシート（dialog）。
  * =====================================================*/
 .proto-ribbon{background:#FFF4B8;border-bottom:1.5px dashed #C9A227;color:#5A4A00;font-size:11px;padding:4px 12px;text-align:center;line-height:1.6;}
-.home-tiles,.back-home{display:none;}
+.mbar{display:none;}
 .vsw{display:inline-block;color:var(--brass-light);font-size:13px;padding:10px 6px;}
 
-html[data-view="simple"] body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;}
-html[data-view="simple"] .proto-ribbon{order:-2;}
-html[data-view="simple"] .quick-nav{order:-1;justify-content:center;padding:10px 12px;}
-html[data-view="simple"] .quick-nav a{display:none;}
-html[data-view="simple"] .quick-nav .brand{border:none;padding:0;font-size:15px;}
-html[data-view="simple"] .hero{order:1;padding:16px 16px 14px;}
-html[data-view="simple"] .hero h1{font-size:18px;line-height:1.55;margin-bottom:0;}
+/* 上のカテゴリのピルは、そのまま使う（押すとその位置へ移動） */
+html[data-view="simple"] .quick-nav{justify-content:flex-start;padding:8px 12px;}
+html[data-view="simple"] .quick-nav a{padding:8px 14px;font-size:13px;}
+html[data-view="simple"] .hero{padding:14px 16px 12px;}
+html[data-view="simple"] .hero h1{font-size:17px;line-height:1.55;margin-bottom:0;}
 html[data-view="simple"] .hero p:not(.hero-note){display:none;}
 html[data-view="simple"] .hero p.hero-note{margin:8px auto 0;font-size:11px;}
 html[data-view="simple"] .nameplate{display:none;}
-html[data-view="simple"] .home-tiles{order:2;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 14px 6px;}
-html[data-view="simple"] .home-tiles .lead{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--navy-deep);padding:0 2px;}
-html[data-view="simple"] .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;text-decoration:none;background:#fff;border:1px solid rgba(17,33,61,.1);border-radius:16px;padding:16px 8px 14px;min-height:112px;color:var(--navy-deep);box-shadow:0 2px 6px rgba(17,33,61,.06);}
-html[data-view="simple"] .tile:active,html[data-view="simple"] .card:active{opacity:.75;transform:scale(.98);}
-html[data-view="simple"] .tile .ic{font-size:30px;line-height:1;}
-html[data-view="simple"] .tile .tt{font-size:14.5px;font-weight:700;line-height:1.45;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;}
-html[data-view="simple"] .tile small{display:block;font-size:12px;font-weight:400;color:#6b7387;margin-top:2px;}
-html[data-view="simple"] .tile.wide{grid-column:1/-1;flex-direction:row;min-height:0;gap:12px;padding:13px 14px;background:var(--navy-deep);color:var(--cream);border:none;}
-html[data-view="simple"] .tile.wide .ic{font-size:26px;}
-html[data-view="simple"] .tile.wide small{color:#C9D1E2;}
-html[data-view="simple"] .tile.wide .tx{text-align:left;}
-html[data-view="simple"] .service-section{display:none;order:3;padding:0 14px 8px;}
-html[data-view="simple"] .service-section.on{display:block;}
-html[data-view="simple"] .back-home{display:flex;align-items:center;gap:6px;position:sticky;top:var(--nav-h,44px);z-index:10;margin:0 -14px;padding:12px 18px;min-height:48px;background:var(--cream);border-bottom:1px solid rgba(201,163,97,.35);color:var(--navy-deep);font-weight:700;font-size:15px;text-decoration:none;}
-html[data-view="simple"] .section-bar:focus{outline:none;}
-html[data-view="simple"] .section-bar{margin:14px 0 12px;font-size:15px;padding:10px 0;}
-html[data-view="simple"] .card-grid{flex-direction:column;gap:8px;}
-html[data-view="simple"] .card{flex:none;display:grid;grid-template-columns:52px 1fr 14px;column-gap:12px;row-gap:2px;align-items:center;border-left-width:1px;border-radius:14px;padding:11px 12px;min-height:64px;}
-html[data-view="simple"] .card:hover{transform:none;box-shadow:none;}
-html[data-view="simple"] .card .icon{grid-row:1/3;font-size:21px;line-height:1.15;text-align:center;background:#F3EEE3;border-radius:12px;padding:8px 2px;overflow:hidden;word-break:break-all;}
-html[data-view="simple"] .card .title{grid-column:2;font-size:15.5px;}
-html[data-view="simple"] .card::after{content:"›";grid-column:3;grid-row:1/3;color:var(--brass);font-size:24px;font-weight:700;align-self:center;}
-html[data-view="simple"] .card .desc{grid-column:2;font-size:13.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-html[data-view="simple"] .soon-badge{top:6px;right:8px;}
-html[data-view="simple"] .intro{order:4;padding:6px 14px 16px;}
-html[data-view="simple"] .terms{order:5;}
-html[data-view="simple"] footer{order:6;margin-top:auto;}
-/* カテゴリを開いているあいだは、トップの案内を隠して一覧に集中させる */
-html[data-view="simple"] body.cat-open .home-tiles,
-html[data-view="simple"] body.cat-open .hero,
-html[data-view="simple"] body.cat-open .intro,
-html[data-view="simple"] body.cat-open .terms{display:none;}
+
+/* 質問・お問い合わせのボタンと、表示の切り替え */
+html[data-view="simple"] .mbar{display:block;padding:12px 14px 0;}
+.mbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.mbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:8px 10px;border:none;border-radius:14px;background:var(--navy-deep);color:var(--cream);font-family:inherit;font-weight:700;font-size:15px;line-height:1.3;cursor:pointer;box-shadow:0 2px 6px rgba(17,33,61,.18);}
+.mbtn:active{opacity:.8;}
+.mbtn .i{font-size:20px;}
+.seg{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;color:#5b6275;}
+.seg button{min-height:40px;padding:6px 14px;border:1px solid rgba(201,163,97,.75);border-radius:20px;background:#fff;color:var(--navy-deep);font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;}
+.seg button[aria-pressed="true"]{background:var(--brass);border-color:var(--brass);}
+
+/* カテゴリ見出し：左に線、淡い帯 */
+html[data-view="simple"] .service-section{padding:0 14px 4px;}
+html[data-view="simple"] .section-bar{margin:16px 0 8px;padding:7px 10px;font-size:14px;text-align:left;letter-spacing:.02em;color:var(--navy-deep);background:rgba(17,33,61,.06);border:none;border-left:4px solid var(--brass);border-radius:0 8px 8px 0;}
+html[data-view="simple"] .section-bar::before,html[data-view="simple"] .section-bar::after{display:none;}
+
+/* アイコンのグリッド（3列。幅359px以下は2列） */
+html[data-view="simple"] .card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+@media (max-width:359px){html[data-view="simple"] .card-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+html[data-view="simple"] .card{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:10px 6px 8px;min-height:98px;background:#fff;border:none;border-radius:12px;box-shadow:0 1px 3px rgba(17,33,61,.09);text-align:center;}
+html[data-view="simple"] .card:hover{transform:none;box-shadow:0 1px 3px rgba(17,33,61,.09);}
+html[data-view="simple"] .card:active{opacity:.7;transform:scale(.98);}
+html[data-view="simple"] .card .icon{width:44px;height:44px;display:grid;place-items:center;font-size:24px;line-height:1;background:#F3EEE3;border-radius:12px;flex-shrink:0;overflow:hidden;}
+html[data-view="simple"] .card .title{font-size:12.5px;font-weight:700;line-height:1.3;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+html[data-view="simple"] .card .desc{display:none;}
+html[data-view="simple"] .soon-badge{top:4px;right:4px;font-size:9px;padding:1px 6px;}
+
+/* 「くわしく」：説明つきの1列 */
+html[data-view="simple"][data-detail="on"] .card-grid{grid-template-columns:1fr;}
+html[data-view="simple"][data-detail="on"] .card{display:grid;grid-template-columns:52px 1fr 14px;column-gap:12px;row-gap:2px;align-items:center;min-height:64px;padding:11px 12px;text-align:left;border-radius:14px;}
+html[data-view="simple"][data-detail="on"] .card .icon{grid-row:1/3;width:auto;height:auto;display:block;font-size:21px;line-height:1.15;text-align:center;padding:8px 2px;word-break:break-all;}
+html[data-view="simple"][data-detail="on"] .card .title{grid-column:2;font-size:15.5px;line-height:1.4;display:block;}
+html[data-view="simple"][data-detail="on"] .card .desc{grid-column:2;display:-webkit-box;font-size:13.5px;line-height:1.5;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+html[data-view="simple"][data-detail="on"] .card::after{content:"›";grid-column:3;grid-row:1/3;color:var(--brass);font-size:24px;font-weight:700;align-self:center;}
+html[data-view="simple"][data-detail="on"] .soon-badge{top:6px;right:8px;}
+
+/* よくある質問・お問い合わせのシート（標準の dialog） */
+dialog.qa-sheet{margin:auto 0 0 0;width:100%;max-width:100%;max-height:88dvh;border:none;border-radius:16px 16px 0 0;padding:0;overflow:hidden;overscroll-behavior:contain;background:var(--cream);}
+dialog.qa-sheet::backdrop{background:rgba(10,20,40,.55);}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 10px 0 16px;background:var(--navy-deep);color:var(--cream);font-weight:700;font-size:14px;}
+.sheet-head button{min-width:64px;min-height:40px;border:1px solid rgba(201,163,97,.6);border-radius:20px;background:transparent;color:var(--cream);font-family:inherit;font-size:14px;cursor:pointer;}
+.sheet-body{max-height:calc(88dvh - 48px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 12px 20px;}
+.sheet-body .intro{max-width:none;padding:0;}
+.sheet-body .qa-widget{min-height:0;box-shadow:none;}
+.sheet-body .qa-log{max-height:none;}
+body:has(dialog.qa-sheet[open]){overflow:hidden;}
 
 @media print{
-  html[data-view="simple"] body{display:block !important;min-height:auto !important;}
-  html[data-view="simple"] .quick-nav a{display:inline-block !important;}
-  html[data-view="simple"] .card-grid{flex-direction:row !important;flex-wrap:wrap !important;}
-  html[data-view="simple"] .card{display:flex !important;flex-direction:column !important;min-height:0 !important;}
-  html[data-view="simple"] .card::after{display:none !important;}
-  html[data-view="simple"] .card .desc{display:block !important;-webkit-line-clamp:unset !important;}
-  html[data-view="simple"] .hero h1{font-size:26px !important;}
-  html[data-view] .home-tiles,html[data-view] .back-home,html[data-view] .vsw,html[data-view] .proto-ribbon{display:none !important;}
-  html[data-view="simple"] .service-section{display:block !important;}
+  html[data-view] .mbar,html[data-view] .vsw,html[data-view] .proto-ribbon,dialog.qa-sheet{display:none !important;}
   html[data-view="simple"] .hero p:not(.hero-note){display:block !important;}
-  html[data-view="simple"] .intro,html[data-view="simple"] .terms{display:block !important;}
-  html[data-view="simple"] body.cat-open .hero{display:block !important;}
+  html[data-view="simple"] .card-grid{display:flex !important;flex-direction:row !important;flex-wrap:wrap !important;}
+  html[data-view="simple"] .card{display:flex !important;flex-direction:column !important;align-items:stretch !important;min-height:0 !important;text-align:left !important;border-left:4px solid var(--brass) !important;}
+  html[data-view="simple"] .card .icon{display:block !important;width:auto !important;height:auto !important;background:none !important;font-size:23px !important;}
+  html[data-view="simple"] .card .title{display:block !important;font-size:14.5px !important;}
+  html[data-view="simple"] .card .desc{display:block !important;-webkit-line-clamp:unset !important;}
+  html[data-view="simple"] .card::after{display:none !important;}
+  html[data-view="simple"] .section-bar{text-align:center !important;color:var(--cream) !important;background:var(--navy-deep) !important;}
 }
 
 </style>
@@ -902,92 +912,108 @@ function backToMain(){
   }, 250);
 }
 
-/* ===== 試作：表示の切り替え（スマホ型 simple／一覧型 list） ===== */
+/* ===== 試作 v2：表示の切り替え（スマホ型 simple／一覧型 list）と、Q&Aシート ===== */
 (function () {
   var root = document.documentElement, body = document.body;
   var mq = window.matchMedia('(max-width: 767px)');
   var q = new URLSearchParams(location.search).get('view');
-  var saved = null;
-  try { saved = sessionStorage.getItem('qlcView'); } catch (e) {}
+  var saved = null, savedDetail = null;
+  try { saved = sessionStorage.getItem('qlcView'); savedDetail = sessionStorage.getItem('qlcDetail'); } catch (e) {}
   var ok = function (v) { return v === 'simple' || v === 'list'; };
   var forced = ok(q) ? q : (ok(saved) ? saved : null);
   var reason = ok(q) ? 'param' : (ok(saved) ? 'manual' : 'auto');
-  var view = null, fromHome = false, lastTile = null;
+  var detail = savedDetail === 'on';
+  var view = null;
 
-  // カテゴリのボタン（スマホ型のホーム）を、いまのデータから作る
-  var tiles = document.getElementById('homeTiles');
-  var html = '<div class="lead">知りたいカテゴリを選んでください</div>';
-  Object.keys(DATA).forEach(function (key) {
-    var g = DATA[key];
-    html += '<a class="tile" href="#' + key + '" data-k="' + key + '"><span class="ic">' + g.icon + '</span><span class="tt">' + g.label + '<small>' + g.items.length + '件</small></span></a>';
-  });
-  html += '<a class="tile wide" href="#qaLog" data-k="qa"><span class="ic">💬</span><span class="tx"><span class="tt">よくある質問・お問い合わせ</span><small>コンシェルジュにたずねる</small></span></a>';
-  tiles.innerHTML = html;
-  tiles.addEventListener('click', function (e) {
-    var a = e.target.closest('a.tile'); if (!a) return;
-    var k = a.getAttribute('data-k');
-    logAccess('click', 'カテゴリ：' + k);
-    if (DATA[k]) { fromHome = true; lastTile = a; } else { fromHome = false; lastTile = null; }
-  });
-
-  // 各カテゴリの先頭に「もどる」を足す
-  Object.keys(DATA).forEach(function (key) {
-    var sec = document.getElementById(key);
-    var b = document.createElement('a');
-    b.className = 'back-home'; b.href = '#'; b.textContent = '← カテゴリにもどる';
-    b.addEventListener('click', function (e) {
-      e.preventDefault();
-      if (fromHome) { fromHome = false; history.back(); }
-      else { history.replaceState(null, '', location.pathname + location.search); route(); }
-    });
-    sec.insertBefore(b, sec.firstChild);
-  });
-
-  function route() {
-    var h = ''; try { h = decodeURIComponent((location.hash || '').slice(1)); } catch (x) {}
-    var open = view === 'simple' && DATA[h] ? h : null;
-    Object.keys(DATA).forEach(function (k) { document.getElementById(k).classList.toggle('on', k === open); });
-    body.classList.toggle('cat-open', !!open);
-    if (open) {
-      // ブラウザ標準のアンカー移動より後に、先頭へ戻して見出しにフォーカス
-      requestAnimationFrame(function () {
-        window.scrollTo(0, 0);
-        var bar = document.getElementById(open).querySelector('.section-bar');
-        bar.setAttribute('tabindex', '-1'); bar.focus({ preventScroll: true });
-      });
-    } else if (lastTile && view === 'simple' && !h) {
-      try { lastTile.focus({ preventScroll: true }); } catch (x) {}
-      lastTile = null;
-    }
+  /* 1) アイコン：スマホ型（アイコン表示）では、先頭の絵文字1つだけにする */
+  var seg = (window.Intl && Intl.Segmenter) ? new Intl.Segmenter('ja', { granularity: 'grapheme' }) : null;
+  function firstChar(s) {
+    if (seg) { var it = seg.segment(s)[Symbol.iterator]().next(); if (it && it.value) return it.value.segment; }
+    return Array.from(s)[0] || s;
   }
-  // 文字拡大の端末でも、戻るバーがヘッダーの下に収まるよう、ヘッダーの実高さを測る
-  function syncNavHeight() { var n = document.querySelector('.quick-nav'); if (n) root.style.setProperty('--nav-h', n.offsetHeight + 'px'); }
-  window.addEventListener('resize', syncNavHeight);
+  var icons = Array.prototype.slice.call(document.querySelectorAll('.card .icon'));
+  icons.forEach(function (el) { el.setAttribute('data-full', el.textContent); });
+  function applyIcons() {
+    var one = view === 'simple' && !detail;
+    icons.forEach(function (el) { var f = el.getAttribute('data-full'); el.textContent = one ? firstChar(f) : f; });
+  }
+
+  /* 2) Q&Aのシート（標準の dialog）。スマホ型のときだけ、Q&Aの枠をシートの中へ移す */
+  var intro = document.querySelector('.intro');
+  var introParent = intro.parentNode, introNext = intro.nextSibling;
+  var sheet = document.createElement('dialog');
+  sheet.className = 'qa-sheet'; sheet.setAttribute('aria-label', 'コンシェルジュ（よくある質問・お問い合わせ）');
+  sheet.innerHTML = '<div class="sheet-head"><span>🛎️ コンシェルジュ</span><button type="button" id="qaClose">閉じる</button></div><div class="sheet-body"></div>';
+  document.body.appendChild(sheet);
+  var sheetBody = sheet.querySelector('.sheet-body');
+  var hasDlg = typeof sheet.showModal === 'function';
+  var opener = null;
+  function openSheet(btn, fn) {
+    if (!hasDlg) { intro.scrollIntoView(); fn(); return; }
+    opener = btn;
+    history.pushState({ qaSheet: true }, '');
+    sheet.showModal();
+    fn();
+    sheetBody.scrollTop = 0;
+  }
+  document.getElementById('qaClose').addEventListener('click', function () { sheet.close(); });
+  sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
+  sheet.addEventListener('close', function () {
+    if (history.state && history.state.qaSheet) history.back();
+    if (opener) { try { opener.focus(); } catch (x) {} }
+  });
+  window.addEventListener('popstate', function () { if (sheet.open) sheet.close(); });
+
+  /* 3) 上のボタン（よくある質問／お問い合わせ）と、表示のしかた（アイコン／くわしく） */
+  var mbar = document.getElementById('mbar');
+  mbar.innerHTML =
+    '<div class="mbtns">' +
+    '<button type="button" class="mbtn" data-q="faq"><span class="i">💬</span>よくある質問</button>' +
+    '<button type="button" class="mbtn" data-q="inq"><span class="i">📩</span>お問い合わせ</button>' +
+    '</div>' +
+    '<div class="seg" role="group" aria-label="表示のしかた"><span>表示：</span>' +
+    '<button type="button" data-d="off" aria-pressed="true">アイコン</button>' +
+    '<button type="button" data-d="on" aria-pressed="false">くわしく</button></div>';
+  mbar.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-q')) {
+      var k = b.getAttribute('data-q');
+      logAccess('click', k === 'faq' ? 'ボタン：よくある質問' : 'ボタン：お問い合わせ');
+      openSheet(b, k === 'faq' ? selectFaqMain : showInquiry);
+    } else if (b.hasAttribute('data-d')) {
+      detail = b.getAttribute('data-d') === 'on';
+      try { sessionStorage.setItem('qlcDetail', detail ? 'on' : 'off'); } catch (x) {}
+      logAccess('click', '表示のしかた：' + (detail ? 'くわしく' : 'アイコン'));
+      apply(false);
+    }
+  });
+
+  /* 4) 表示モードの決定と反映 */
   function label() {
     var s = document.getElementById('vsw');
     s.textContent = view === 'simple' ? '一覧で見る（パソコン向けの表示）' : 'かんたん表示で見る（スマホ向け）';
   }
   function apply(first) {
     var v = forced || (mq.matches ? 'simple' : 'list');
-    var changed = v !== view;
     view = v;
     root.setAttribute('data-view', view);
     root.setAttribute('data-view-reason', reason);
-    syncNavHeight(); label(); route();
+    root.setAttribute('data-detail', detail ? 'on' : 'off');
+    Array.prototype.forEach.call(mbar.querySelectorAll('[data-d]'), function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-d') === 'on') === detail)); });
+    if (view === 'simple' && hasDlg) { if (intro.parentNode !== sheetBody) sheetBody.appendChild(intro); }
+    else { if (sheet.open) sheet.close(); if (intro.parentNode !== introParent) introParent.insertBefore(intro, introNext); }
+    applyIcons(); label();
     if (first) logAccess('pageview', document.title + '｜表示:' + view + '(' + reason + ')');
-    return changed;
   }
   document.getElementById('vsw').addEventListener('click', function (e) {
     e.preventDefault();
     forced = view === 'simple' ? 'list' : 'simple'; reason = 'manual';
     try { sessionStorage.setItem('qlcView', forced); } catch (x) {}
     logAccess('click', '表示切替：' + forced);
-    apply(false);
-    window.scrollTo(0, 0);
+    apply(false); window.scrollTo(0, 0);
   });
   var onMq = function () { if (!forced) apply(false); };
   if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
-  window.addEventListener('hashchange', route);
   apply(true);
 })();
 
