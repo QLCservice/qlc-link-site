@@ -931,6 +931,15 @@ function backToMain(){
     if (seg) { var it = seg.segment(s)[Symbol.iterator]().next(); if (it && it.value) return it.value.segment; }
     return Array.from(s)[0] || s;
   }
+  /* 名称は、語の切れ目（宅配｜クリーニング など）で折り返す */
+  var wseg = (window.Intl && Intl.Segmenter) ? new Intl.Segmenter('ja', { granularity: 'word' }) : null;
+  if (wseg) {
+    Array.prototype.forEach.call(document.querySelectorAll('.card .title'), function (el) {
+      var t = el.textContent, parts = Array.from(wseg.segment(t), function (s) { return s.segment; });
+      el.textContent = '';
+      parts.forEach(function (p, i) { if (i) el.appendChild(document.createElement('wbr')); el.appendChild(document.createTextNode(p)); });
+    });
+  }
   var icons = Array.prototype.slice.call(document.querySelectorAll('.card .icon'));
   icons.forEach(function (el) { el.setAttribute('data-full', el.textContent); });
   function applyIcons() {
@@ -953,9 +962,15 @@ function backToMain(){
     opener = btn;
     history.pushState({ qaSheet: true }, '');
     sheet.showModal();
+    document.getElementById('qaLog').innerHTML = '';   // 前の会話を消して、選んだところから始める
     fn();
     sheetBody.scrollTop = 0;
   }
+  // 新しい回答が出たら、その先頭までスクロールする
+  new MutationObserver(function (muts) {
+    if (!sheet.open) return;
+    muts.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1 && n.scrollIntoView) { try { n.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (x) {} } }); });
+  }).observe(document.getElementById('qaLog'), { childList: true });
   document.getElementById('qaClose').addEventListener('click', function () { sheet.close(); });
   sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
   sheet.addEventListener('close', function () {
