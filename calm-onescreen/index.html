@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1C2B40">
+<title>CALM代官山 新タイプ（案）｜QLC Link</title>
+<style>
+:root{--navy:#1C2B40;--brass:#B79358;--brassl:#D8BD8A;--cream:#F6F2EA;--ink:#33312C;--soft:#6B6760;--red:#B3412E;--clay:#C97B5B;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;background:var(--cream);color:var(--ink);}
+.app{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;}
+.top{background:var(--navy);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 18px 10px;}
+.top .nm{font-weight:700;font-size:17px;}
+.top .sm{font-size:11px;letter-spacing:.18em;color:var(--brassl);margin-top:2px;}
+.ribbon{background:#FFF4B8;border-bottom:1.5px dashed #C9A227;color:#5A4A00;font-size:10.5px;padding:4px 12px;text-align:center;line-height:1.6;}
+.view{display:none;flex:1;padding:14px 16px 20px;flex-direction:column;gap:12px;}
+.view.on{display:flex;}
+a{color:inherit;}
+.new{display:inline-block;font-size:10px;background:var(--clay);color:#fff;border-radius:8px;padding:1px 7px;vertical-align:2px;margin-left:4px;}
+/* お知らせ（いちばん押されている入口を、大きく） */
+.news{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid var(--brassl);border-radius:16px;padding:14px;text-decoration:none;}
+.news .ic{font-size:30px;}
+.news .tt{font-weight:700;font-size:14px;color:var(--navy);}
+.news .ds{font-size:12px;color:var(--soft);line-height:1.6;margin-top:2px;}
+.btn{display:flex;align-items:center;gap:14px;text-decoration:none;border-radius:16px;padding:18px 16px;}
+.btn .ic{font-size:32px;width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none;background:#fff;}
+.btn .tt{display:block;font-weight:700;font-size:19px;line-height:1.35;}
+.btn .ds{display:block;font-size:12px;line-height:1.6;margin-top:3px;}
+.main{background:var(--brass);color:var(--navy);box-shadow:0 3px 10px rgba(183,147,88,.35);}
+.main .ds{color:#4a3a1a;}
+.row2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.sq{background:#fff;border:1px solid #E8E0CE;border-radius:16px;text-decoration:none;color:var(--navy);padding:14px 8px 12px;text-align:center;display:block;}
+.sq .ic{font-size:28px;display:block;margin-bottom:6px;}
+.sq .tt{display:block;font-size:14px;font-weight:700;line-height:1.4;}
+.sq .ds{display:block;font-size:11px;color:var(--soft);margin-top:3px;line-height:1.4;}
+.call{background:var(--navy);color:#fff;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;text-decoration:none;}
+.call .ic{font-size:26px;}
+.call .tt{display:block;font-weight:700;font-size:16px;}
+.call .ds{display:block;font-size:11.5px;color:#CFC8B8;line-height:1.55;margin-top:2px;}
+/* 電話を押したあと */
+.sheet-bg{display:none;position:fixed;inset:0;background:rgba(20,28,40,.55);align-items:flex-end;justify-content:center;z-index:5;}
+.sheet-bg.on{display:flex;}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;}
+.sheet h2{font-size:15px;color:var(--navy);text-align:center;margin-bottom:2px;}
+.opt{display:flex;align-items:center;gap:12px;border-radius:14px;padding:14px;text-decoration:none;font-size:15px;font-weight:700;}
+.opt small{display:block;font-size:11px;font-weight:400;margin-top:2px;line-height:1.5;}
+.opt .ic{font-size:26px;}
+.o1{background:var(--brass);color:var(--navy);}
+.o2{background:var(--navy);color:#fff;}
+.o2 small{color:#CFC8B8;}
+.o3{background:#fff;color:var(--red);border:2px solid var(--red);}
+.o3 small{color:#7a3a2e;}
+.close{text-align:center;font-size:13px;color:var(--soft);text-decoration:none;padding:6px;}
+/* サービス一覧 */
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--navy);font-weight:700;font-size:14px;text-decoration:none;padding:6px 2px;}
+.lead{font-size:14px;font-weight:700;color:var(--navy);}
+.gh{background:var(--navy);color:#fff;border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:700;margin-top:4px;}
+.gh small{display:block;font-size:11px;font-weight:400;color:#CFC8B8;margin-top:2px;line-height:1.5;}
+.list{display:flex;flex-direction:column;gap:8px;}
+.item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #E8E0CE;border-radius:14px;padding:11px 14px;text-decoration:none;color:var(--ink);}
+.item .ic{font-size:24px;width:42px;height:42px;border-radius:12px;background:#F3EEE3;display:flex;align-items:center;justify-content:center;flex:none;}
+.item .tt{font-weight:700;font-size:14.5px;color:var(--navy);line-height:1.4;}
+.item .ds{font-size:11.5px;color:var(--soft);margin-top:2px;line-height:1.5;}
+.item .go{margin-left:auto;color:var(--brass);font-size:20px;font-weight:700;}
+.item.plain{border-style:dashed;}
+details{background:#fff;border:1px solid #E8E0CE;border-radius:14px;}
+details summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px;}
+details summary::-webkit-details-marker{display:none;}
+details summary .ic{font-size:24px;width:42px;height:42px;border-radius:12px;background:#F3EEE3;display:flex;align-items:center;justify-content:center;flex:none;}
+details summary .tt{font-weight:700;font-size:14.5px;color:var(--navy);line-height:1.4;}
+details summary .ds{font-size:11px;color:var(--soft);margin-top:2px;line-height:1.5;}
+details summary .go{margin-left:auto;color:var(--brass);font-size:18px;font-weight:700;}
+details[open] summary .go{transform:rotate(90deg);}
+details .sub{display:flex;flex-direction:column;border-top:1px solid #EFE7D6;}
+details .sub a{display:flex;gap:8px;align-items:center;padding:11px 14px;text-decoration:none;font-size:13.5px;color:var(--navy);border-bottom:1px solid #F3EEE3;}
+details .sub a:last-child{border-bottom:none;}
+details .sub a span{margin-left:auto;color:var(--brass);font-weight:700;}
+
+
+/* 一画面（フロントのサービス一覧） */
+.app{min-height:100vh;min-height:100dvh;}
+#home{gap:8px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));}
+.news{padding:9px 12px;}
+.news .ic{font-size:26px;} .news .tt{display:block;font-size:14.5px;} .news .ds{display:block;font-size:12px;}
+.gl{font-size:13px;font-weight:700;color:var(--navy);padding:2px 2px 0;}
+.gl small{font-weight:400;color:var(--soft);font-size:11px;margin-left:8px;}
+.tiles{flex:1 1 0;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px;}
+.tile{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #E8E0CE;border-radius:14px;padding:8px 10px;text-decoration:none;color:var(--navy);min-height:0;}
+.tile .ic{font-size:26px;width:40px;height:40px;border-radius:11px;background:#F3EEE3;display:flex;align-items:center;justify-content:center;flex:none;}
+.tile .tt{font-size:13px;font-weight:700;line-height:1.4;}
+.tile .tt small{display:block;font-size:10.5px;font-weight:400;color:var(--soft);margin-top:2px;}
+.tile.plain{border-style:dashed;}
+.row2{gap:8px;} .sq{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 6px;}
+.sq .ic{font-size:22px;margin:0;display:inline;} .sq .tt{font-size:13px;display:inline;}
+.call{padding:11px 14px;} .call .ic{font-size:24px;} .call .tt{font-size:15.5px;} .call .ds{font-size:11px;}
+.other{display:flex;align-items:center;gap:12px;background:var(--brass);color:var(--navy);border-radius:16px;padding:13px 14px;text-decoration:none;box-shadow:0 3px 10px rgba(183,147,88,.3);}
+.other .ic{font-size:26px;width:44px;height:44px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;}
+.other .tt{display:block;font-weight:700;font-size:15.5px;line-height:1.35;}
+.other .ds{display:block;font-size:11px;color:#4a3a1a;line-height:1.5;margin-top:2px;}
+.other .go{margin-left:auto;font-size:22px;font-weight:700;}
+</style>
+<script src="/track.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <div class="top"><div class="nm">CALM代官山</div><div class="sm">SERVICE MENU</div></div>
+  <div class="ribbon">🔧 新タイプ（案）の確認用です。本番のページは変わりません。</div>
+
+  <!-- ホーム：一画面 -->
+  <div class="view on" id="home">
+    <a class="news" href="https://qlc-service.com/calm-daikanyama/#p-campaign">
+      <span class="ic">📢</span>
+      <span><span class="tt">お知らせ<span class="new">NEW</span></span><span class="ds">年末年始ハウスクリーニング（お申込 2/12まで）</span></span>
+    </a>
+
+    <div class="gl">フロントで承ります</div>
+    <div class="tiles">
+      <a class="tile" href="https://www.qlc-service.com/calm-daikanyama/laundry.html?back=%2Fcalm-onescreen%2F"><span class="ic">👕</span><span class="tt">衣類をクリーニングに出す</span></a>
+      <a class="tile" href="https://www.qlc-service.com/calm-daikanyama/laundry-storage.html?back=%2Fcalm-onescreen%2F"><span class="ic">🧳</span><span class="tt">衣替えの衣類・寝具を預ける</span></a>
+      <a class="tile" href="https://www.qlc-service.com/calm-daikanyama/delivery.html?back=%2Fcalm-onescreen%2F"><span class="ic">📦</span><span class="tt">荷物を送る</span></a>
+      <a class="tile" href="https://www.qlc-service.com/calm-daikanyama/taxi.html?back=%2Fcalm-onescreen%2F"><span class="ic">🚕</span><span class="tt">タクシーを呼ぶ</span></a>
+      <a class="tile" href="https://www.qlc-service.com/calm-daikanyama/shoeshine.html?back=%2Fcalm-onescreen%2F"><span class="ic">👞</span><span class="tt">靴・鞄を修理に出す</span></a>
+      <a class="tile" href="https://www.qlc-service.com/calm-daikanyama/futon.html?back=%2Fcalm-onescreen%2F"><span class="ic">🛏️</span><span class="tt">布団を借りる・クリーニングに出す</span></a>
+      <a class="tile" href="https://www.qlc-service.com/calm-daikanyama/bulky.html?back=%2Fcalm-onescreen%2F"><span class="ic">🗑️</span><span class="tt">粗大ごみを出す・ごみ券を買う</span></a>
+      <a class="tile" href="https://www.qlc-service.com/calm-daikanyama/copyfax.html?back=%2Fcalm-onescreen%2F"><span class="ic">🖨️</span><span class="tt">コピー・FAXを頼む</span></a>
+      <a class="tile" href="https://www.qlc-service.com/calm-daikanyama/supplies.html?back=%2Fcalm-onescreen%2F"><span class="ic">🧰</span><span class="tt">傘・台車・脚立を借りる</span></a>
+      <div class="tile plain"><span class="ic">🔋</span><span class="tt">自動ドアの電池を買う<small>270円（税込）・フロント販売</small></span></div>
+    </div>
+
+    <div class="row2">
+      <a class="sq" href="https://qlc-service.com/calm-daikanyama/#p-qa"><span class="ic">💬</span><span class="tt">よくある質問を見る</span></a>
+      <a class="sq" href="https://qlc-service.com/calm-daikanyama/#p-contact"><span class="ic">✉️</span><span class="tt">コンシェルジュに相談する</span></a>
+    </div>
+
+    <a class="call" href="tel:0334611001" id="callFront">
+      <span class="ic">📞</span>
+      <span><span class="tt">フロントに電話する</span><span class="ds">03-3461-1001｜月〜土 9:00〜16:30（日曜定休）</span></span>
+    </a>
+
+    <a class="other" href="#others">
+      <span class="ic">🧩</span>
+      <span><span class="tt">ほかのサービスを探す・申し込む</span><span class="ds">家事代行・パソコン・宅配・お出かけなど（事業者へ直接お申込み）</span></span>
+      <span class="go">›</span>
+    </a>
+  </div>
+
+  <!-- サービス一覧：「〜する」の言い方 -->
+  <div class="view" id="others">
+    <a class="back" href="#home">← もどる</a>
+    <p class="lead">ほかのサービス</p>
+
+    <div class="gh">事業者へ直接申し込む<small>提携事業者のサービスです。詳細ページから、各事業者へお申込み・お問い合わせください</small></div>
+    <div class="list">
+      <details>
+        <summary><span class="ic">🧹</span><span><div class="tt">衣類・布団・包丁を手入れに出す／車を洗ってもらう</div><div class="ds">クリーニング・リペア 4件</div></span><span class="go">›</span></summary>
+        <div class="sub">
+          <a href="https://www.qlc-service.com/qlc-link/laundry-delivery.html?back=%2Fcalm-onescreen%2F">衣類・布団を宅配でクリーニングに出す<span>›</span></a>
+          <a href="https://www.qlc-service.com/qlc-link/futon-cleaning.html?back=%2Fcalm-onescreen%2F">布団を宅配でクリーニングに出す<span>›</span></a>
+          <a href="https://www.qlc-service.com/qlc-link/knifesharpening.html?back=%2Fcalm-onescreen%2F">包丁を研いでもらう<span>›</span></a>
+          <a href="https://www.qlc-service.com/qlc-link/carwash.html?back=%2Fcalm-onescreen%2F">車を出張洗車してもらう<span>›</span></a>
+        </div>
+      </details>
+      <details>
+        <summary><span class="ic">🤝</span><span><div class="tt">家事・育児・介護・ペットのお世話を頼む</div><div class="ds">家事・くらしのお手伝い 7件</div></span><span class="go">›</span></summary>
+        <div class="sub">
+          <a href="https://www.qlc-service.com/qlc-link/housekeeping-tokyo.html?back=%2Fcalm-onescreen%2F">家事代行を頼む<span>›</span></a>
+          <a href="https://www.qlc-service.com/qlc-link/housecleaning-tokyo.html?back=%2Fcalm-onescreen%2F">ハウスクリーニングを頼む<span>›</span></a>
+          <a href="https://www.qlc-service.com/qlc-link/chef.html?back=%2Fcalm-onescreen%2F">自宅に料理人を呼ぶ<span>›</span></a>
+          <a href="https://www.qlc-service.com/qlc-link/childcare-tokyo.html?back=%2Fcalm-onescreen%2F">ベビーシッターを頼む<span>›</span></a>
+          <a href="https://www.qlc-service.com/qlc-link/senior-care.html?back=%2Fcalm-onescreen%2F">シニアのケアを相談する<span>›</span></a>
+          <a href="https://www.qlc-service.com/qlc-link/petcare.html?back=%2Fcalm-onescreen%2F">ペットのお世話を頼む<span>›</span></a>
+          <a href="https://www.qlc-service.com/qlc-link/medical-night.html?back=%2Fcalm-onescreen%2F">夜間の急な不調を相談する<span>›</span></a>
+        </div>
+      </details>
+      <details>
+        <summary><span class="ic">💻</span><span><div class="tt">パソコン・スマホの困りごとを相談する</div><div class="ds">3件</div></span><span class="go">›</span></summary>
+        <div class="sub">
+          <a href="https://www.qlc-service.com/qlc-link/pchospital.html?back=%2Fcalm-onescreen%2F">パソコン・ネットの不調を見てもらう<span>›</span></a>
+          <a href="https://www.qlc-service.com/qlc-link/smahospital.html?back=%2Fcalm-onescreen%2F">スマホ・タブレットを修理に出す<span>›</span></a>
+          <a href="https://www.qlc-service.com/qlc-link/digitalhospital.html?back=%2Fcalm-onescreen%2F">住まいのIoT化を相談する<span>›</span></a>
+        </div>
+      </details>
+      <details>
+        <summary><span class="ic">🚗</span><span><div class="tt">ハイヤーを呼ぶ・車を借りる</div><div class="ds">お出かけ・お車 3件</div></span><span class="go">›</span></summary>
+        <div class="sub">
+          <a href="https://www.qlc-service.com/qlc-link/taxi.html?back=%2Fcalm-onescreen%2F">アプリでタクシーを呼ぶ<span>›</span></a>
+          <a href="https://www.qlc-service.com/qlc-link/hirecar.html?back=%2Fcalm-onescreen%2F">ハイヤーを呼ぶ<span>›</span></a>
+          <a href="https://www.qlc-service.com/qlc-link/rentacarcontact.html?back=%2Fcalm-onescreen%2F">レンタカーを借りる<span>›</span></a>
+        </div>
+      </details>
+      <details>
+        <summary><span class="ic">🌷</span><span><div class="tt">水・花・食事・レンタル品を届けてもらう</div><div class="ds">お届け・宅配 5件</div></span><span class="go">›</span></summary>
+        <div class="sub">
+          <a href="https://www.qlc-service.com/qlc-link/water-delivery-kanto.html?back=%2Fcalm-onescreen%2F">お水を宅配してもらう<span>›</span></a>
+          <a href="https://www.qlc-service.com/qlc-link/flower-delivery.html?back=%2Fcalm-onescreen%2F">お花を届けてもらう<span>›</span></a>
+          <a href="https://www.qlc-service.com/qlc-link/food-delivery.html?back=%2Fcalm-onescreen%2F">レストランの食事を届けてもらう<span>›</span></a>
+          <a href="https://www.qlc-service.com/qlc-link/rental.html?back=%2Fcalm-onescreen%2F">ベビー用品・イベント用品を借りる<span>›</span></a>
+          <a href="https://www.qlc-service.com/qlc-link/futon-rental.html?back=%2Fcalm-onescreen%2F">来客用の布団を宅配で借りる<span>›</span></a>
+        </div>
+      </details>
+      <details>
+        <summary><span class="ic">📦</span><span><div class="tt">不用品を売る・片づける・引越しを相談する</div><div class="ds">リサイクル・買取・収納・お引越し 8件</div></span><span class="go">›</span></summary>
+        <div class="sub">
+          <a href="https://www.qlc-service.com/qlc-link/reuse.html?back=%2Fcalm-onescreen%2F">不用品を宅配で売る<span>›</span></a>
+          <a href="https://www.qlc-service.com/qlc-link/book-reuse.html?back=%2Fcalm-onescreen%2F">本・漫画を宅配で売る<span>›</span></a>
+          <a href="https://www.qlc-service.com/qlc-link/organizing-tokyo.html?back=%2Fcalm-onescreen%2F">整理収納・おかたづけを頼む<span>›</span></a>
+          <a href="https://www.qlc-service.com/qlc-link/storage.html?back=%2Fcalm-onescreen%2F">荷物をトランクルームに預ける<span>›</span></a>
+          <a href="https://www.qlc-service.com/qlc-link/lifeorganize.html?back=%2Fcalm-onescreen%2F">くらし全体の整理を相談する<span>›</span></a>
+          <a href="https://www.qlc-service.com/qlc-link/photo-digitize.html?back=%2Fcalm-onescreen%2F">古い写真・ビデオをデータにする<span>›</span></a>
+          <a href="https://www.qlc-service.com/qlc-link/moving.html?back=%2Fcalm-onescreen%2F">引越しを相談する<span>›</span></a>
+          <a href="https://www.qlc-service.com/qlc-link/postcard-print.html?back=%2Fcalm-onescreen%2F">はがき・年賀状を印刷する<span>›</span></a>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<script>
+function show(){var o=(location.hash=='#others');document.getElementById("home").classList.toggle("on",!o);document.getElementById("others").classList.toggle("on",o);window.scrollTo(0,0);}
+window.addEventListener("hashchange",show);show();
+</script>
+</body>
+</html>
