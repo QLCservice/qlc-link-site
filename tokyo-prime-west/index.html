@@ -291,6 +291,28 @@ div.ftile{border-style:dashed;}
 .oback{display:inline-block;margin:10px 0 0;font-weight:700;font-size:14px;color:var(--navy);text-decoration:none;}
 .vb2{display:inline-block;margin-left:6px;font-size:11px;font-weight:400;color:#8a6a2f;font-family:"Noto Sans JP",sans-serif;}
 /* ===== ONESCREEN (CSS) END ===== */
+/* ===== TAP START ===== */
+#home{gap:8px;}
+#home .tile-camp{padding:6px 12px;min-height:0;}
+#home .tile-camp .t-ico{flex:0 0 32px;height:32px;font-size:17px;}
+#home .tile-camp .t-txt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fhead{font-size:13.5px;}
+.fhead .fcap{font-weight:400;font-size:12px;color:#7A5C1E;margin-left:6px;}
+.ftiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+@media (max-width:359px){.ftiles{grid-template-columns:repeat(2,minmax(0,1fr));}}
+a.ftile,div.ftile{position:relative;flex-direction:column;justify-content:center;text-align:center;gap:4px;padding:10px 3px 8px;min-height:104px;border:0;box-shadow:0 2px 5px rgba(0,0,0,.08);transition:transform .1s,background-color .1s;}
+a.ftile::after{content:"›";position:absolute;top:2px;right:7px;font-size:17px;font-weight:700;color:#888;}
+a.ftile:active{transform:scale(.97);background:#F0ECE1;}
+div.ftile{border-style:solid;background:#F4F1EA;box-shadow:none;}
+.ftile .f-txt{align-items:center;}
+.ftile h3{font-size:13px;line-height:1.25;}
+.ftile .vb{font-size:12px;line-height:1.25;color:#7A5C1E;}
+.stiles{grid-template-columns:1fr 1fr;gap:8px;}
+.stile{flex-direction:row;gap:6px;min-height:48px;padding:8px 6px;box-shadow:0 1px 2px rgba(0,0,0,.05);}
+.stile:active{transform:scale(.98);background:#F0ECE1;}
+.stile b{font-size:13px;}
+.stile .s-ico{font-size:19px;}
+/* ===== TAP END ===== */
 </style>
 
 <div class="qtop">
@@ -314,17 +336,17 @@ div.ftile{border-style:dashed;}
     <span class="t-badge" id="campBadge" hidden></span>
   </a>
 </nav>
-<div class="fhead">フロントで承ります</div>
+<div class="fhead">フロントで承ります<span class="fcap">（押すと案内が見られます）</span></div>
 <div class="ftiles">
     <a class="card ftile" href="https://www.qlc-service.com/tokyo-prime-west/delivery.html"><span class="f-ico">📦</span><span class="f-txt"><h3>宅配便</h3><span class="vb">荷物を送る</span></span></a>
     <a class="card ftile" href="https://www.qlc-service.com/tokyo-prime-west/laundry.html"><span class="f-ico">🧺</span><span class="f-txt"><h3>クリーニング</h3><span class="vb">衣類を出す</span></span></a>
     <a class="card ftile" href="https://www.qlc-service.com/tokyo-prime-west/taxi.html"><span class="f-ico">🚕</span><span class="f-txt"><h3>タクシー手配</h3><span class="vb">タクシーを呼ぶ</span></span></a>
-    <a class="card ftile" href="https://www.qlc-service.com/qlc-link/futon-concierge.html"><span class="f-ico">🛏️</span><span class="f-txt"><h3>貸し布団・布団丸洗い</h3><span class="vb">借りる・洗いに出す</span></span></a>
+    <a class="card ftile" href="https://www.qlc-service.com/qlc-link/futon-concierge.html"><span class="f-ico">🛏️</span><span class="f-txt"><h3>貸し布団・布団丸洗い</h3><span class="vb">借りる・洗う</span></span></a>
     <div class="ftile"><span class="f-ico">💐</span><span class="f-txt"><h3>フラワーギフト</h3><span class="vb">お花を頼む</span></span></div>
     <div class="ftile"><span class="f-ico">👜</span><span class="f-txt"><h3>不用品買取</h3><span class="vb">出張買取を頼む</span></span></div>
     <a class="card ftile" href="https://www.qlc-service.com/tokyo-prime-west/supplies.html"><span class="f-ico">🧰</span><span class="f-txt"><h3>備品貸出</h3><span class="vb">借りる</span></span></a>
-    <a class="card ftile" href="https://www.qlc-service.com/tokyo-prime-west/copyfax.html"><span class="f-ico">🖨️</span><span class="f-txt"><h3>コピー・FAX</h3><span class="vb">コピー・FAXを頼む</span></span></a>
-    <div class="ftile"><span class="f-ico">🩺</span><span class="f-txt"><h3>医療ケア</h3><span class="vb ph">訪問診療を相談する（確認中）</span></span></div>
+    <a class="card ftile" href="https://www.qlc-service.com/tokyo-prime-west/copyfax.html"><span class="f-ico">🖨️</span><span class="f-txt"><h3>コピー・FAX</h3><span class="vb">コピーを頼む</span></span></a>
+    <div class="ftile"><span class="f-ico">🩺</span><span class="f-txt"><h3>医療ケア</h3><span class="vb ph">診療を相談する（確認中）</span></span></div>
 </div>
 <div class="stiles">
   <a class="stile" href="#p-qa"><span class="s-ico">💬</span><b>よくあるご質問を見る</b></a>
