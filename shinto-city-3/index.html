@@ -254,6 +254,43 @@
   .news-item .n-txt small{font-size:12px;color:var(--charcoal-soft);line-height:1.55;}
   .news-item .t-new{margin:0;align-self:center;}
   /* ===== NEWS (CSS) END ===== */
+
+/* ===== ONESCREEN (CSS) START（一画面・名称＋動詞句。2026-12-10）===== */
+.hero,.zone-front{display:none;}
+.sample-banner{margin-top:8px;}
+.sample-banner div{padding:5px 10px;font-size:11px;line-height:1.6;}
+.topmain{padding-top:8px;}
+#home{display:flex;flex-direction:column;gap:9px;min-height:calc(100dvh - 205px);padding-bottom:10px;}
+body.v-panel #home,body.v-others #home{display:none;}
+body.v-others .topmain .tpanel{display:none;}
+#others{display:none;}
+body.v-others #others{display:block;}
+#home .toptiles{display:block;}
+#home .tile-camp{padding:10px 14px;}
+.fhead{font-size:13px;font-weight:700;color:var(--navy);margin:4px 2px 0;}
+.ftiles{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px;}
+@media (min-width:640px){.ftiles{grid-template-columns:repeat(3,1fr);}}
+a.ftile,div.ftile{display:flex;flex-direction:row;align-items:center;gap:9px;background:var(--cream-card);border:1.5px solid #E8E0CE;border-radius:14px;padding:7px 9px;text-decoration:none;color:var(--navy);min-height:0;}
+a.ftile:active{background:#F6F2EA;}
+div.ftile{border-style:dashed;}
+.ftile .f-ico{flex:0 0 36px;height:36px;border-radius:11px;background:#F3EEE3;display:flex;align-items:center;justify-content:center;font-size:21px;}
+.ftile .f-txt{display:flex;flex-direction:column;gap:1px;min-width:0;}
+.ftile h3{margin:0;font-size:12.5px;line-height:1.3;color:var(--navy);font-weight:700;}
+.ftile .vb{font-size:11px;line-height:1.35;color:#8a6a2f;}
+.stiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.stile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--cream-card);border:1.5px solid #E8E0CE;border-radius:12px;padding:7px 2px;text-decoration:none;color:var(--navy);text-align:center;}
+.stile .s-ico{font-size:20px;}
+.stile b{font-size:10.5px;line-height:1.3;font-weight:700;}
+#home .callbar{margin-top:0;min-height:52px;padding:9px 12px;}
+.othbtn{display:flex;align-items:center;gap:12px;background:var(--brass);color:var(--navy);border-radius:14px;padding:11px 14px;text-decoration:none;box-shadow:0 3px 10px rgba(183,147,88,.3);}
+.othbtn .o-ico{flex:0 0 40px;height:40px;border-radius:11px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;}
+.othbtn .o-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;}
+.othbtn b{font-size:13.5px;line-height:1.35;}
+.othbtn small{font-size:11px;color:#4a3a1a;line-height:1.5;}
+.othbtn .o-go{font-size:22px;font-weight:700;}
+.oback{display:inline-block;margin:10px 0 0;font-weight:700;font-size:14px;color:var(--navy);text-decoration:none;}
+.vb2{display:inline-block;margin-left:6px;font-size:11px;font-weight:400;color:#8a6a2f;font-family:"Noto Sans JP",sans-serif;}
+/* ===== ONESCREEN (CSS) END ===== */
 </style>
 
 <div class="qtop">
@@ -264,27 +301,40 @@
 </div>
 
 <!-- PROTOTYPE-BANNER START -->
-<div class="sample-banner"><div>🔧 <strong>確認用ページ（案）です。</strong>内容は確認中のため、<mark class="ph">黄色の部分</mark>は仮置きです（公開前に帯と黄色の装飾を外します）。</div></div>
+<div class="sample-banner"><div>🔧 <strong>確認用ページ（案）です。</strong><mark class="ph">黄色の部分</mark>は仮置きです。</div></div>
 <!-- PROTOTYPE-BANNER END -->
 
 <main class="topmain">
 <!-- ===== TOP-MENU START（キャンペーン／よくあるご質問／お問い合わせ。画面の最上部）===== -->
-<nav class="toptiles" id="top-menu" aria-label="お知らせ・ご質問・お問い合わせ">
+<div id="home">
+<nav class="toptiles" id="top-menu" aria-label="お知らせ">
   <a class="tile tile-camp" id="tileCamp" href="#p-campaign">
     <span class="t-ico">📣</span>
-    <span class="t-txt"><b>お知らせ<span class="t-new" id="campNew" hidden>NEW</span></b><small id="campTease">最新のお知らせを見る</small></span>
+    <span class="t-txt"><b>お知らせを見る<span class="t-new" id="campNew" hidden>NEW</span></b><small id="campTease">最新のお知らせを見る</small></span>
     <span class="t-badge" id="campBadge" hidden></span>
   </a>
-  <a class="tile" href="#p-qa"><span class="t-ico">💬</span><span class="t-txt"><b>よくあるご質問</b><small>お住まいのご案内</small></span></a>
-  <a class="tile" href="#p-event"><span class="t-ico">🎪</span><span class="t-txt"><b>イベント</b><small>開催のご案内</small></span></a>
-  <a class="tile" href="#p-shop"><span class="t-ico">🛍️</span><span class="t-txt"><b>物販</b><small>お取り寄せ・お買い物</small></span></a>
-  <a class="tile" href="#p-contact"><span class="t-ico">✉️</span><span class="t-txt"><b>お問い合わせ</b><small>コンシェルジュへ</small></span></a>
 </nav>
+<div class="fhead">フロントで承ります</div>
+<div class="ftiles">
+    <a class="card ftile" href="https://www.qlc-service.com/shinto-city-3/delivery.html"><span class="f-ico">📦</span><span class="f-txt"><h3>宅配便</h3><span class="vb">荷物を送る</span></span></a>
+    <a class="card ftile" href="https://www.qlc-service.com/shinto-city-3/taxi.html"><span class="f-ico">🚕</span><span class="f-txt"><h3>タクシー手配</h3><span class="vb">タクシーを呼ぶ</span></span></a>
+    <a class="card ftile" href="https://www.qlc-service.com/shinto-city-3/supplies.html"><span class="f-ico">🧰</span><span class="f-txt"><h3>備品貸出</h3><span class="vb">借りる</span></span></a>
+    <a class="card ftile" href="https://www.qlc-service.com/shinto-city-3/copyfax.html"><span class="f-ico">🖨️</span><span class="f-txt"><h3>コピー・FAX</h3><span class="vb">コピー・FAXを頼む</span></span></a>
+</div>
+<div class="stiles">
+  <a class="stile" href="#p-qa"><span class="s-ico">💬</span><b>よくあるご質問を見る</b></a>
+  <a class="stile" href="#p-event"><span class="s-ico">🎪</span><b>イベントを見る</b></a>
+  <a class="stile" href="#p-shop"><span class="s-ico">🛍️</span><b>物販を見る</b></a>
+  <a class="stile" href="#p-contact"><span class="s-ico">✉️</span><b>コンシェルジュに相談する</b></a>
+</div>
 <a class="callbar" id="callFront" href="tel:0486452223">
   <span class="c-ico">📞</span>
   <span class="c-txt"><b>フロントに電話する</b><small>048-645-2223｜平日 12:00〜19:30／土日祝 9:00〜16:30</small></span>
   <span class="c-go">電話</span>
 </a>
+<a class="othbtn" href="#others"><span class="o-ico">🧩</span><span class="o-txt"><b>提携事業者のサービスを探す・申し込む</b><small>家事代行・パソコン・宅配など（事業者へ直接お申込み）</small></span><span class="o-go">›</span></a>
+</div>
+
 
 <section class="tpanel" id="p-campaign" aria-label="お知らせ">
   <div class="tp-head"><h2>📣 お知らせ</h2><a class="tp-close" href="#top-menu">閉じる ✕</a></div>
@@ -360,48 +410,8 @@
 <!-- ===== TOP-MENU END ===== -->
 </main>
 
-<div class="hero">
-  <div class="eyebrow">SERVICE MENU</div>
-  <h1>ご利用いただけるサービス</h1>
-  <p>「コンシェルジュ取次ぎ」はフロントにお声がけください。「提携事業者のご紹介」は、各事業者へ直接お申込みいただくサービスです。アイコンをタップしてお進みください。</p>
-</div>
-
-<main>
-
-  <div class="zone zone-front">
-    <div class="ztitle"><span>🏢</span>SHINTO CITY Ⅲ街区 コンシェルジュ取次ぎサービス</div>
-    <div class="zsub">コンシェルジュカウンターにお声がけください。お預かり・お手配はフロントが承ります。</div>
-  </div>
-  <div class="grid">
-    <a class="card featured" href="https://www.qlc-service.com/shinto-city-3/delivery.html">
-      <span class="badge">フロント取次ぎ</span>
-      <div class="cicon">📦</div>
-      <h3>宅配便</h3>
-      <p>発送物をお預かりし、集荷をお取次ぎします。ご自身での依頼も可能です。</p>
-      <span class="cta">詳しく見る</span>
-    </a>
-    <a class="card featured" href="https://www.qlc-service.com/shinto-city-3/taxi.html">
-      <span class="badge">フロント取次ぎ</span>
-      <div class="cicon">🚕</div>
-      <h3>タクシー手配</h3>
-      <p>コンシェルジュがタクシーを手配いたします。</p>
-      <span class="cta">詳しく見る</span>
-    </a>
-    <a class="card featured" href="https://www.qlc-service.com/shinto-city-3/supplies.html">
-      <span class="badge">フロント取次ぎ</span>
-      <div class="cicon">🧰</div>
-      <h3>備品貸出</h3>
-      <p>台車・脚立・工具・空気入れ・ラバーカップをお貸出しします。</p>
-      <span class="cta">詳しく見る</span>
-    </a>
-    <a class="card featured" href="https://www.qlc-service.com/shinto-city-3/copyfax.html">
-      <span class="badge">フロント取次ぎ</span>
-      <div class="cicon">🖨️</div>
-      <h3>コピー・FAX</h3>
-      <p>コピー1枚10円（カラー不可）、FAX1件50円。</p>
-      <span class="cta">詳しく見る</span>
-    </a>
-  </div>
+<main id="others">
+  <a class="oback" href="#top-menu">← もどる</a>
 
   <div class="zone zone-partner">
     <div class="ztitle"><span>🤝</span>提携事業者のご紹介</div>
@@ -415,11 +425,11 @@
         <span class="cat-txt"><b>お家まわりのお手入れ・修理メンテナンス</b><small>クリーニング・宅配クリーニング・布団クリーニング・包丁研ぎサービス・出張洗車</small><span class="cat-n">5件</span></span>
       </summary>
       <div class="cat-list">
-        <a class="row" href="https://www.qlc-service.com/shinto-city-3/laundry.html"><span class="r-ico">🧺</span><span class="r-txt"><b>クリーニング（ワガクリーナース）</b><small>宅配ロッカーをご利用いただく、物件の提携店。お申込みは直接ご連絡ください</small></span><span class="r-go">›</span></a>
-        <a class="row" href="https://www.qlc-service.com/qlc-link/laundry-delivery.html"><span class="r-ico">👕👔</span><span class="r-txt"><b>宅配クリーニング</b><small>衣類・布団の宅配クリーニング。保管12か月無料、送料無料（一部地域を除く）</small></span><span class="r-go">›</span></a>
-        <a class="row" href="https://www.qlc-service.com/qlc-link/futon-cleaning.html"><span class="r-ico">🛏️✨</span><span class="r-txt"><b>布団クリーニング</b><small>羽毛布団・毛布まで、宅配でお預かり。保管12か月無料。居住者様は5%オフ</small></span><span class="r-go">›</span></a>
-        <a class="row" href="https://www.qlc-service.com/qlc-link/knifesharpening.html"><span class="r-ico">🔪</span><span class="r-txt"><b>包丁研ぎサービス</b><small>ご自宅の包丁を熟練の職人が一本一本丁寧に研ぎ上げます。</small></span><span class="r-go">›</span></a>
-        <a class="row" href="https://www.qlc-service.com/qlc-link/carwash.html"><span class="r-ico">🚗✨</span><span class="r-txt"><b>出張洗車</b><small>ご自宅や勤務先の駐車場まで伺うウォーターレス出張洗車。初回ご利用は20%OFF。東京・神奈川・埼玉・大阪・兵庫・福岡の一部エリアで対応（詳しくは詳細ページへ）</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/shinto-city-3/laundry.html"><span class="r-ico">🧺</span><span class="r-txt"><b>クリーニング（ワガクリーナース）</b><span class="vb2">申し込む</span><small>宅配ロッカーをご利用いただく、物件の提携店。お申込みは直接ご連絡ください</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/laundry-delivery.html"><span class="r-ico">👕👔</span><span class="r-txt"><b>宅配クリーニング</b><span class="vb2">申し込む</span><small>衣類・布団の宅配クリーニング。保管12か月無料、送料無料（一部地域を除く）</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/futon-cleaning.html"><span class="r-ico">🛏️✨</span><span class="r-txt"><b>布団クリーニング</b><span class="vb2">宅配で申し込む</span><small>羽毛布団・毛布まで、宅配でお預かり。保管12か月無料。居住者様は5%オフ</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/knifesharpening.html"><span class="r-ico">🔪</span><span class="r-txt"><b>包丁研ぎサービス</b><span class="vb2">申し込む</span><small>ご自宅の包丁を熟練の職人が一本一本丁寧に研ぎ上げます。</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/carwash.html"><span class="r-ico">🚗✨</span><span class="r-txt"><b>出張洗車</b><span class="vb2">申し込む</span><small>ご自宅や勤務先の駐車場まで伺うウォーターレス出張洗車。初回ご利用は20%OFF。東京・神奈川・埼玉・大阪・兵庫・福岡の一部エリアで対応（詳しくは詳細ページへ）</small></span><span class="r-go">›</span></a>
       </div>
     </details>
     <details class="cat" name="cat">
@@ -428,13 +438,13 @@
         <span class="cat-txt"><b>家事・くらしのお手伝い</b><small>家事代行・ハウスクリーニング・ベビーシッター・出張料理・シニアケア・ペットケア・夜間の救急・医療相談</small><span class="cat-n">7件</span></span>
       </summary>
       <div class="cat-list">
-        <a class="row" href="https://www.qlc-service.com/qlc-link/housekeeping-tokyo.html"><span class="r-ico">🧺</span><span class="r-txt"><b>家事代行</b><small>株式会社シェヴ（当物件は距離の関係で応相談）。ナック（ダスキンメリーメイド）もフロントでご紹介できます。フロントへお問い合わせください</small></span><span class="r-go">›</span></a>
-        <a class="row" href="https://www.qlc-service.com/qlc-link/housecleaning-tokyo.html"><span class="r-ico">✨</span><span class="r-txt"><b>ハウスクリーニング</b><small>株式会社シェヴ。当物件は距離の関係で応相談です</small></span><span class="r-go">›</span></a>
-        <a class="row" href="https://www.qlc-service.com/qlc-link/childcare-tokyo.html"><span class="r-ico">👶</span><span class="r-txt"><b>ベビーシッター</b><small>株式会社シェヴ（当物件は距離の関係で応相談）。ポピンズでもご利用いただけます</small></span><span class="r-go">›</span></a>
-        <a class="row" href="https://www.qlc-service.com/qlc-link/chef.html"><span class="r-ico">🍳</span><span class="r-txt"><b>出張料理</b><small>食のエキスパートが自宅を訪問し、ご希望に合わせた料理を提供</small></span><span class="r-go">›</span></a>
-        <a class="row" href="https://www.qlc-service.com/qlc-link/senior-care.html"><span class="r-ico">👵</span><span class="r-txt"><b>シニアケア</b><small>ご家族の暮らしや介護を優しくサポート</small></span><span class="r-go">›</span></a>
-        <a class="row" href="https://www.qlc-service.com/qlc-link/petcare.html"><span class="r-ico">🐶</span><span class="r-txt"><b>ペットケア</b><small>大切なペットのシッター・ホテルサービス</small></span><span class="r-go">›</span></a>
-        <a class="row" href="https://www.qlc-service.com/qlc-link/medical-night.html"><span class="r-ico">🏥</span><span class="r-txt"><b>夜間の救急・医療相談</b><small>夜間の急な不調を専門家に相談</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/housekeeping-tokyo.html"><span class="r-ico">🧺</span><span class="r-txt"><b>家事代行</b><span class="vb2">申し込む</span><small>株式会社シェヴ（当物件は距離の関係で応相談）。ナック（ダスキンメリーメイド）もフロントでご紹介できます。フロントへお問い合わせください</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/housecleaning-tokyo.html"><span class="r-ico">✨</span><span class="r-txt"><b>ハウスクリーニング</b><span class="vb2">申し込む</span><small>株式会社シェヴ。当物件は距離の関係で応相談です</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/childcare-tokyo.html"><span class="r-ico">👶</span><span class="r-txt"><b>ベビーシッター</b><span class="vb2">申し込む</span><small>株式会社シェヴ（当物件は距離の関係で応相談）。ポピンズでもご利用いただけます</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/chef.html"><span class="r-ico">🍳</span><span class="r-txt"><b>出張料理</b><span class="vb2">申し込む</span><small>食のエキスパートが自宅を訪問し、ご希望に合わせた料理を提供</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/senior-care.html"><span class="r-ico">👵</span><span class="r-txt"><b>シニアケア</b><span class="vb2">相談する</span><small>ご家族の暮らしや介護を優しくサポート</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/petcare.html"><span class="r-ico">🐶</span><span class="r-txt"><b>ペットケア</b><span class="vb2">お世話を申し込む</span><small>大切なペットのシッター・ホテルサービス</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/medical-night.html"><span class="r-ico">🏥</span><span class="r-txt"><b>夜間の救急・医療相談</b><span class="vb2">相談する</span><small>夜間の急な不調を専門家に相談</small></span><span class="r-go">›</span></a>
       </div>
     </details>
     <details class="cat" name="cat">
@@ -443,9 +453,9 @@
         <span class="cat-txt"><b>パソコン・スマホのお困りごと</b><small>パソコン・ネット訪問サポート・スマホ・タブレット宅配修理・住まいのデジタルサポート</small><span class="cat-n">3件</span></span>
       </summary>
       <div class="cat-list">
-        <a class="row" href="https://www.qlc-service.com/qlc-link/pchospital.html"><span class="r-ico">💻</span><span class="r-txt"><b>パソコン・ネット訪問サポート</b><small>デジタルのプロがご自宅に訪問し、データを守りながらPCのお困りごとを解決</small></span><span class="r-go">›</span></a>
-        <a class="row" href="https://www.qlc-service.com/qlc-link/smahospital.html"><span class="r-ico">📱</span><span class="r-txt"><b>スマホ・タブレット宅配修理</b><small>故障したスマホ・タブレットを宅配でお預かりして修理</small></span><span class="r-go">›</span></a>
-        <a class="row" href="https://www.qlc-service.com/qlc-link/digitalhospital.html"><span class="r-ico">🏠</span><span class="r-txt"><b>住まいのデジタルサポート</b><small>住まいのIoT化を、設置・設定・使い方までプロが訪問サポート</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/pchospital.html"><span class="r-ico">💻</span><span class="r-txt"><b>パソコン・ネット訪問サポート</b><span class="vb2">不調を相談する</span><small>デジタルのプロがご自宅に訪問し、データを守りながらPCのお困りごとを解決</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/smahospital.html"><span class="r-ico">📱</span><span class="r-txt"><b>スマホ・タブレット宅配修理</b><span class="vb2">修理を申し込む</span><small>故障したスマホ・タブレットを宅配でお預かりして修理</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/digitalhospital.html"><span class="r-ico">🏠</span><span class="r-txt"><b>住まいのデジタルサポート</b><span class="vb2">相談する</span><small>住まいのIoT化を、設置・設定・使い方までプロが訪問サポート</small></span><span class="r-go">›</span></a>
       </div>
     </details>
     <details class="cat" name="cat">
@@ -454,9 +464,9 @@
         <span class="cat-txt"><b>お出かけ・お車</b><small>タクシー手配・ハイヤー・レンタカー</small><span class="cat-n">3件</span></span>
       </summary>
       <div class="cat-list">
-        <a class="row" href="https://www.qlc-service.com/qlc-link/taxi.html"><span class="r-ico">🚕</span><span class="r-txt"><b>タクシー手配</b><small>アプリで手軽に呼べる配車サービス</small></span><span class="r-go">›</span></a>
-        <a class="row" href="https://www.qlc-service.com/qlc-link/hirecar.html"><span class="r-ico">🚘</span><span class="r-txt"><b>ハイヤー</b><small>大切な移動を支える上質なハイヤー</small></span><span class="r-go">›</span></a>
-        <a class="row" href="https://www.qlc-service.com/qlc-link/rentacarcontact.html"><span class="r-ico">🚗</span><span class="r-txt"><b>レンタカー</b><small>お得な提携価格でご利用いただけます</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/taxi.html"><span class="r-ico">🚕</span><span class="r-txt"><b>タクシー手配</b><span class="vb2">アプリでタクシーを呼ぶ</span><small>アプリで手軽に呼べる配車サービス</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/hirecar.html"><span class="r-ico">🚘</span><span class="r-txt"><b>ハイヤー</b><span class="vb2">申し込む</span><small>大切な移動を支える上質なハイヤー</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/rentacarcontact.html"><span class="r-ico">🚗</span><span class="r-txt"><b>レンタカー</b><span class="vb2">借りる</span><small>お得な提携価格でご利用いただけます</small></span><span class="r-go">›</span></a>
       </div>
     </details>
     <details class="cat" name="cat">
@@ -465,10 +475,10 @@
         <span class="cat-txt"><b>お届け・宅配</b><small>お水の宅配・フラワーデリバリー・各種レンタル・布団の宅配レンタル</small><span class="cat-n">4件</span></span>
       </summary>
       <div class="cat-list">
-        <a class="row" href="https://www.qlc-service.com/qlc-link/water-delivery-kanto.html"><span class="r-ico">💧</span><span class="r-txt"><b>お水の宅配</b><small>安心・美味しいお水のサーバー宅配</small></span><span class="r-go">›</span></a>
-        <a class="row" href="https://www.qlc-service.com/qlc-link/flower-delivery.html"><span class="r-ico">🌹</span><span class="r-txt"><b>フラワーデリバリー</b><small>フラワーリブレ。インターネットでご自身で注文します。居住者様は10%OFF</small></span><span class="r-go">›</span></a>
-        <a class="row" href="https://www.qlc-service.com/qlc-link/rental.html"><span class="r-ico">🛠</span><span class="r-txt"><b>各種レンタル</b><small>ベビー用品やイベント用品を手軽にレンタル</small></span><span class="r-go">›</span></a>
-        <a class="row" href="https://www.qlc-service.com/qlc-link/futon-rental.html"><span class="r-ico">🛏️</span><span class="r-txt"><b>布団の宅配レンタル</b><small>Webでお申込みいただく、来客用布団の宅配レンタル。全国どこでも対応</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/water-delivery-kanto.html"><span class="r-ico">💧</span><span class="r-txt"><b>お水の宅配</b><span class="vb2">申し込む</span><small>安心・美味しいお水のサーバー宅配</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/flower-delivery.html"><span class="r-ico">🌹</span><span class="r-txt"><b>フラワーデリバリー</b><span class="vb2">注文する</span><small>フラワーリブレ。インターネットでご自身で注文します。居住者様は10%OFF</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/rental.html"><span class="r-ico">🛠</span><span class="r-txt"><b>各種レンタル</b><span class="vb2">借りる</span><small>ベビー用品やイベント用品を手軽にレンタル</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/futon-rental.html"><span class="r-ico">🛏️</span><span class="r-txt"><b>布団の宅配レンタル</b><span class="vb2">申し込む</span><small>Webでお申込みいただく、来客用布団の宅配レンタル。全国どこでも対応</small></span><span class="r-go">›</span></a>
       </div>
     </details>
     <details class="cat" name="cat">
@@ -477,14 +487,14 @@
         <span class="cat-txt"><b>リサイクル・買取・収納・お引越し</b><small>不用品の宅配買取・本の買取・整理収納・おかたづけ・宅配トランクルーム・ライフオーガナイズ・おもいで写真デジタイズ・お引越し案内・はがき印刷</small><span class="cat-n">8件</span></span>
       </summary>
       <div class="cat-list">
-        <a class="row" href="https://www.qlc-service.com/qlc-link/reuse.html"><span class="r-ico">👜👗</span><span class="r-txt"><b>不用品の宅配買取</b><small>箱に詰めて送るだけのリユース買取</small></span><span class="r-go">›</span></a>
-        <a class="row" href="https://www.qlc-service.com/qlc-link/book-reuse.html"><span class="r-ico">📚</span><span class="r-txt"><b>本の買取・リユース</b><small>ブックオフが本・漫画を宅配買取</small></span><span class="r-go">›</span></a>
-        <a class="row" href="https://www.qlc-service.com/qlc-link/organizing-tokyo.html"><span class="r-ico">🗄️</span><span class="r-txt"><b>整理収納・おかたづけ</b><small>東京・神奈川・埼玉・千葉エリア対応</small></span><span class="r-go">›</span></a>
-        <a class="row" href="https://www.qlc-service.com/qlc-link/storage.html"><span class="r-ico">🧳</span><span class="r-txt"><b>宅配トランクルーム</b><small>スマホで預入・取出しできる収納サービス</small></span><span class="r-go">›</span></a>
-        <a class="row" href="https://www.qlc-service.com/qlc-link/lifeorganize.html"><span class="r-ico">🌱</span><span class="r-txt"><b>ライフオーガナイズ</b><small>くらし全体の最適化をサポート</small></span><span class="r-go">›</span></a>
-        <a class="row" href="https://www.qlc-service.com/qlc-link/photo-digitize.html"><span class="r-ico">📷🎞</span><span class="r-txt"><b>おもいで写真デジタイズ</b><small>古い写真・ビデオを劣化しないデータへ</small></span><span class="r-go">›</span></a>
-        <a class="row" href="https://www.qlc-service.com/qlc-link/moving.html"><span class="r-ico">🚚</span><span class="r-txt"><b>お引越し案内</b><small>大手引越し業者を提携割引でご案内</small></span><span class="r-go">›</span></a>
-        <a class="row" href="https://www.qlc-service.com/qlc-link/postcard-print.html"><span class="r-ico">✉️</span><span class="r-txt"><b>はがき印刷・年賀状印刷</b><small>転居のご挨拶状や年賀状などを、Webから注文</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/reuse.html"><span class="r-ico">👜👗</span><span class="r-txt"><b>不用品の宅配買取</b><span class="vb2">申し込む</span><small>箱に詰めて送るだけのリユース買取</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/book-reuse.html"><span class="r-ico">📚</span><span class="r-txt"><b>本の買取・リユース</b><span class="vb2">申し込む</span><small>ブックオフが本・漫画を宅配買取</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/organizing-tokyo.html"><span class="r-ico">🗄️</span><span class="r-txt"><b>整理収納・おかたづけ</b><span class="vb2">申し込む</span><small>東京・神奈川・埼玉・千葉エリア対応</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/storage.html"><span class="r-ico">🧳</span><span class="r-txt"><b>宅配トランクルーム</b><span class="vb2">申し込む</span><small>スマホで預入・取出しできる収納サービス</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/lifeorganize.html"><span class="r-ico">🌱</span><span class="r-txt"><b>ライフオーガナイズ</b><span class="vb2">相談する</span><small>くらし全体の最適化をサポート</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/photo-digitize.html"><span class="r-ico">📷🎞</span><span class="r-txt"><b>おもいで写真デジタイズ</b><span class="vb2">申し込む</span><small>古い写真・ビデオを劣化しないデータへ</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/moving.html"><span class="r-ico">🚚</span><span class="r-txt"><b>お引越し案内</b><span class="vb2">相談する</span><small>大手引越し業者を提携割引でご案内</small></span><span class="r-go">›</span></a>
+        <a class="row" href="https://www.qlc-service.com/qlc-link/postcard-print.html"><span class="r-ico">✉️</span><span class="r-txt"><b>はがき印刷・年賀状印刷</b><span class="vb2">注文する</span><small>転居のご挨拶状や年賀状などを、Webから注文</small></span><span class="r-go">›</span></a>
       </div>
     </details>
   </div>
@@ -521,7 +531,7 @@
       log('click', h3 ? h3.textContent : a.href);
     });
   });
-  document.querySelectorAll('a.tile').forEach(function(a){ a.addEventListener('click', function(){ var b = a.querySelector('b'); log('click', '上部メニュー：' + (b ? b.textContent : '')); }); });
+  document.querySelectorAll('a.tile, a.stile, a.othbtn').forEach(function(a){ a.addEventListener('click', function(){ var b = a.querySelector('b'); log('click', '上部メニュー：' + (b ? b.textContent : '')); }); });
   var cf = document.getElementById('callFront'); if (cf) cf.addEventListener('click', function(){ log('click', 'フロントに電話'); });
 })();
 </script>
@@ -584,6 +594,18 @@
   }
   tile.addEventListener('click', function(){ setTimeout(markSeen, 300); });
   if (location.hash === '#p-campaign') setTimeout(markSeen, 300);
+})();
+</script>
+<script>
+// 一画面：お知らせ・ご質問などのパネル、提携事業者の一覧は、ホームを隠して表示する
+(function(){
+  function view(){
+    var hs = location.hash, b = document.body;
+    b.classList.toggle('v-others', hs === '#others');
+    b.classList.toggle('v-panel', /^#p-/.test(hs));
+    if (hs === '#others' || /^#p-/.test(hs)) window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', view); view();
 })();
 </script>
 </body>
