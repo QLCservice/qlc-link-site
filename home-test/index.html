@@ -935,7 +935,11 @@ function backToMain(){
   var wseg = (window.Intl && Intl.Segmenter) ? new Intl.Segmenter('ja', { granularity: 'word' }) : null;
   if (wseg) {
     Array.prototype.forEach.call(document.querySelectorAll('.card .title'), function (el) {
-      var t = el.textContent, parts = Array.from(wseg.segment(t), function (s) { return s.segment; });
+      var t = el.textContent, parts = [];
+      Array.from(wseg.segment(t), function (s) { return s.segment; }).forEach(function (p) {
+        if (parts.length && /^[・、。）」]/.test(p)) parts[parts.length - 1] += p;   // 行頭に「・」を置かない
+        else parts.push(p);
+      });
       el.textContent = '';
       parts.forEach(function (p, i) { if (i) el.appendChild(document.createElement('wbr')); el.appendChild(document.createTextNode(p)); });
     });
