@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1C2B40">
+<title>実験：一画面メニュー（サンプル）｜QLC Link</title>
+<style>
+:root{--navy:#1C2B40;--brass:#B79358;--brassl:#D8BD8A;--cream:#F6F2EA;--ink:#33312C;--soft:#6B6760;--red:#B3412E;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;background:var(--cream);color:var(--ink);}
+.app{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;}
+.top{background:var(--navy);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 18px 10px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+.top .nm{font-weight:700;font-size:16px;letter-spacing:0;white-space:nowrap;}
+.top .sm{font-size:11px;letter-spacing:.18em;color:var(--brassl);margin-top:2px;}
+.langs{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:190px;}
+.langs a{font-size:11px;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:2px 8px;}
+.langs a.on{background:var(--brassl);color:var(--navy);border-color:var(--brassl);font-weight:700;}
+.ribbon{background:#FFF4B8;border-bottom:1.5px dashed #C9A227;color:#5A4A00;font-size:10.5px;padding:4px 12px;text-align:center;}
+.view{display:none;flex:1;padding:14px 16px 16px;flex-direction:column;gap:12px;}
+.view.on{display:flex;}
+.btn{display:flex;align-items:center;gap:14px;text-decoration:none;border-radius:16px;padding:18px 16px;}
+.btn .ic{font-size:32px;width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none;background:#fff;}
+.btn .tt{display:block;font-weight:700;font-size:19px;line-height:1.35;}
+.btn .ds{display:block;font-size:12px;line-height:1.6;margin-top:3px;}
+.main{background:var(--brass);color:var(--navy);box-shadow:0 3px 10px rgba(183,147,88,.35);}
+.main .ds{color:#4a3a1a;}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.sq{background:#fff;border:1px solid #E8E0CE;border-radius:16px;text-decoration:none;color:var(--navy);padding:14px 6px 12px;text-align:center;display:block;}
+.sq .ic{font-size:28px;display:block;margin-bottom:6px;}
+.sq .tt{display:block;font-size:13px;font-weight:700;line-height:1.4;}
+.sq .ds{display:block;font-size:10.5px;color:var(--soft);margin-top:3px;line-height:1.4;}
+.notice{background:#fff;border:1px solid var(--brassl);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--soft);display:flex;gap:8px;align-items:center;}
+.notice b{color:var(--navy);}
+/* 電話：画面の下に帯で置く */
+.dock{margin-top:auto;}
+.call{background:var(--navy);color:#fff;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;text-decoration:none;}
+.call .ic{font-size:26px;}
+.call .tt{display:block;font-weight:700;font-size:16px;}
+.call .ds{display:block;font-size:11px;color:#CFC8B8;line-height:1.55;margin-top:2px;}
+/* 電話を押したあとの選択（ワンクッション） */
+.sheet-bg{display:none;position:fixed;inset:0;background:rgba(20,28,40,.55);align-items:flex-end;justify-content:center;z-index:5;}
+.sheet-bg.on{display:flex;}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;}
+.sheet h2{font-size:15px;color:var(--navy);text-align:center;margin-bottom:2px;}
+.opt{display:flex;align-items:center;gap:12px;border-radius:14px;padding:14px;text-decoration:none;font-size:15px;font-weight:700;}
+.opt small{display:block;font-size:11px;font-weight:400;margin-top:2px;line-height:1.5;}
+.opt .ic{font-size:26px;}
+.o1{background:var(--brass);color:var(--navy);}
+.o2{background:var(--navy);color:#fff;}
+.o2 small{color:#CFC8B8;}
+.o3{background:#fff;color:var(--red);border:2px solid var(--red);}
+.o3 small{color:#7a3a2e;}
+.close{text-align:center;font-size:13px;color:var(--soft);text-decoration:none;padding:6px;}
+/* サービスメニュー */
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--navy);font-weight:700;font-size:14px;text-decoration:none;padding:6px 2px;}
+.lead{font-size:14px;font-weight:700;color:var(--navy);}
+.list{display:flex;flex-direction:column;gap:10px;}
+.item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #E8E0CE;border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink);}
+.item .ic{font-size:26px;width:46px;height:46px;border-radius:12px;background:#F3EEE3;display:flex;align-items:center;justify-content:center;flex:none;}
+.item .tt{font-weight:700;font-size:15px;color:var(--navy);line-height:1.4;}
+.item .ds{font-size:11.5px;color:var(--soft);margin-top:2px;line-height:1.5;}
+.item .go{margin-left:auto;color:var(--brass);font-size:20px;font-weight:700;}
+.fine{font-size:11px;color:var(--soft);line-height:1.7;text-align:center;padding:4px 6px;}
+</style>
+<script src="/track.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div><div class="nm">サンプルレジデンス</div><div class="sm">SERVICE MENU</div></div>
+    <div class="langs"><a class="on" href="#">日本語</a><a href="#">English</a><a href="#">中文</a><a href="#">한국어</a></div>
+  </div>
+  <div class="ribbon">🔧 実験（案）：サンプルの物件での確認用です</div>
+
+  <!-- ホーム：主役はサービス。電話は画面の下に帯で置く -->
+  <div class="view on" id="home">
+    <a class="btn main" href="#menu">
+      <span class="ic">🛎️</span>
+      <span>
+        <span class="tt">サービスを探す・申し込む</span>
+        <span class="ds">クリーニング・宅配・タクシー・家事代行など。お申込みは各事業者へ直接。</span>
+      </span>
+    </a>
+
+    <div class="row3">
+      <a class="sq" href="#"><span class="ic">✉️</span><span class="tt">相談・問い合わせを送る</span><span class="ds">返信は3営業日以内</span></a>
+      <a class="sq" href="#"><span class="ic">💬</span><span class="tt">よくある質問を見る</span><span class="ds">ごみ・駐車場ほか</span></a>
+      <a class="sq" href="#"><span class="ic">🎪</span><span class="tt">イベントを見る</span><span class="ds">開催のご案内</span></a>
+    </div>
+
+    <a class="notice" href="#" style="text-decoration:none;padding:14px;border-width:2px;"><span style="font-size:26px">📢</span><span><b style="font-size:14px">お知らせ <span style="font-size:10px;background:#C97B5B;color:#fff;border-radius:8px;padding:1px 7px;vertical-align:2px">NEW</span></b><br>年末年始ハウスクリーニング（お申込 2/12まで）</span></a>
+
+    <div class="dock">
+      <a class="call" href="#call">
+        <span class="ic">📞</span>
+        <span>
+          <span class="tt">コンシェルジュに電話する</span>
+          <span class="ds">営業時間内はコンシェルジュへ。時間外はAI受付がご用件をうかがい、担当者に伝えます。</span>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <!-- サービスメニュー：「〜する」の言い方＋押す理由の一言 -->
+  <div class="view" id="menu">
+    <a class="back" href="#home">← もどる</a>
+    <p class="lead">サービスを選んでください</p>
+    <div class="list">
+      <a class="item" href="#"><span class="ic">👕</span><span><div class="tt">衣類・布団をクリーニングに出す</div><div class="ds">宅配でお預かり・保管12か月無料</div></span><span class="go">›</span></a>
+      <a class="item" href="#"><span class="ic">📦</span><span><div class="tt">荷物を送る・預ける</div><div class="ds">宅配便の受付時間とご利用方法</div></span><span class="go">›</span></a>
+      <a class="item" href="#"><span class="ic">🚕</span><span><div class="tt">タクシーを呼ぶ</div><div class="ds">アプリや電話で配車</div></span><span class="go">›</span></a>
+      <a class="item" href="#"><span class="ic">🧺</span><span><div class="tt">家事代行・ハウスクリーニングを申し込む</div><div class="ds">水まわり・エアコンの清掃など</div></span><span class="go">›</span></a>
+      <a class="item" href="#"><span class="ic">💻</span><span><div class="tt">パソコン・スマホの困りごとを相談する</div><div class="ds">訪問・宅配修理</div></span><span class="go">›</span></a>
+      <a class="item" href="#"><span class="ic">🚗</span><span><div class="tt">出張洗車を申し込む</div><div class="ds">駐車場で洗車・初回20%OFF</div></span><span class="go">›</span></a>
+    </div>
+    <p class="fine">※各事業者のページへ移ります。お申込み・ご契約・お支払いは、事業者と直接お願いします。困ったときは、コンシェルジュがおつなぎします。</p>
+  </div>
+</div>
+
+<!-- 電話を押したあとの選択（緊急はすぐ発信できる） -->
+<div class="sheet-bg" id="sheet">
+  <div class="sheet">
+    <h2>ご用件はどちらですか？</h2>
+    <a class="opt o1" href="#menu"><span class="ic">🛎️</span><span>サービスの手配・申込（24時間）<small>クリーニング・宅配・タクシーなどは、ここから直接お申込みいただけます</small></span></a>
+    <a class="opt o2" href="#" data-dummy="tel"><span class="ic">📞</span><span>コンシェルジュに電話する<small>営業時間内は担当者へ。時間外はAI受付がうかがいます</small></span></a>
+    <a class="opt o3" href="#" data-dummy="tel"><span class="ic">🚨</span><span>緊急（水漏れ・鍵の紛失など）<small>すぐに緊急連絡先へつながります</small></span></a>
+    <a class="close" href="#home">とじる</a>
+  </div>
+</div>
+
+<script>
+function show(){var h=(location.hash||'#home').slice(1);
+  var call=(h==='call'); if(call) h='home'; if(h!=='menu') h='home';
+  document.getElementById('home').classList.toggle('on',h==='home');
+  document.getElementById('menu').classList.toggle('on',h==='menu');
+  document.getElementById('sheet').classList.toggle('on',call);
+  window.scrollTo(0,0);}
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
