@@ -107,6 +107,10 @@ details .sub a span{margin-left:auto;color:var(--brass);font-weight:700;}
 details .sub a b{font-size:13.5px;font-weight:700;}
 details .sub a i{font-style:normal;font-size:11.5px;color:#8a6a2f;margin-left:6px;}
 details .sub a{flex-wrap:wrap;}
+.info{background:#fff;border:1px solid #E8E0CE;border-radius:16px;padding:20px 18px;}
+.info .ic{font-size:34px;margin-bottom:6px;}
+.info h2{font-size:17px;color:var(--navy);line-height:1.4;margin-bottom:10px;}
+.info p{font-size:14.5px;line-height:1.9;color:var(--ink);}
 </style>
 <script src="/track.js" defer></script>
 </head>
@@ -133,7 +137,7 @@ details .sub a{flex-wrap:wrap;}
       <a class="tile" href="https://www.qlc-service.com/calm-daikanyama/bulky.html?back=%2Fcalm-onescreen%2F"><span class="ic">🗑️</span><span class="tt">粗大ゴミ・ゴミ券<span class="vb">収集を予約する・ゴミ券を買う</span></span></a>
       <a class="tile" href="https://www.qlc-service.com/calm-daikanyama/copyfax.html?back=%2Fcalm-onescreen%2F"><span class="ic">🖨️</span><span class="tt">コピー・FAX<span class="vb">コピー・FAXを頼む</span></span></a>
       <a class="tile" href="https://www.qlc-service.com/calm-daikanyama/supplies.html?back=%2Fcalm-onescreen%2F"><span class="ic">🧰</span><span class="tt">備品貸出<span class="vb">傘・台車・脚立を借りる</span></span></a>
-      <div class="tile plain"><span class="ic">🔋</span><span class="tt">ラクセスキー電池<span class="vb">自動ドアの鍵の電池を買う（270円）</span></span></div>
+      <a class="tile" href="#battery"><span class="ic">🔋</span><span class="tt">ラクセスキー電池<span class="vb">自動ドアの鍵の電池を買う（270円）</span></span></a>
     </div>
 
     <div class="row2">
@@ -151,6 +155,16 @@ details .sub a{flex-wrap:wrap;}
       <span><span class="tt">提携事業者のサービスを探す・申し込む</span><span class="ds">家事代行・パソコン・宅配・お出かけなど（事業者へ直接お申込み）</span></span>
       <span class="go">›</span>
     </a>
+  </div>
+
+  <!-- ラクセスキー電池：ボタンの次の階層 -->
+  <div class="view" id="battery">
+    <a class="back" href="#home">← もどる</a>
+    <div class="info">
+      <div class="ic">🔋</div>
+      <h2>ラクセスキー専用電池の販売</h2>
+      <p>自動ドアの反応が悪いと感じたら、まずは電池を交換してみてください。ラクセスキー用の専用電池は、フロントでもお求めいただけます。</p>
+    </div>
   </div>
 
   <!-- サービス一覧：「〜する」の言い方 -->
@@ -224,7 +238,7 @@ details .sub a{flex-wrap:wrap;}
 </div>
 
 <script>
-function show(){var o=(location.hash=='#others');document.getElementById("home").classList.toggle("on",!o);document.getElementById("others").classList.toggle("on",o);window.scrollTo(0,0);}
+function show(){var h=location.hash,v=(h=="#others"?"others":h=="#battery"?"battery":"home");["home","others","battery"].forEach(function(id){document.getElementById(id).classList.toggle("on",id==v);});window.scrollTo(0,0);}
 window.addEventListener("hashchange",show);show();
 </script>
 </body>
