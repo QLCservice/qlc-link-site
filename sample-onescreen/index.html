@@ -14,9 +14,6 @@ body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-
 .top{background:var(--navy);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 18px 10px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
 .top .nm{font-weight:700;font-size:16px;letter-spacing:0;white-space:nowrap;}
 .top .sm{font-size:11px;letter-spacing:.18em;color:var(--brassl);margin-top:2px;}
-.langs{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:190px;}
-.langs a{font-size:11px;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:2px 8px;}
-.langs a.on{background:var(--brassl);color:var(--navy);border-color:var(--brassl);font-weight:700;}
 .ribbon{background:#FFF4B8;border-bottom:1.5px dashed #C9A227;color:#5A4A00;font-size:10.5px;padding:4px 12px;text-align:center;}
 .view{display:none;flex:1;padding:14px 16px 16px;flex-direction:column;gap:12px;}
 .view.on{display:flex;}
@@ -34,7 +31,7 @@ body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-
 .notice{background:#fff;border:1px solid var(--brassl);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--soft);display:flex;gap:8px;align-items:center;}
 .notice b{color:var(--navy);}
 /* 電話：画面の下に帯で置く */
-.dock{margin-top:auto;}
+.dock{margin-top:0;}
 .call{background:var(--navy);color:#fff;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;text-decoration:none;}
 .call .ic{font-size:26px;}
 .call .tt{display:block;font-weight:700;font-size:16px;}
@@ -63,6 +60,26 @@ body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-
 .item .ds{font-size:11.5px;color:var(--soft);margin-top:2px;line-height:1.5;}
 .item .go{margin-left:auto;color:var(--brass);font-size:20px;font-weight:700;}
 .fine{font-size:11px;color:var(--soft);line-height:1.7;text-align:center;padding:4px 6px;}
+
+/* 一画面：ホームは画面の高さいっぱいに広げる */
+.app{min-height:100vh;min-height:100dvh;}
+#home{padding-bottom:calc(16px + env(safe-area-inset-bottom));}
+#home .main{flex:1.5 1 auto;}
+#home .news,#home .notice{flex:1 1 auto;align-items:center;}
+#home .row3,#home .row2{flex:1.5 1 auto;grid-auto-rows:1fr;}
+#home .sq{display:flex;flex-direction:column;justify-content:center;}
+#home .dock{flex:0 0 auto;}
+#home .call{flex:0 0 auto;}
+
+/* 一画面：伸びた分、文字と絵も大きくする */
+#home .news .ic,#home .call .ic{font-size:38px;}
+#home .news .tt{font-size:19px;} #home .news .ds{font-size:13.5px;}
+#home .main .ic{width:72px;height:72px;font-size:42px;}
+#home .main .tt{font-size:23px;} #home .main .ds{font-size:13.5px;}
+#home .sq .ic{font-size:44px;margin-bottom:10px;}
+#home .sq .tt{font-size:16px;} #home .sq .ds{font-size:12px;margin-top:5px;}
+#home .call .tt{font-size:19px;} #home .call .ds{font-size:12.5px;}
+#home .call{padding:20px 18px;}
 </style>
 <script src="/track.js" defer></script>
 </head>
@@ -70,7 +87,6 @@ body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-
 <div class="app">
   <div class="top">
     <div><div class="nm">サンプルレジデンス</div><div class="sm">SERVICE MENU</div></div>
-    <div class="langs"><a class="on" href="#">日本語</a><a href="#">English</a><a href="#">中文</a><a href="#">한국어</a></div>
   </div>
   <div class="ribbon">🔧 実験（案）：サンプルの物件での確認用です</div>
 
