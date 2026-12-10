@@ -313,6 +313,21 @@ div.ftile{border-style:solid;background:#F4F1EA;box-shadow:none;}
 .stile b{font-size:13px;}
 .stile .s-ico{font-size:19px;}
 /* ===== TAP END ===== */
+/* ===== PARTNER START ===== */
+.pt{margin-top:14px;padding:16px 12px 14px;background:#F9F6EE;border-top:2px solid #B79358;border-radius:14px;}
+.pt h2{margin:0 0 4px;font-size:16px;line-height:1.4;color:#1C2B40;font-weight:700;}
+.pt .pt-lead{margin:0 0 12px;font-size:13px;line-height:1.55;color:#4A4A4A;}
+.pt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+@media (max-width:359px){.pt-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.pt-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:84px;padding:10px 4px 8px;background:#fff;border:1px solid rgba(183,147,88,.4);border-radius:12px;box-shadow:0 2px 4px rgba(183,147,88,.1);text-align:center;text-decoration:none;color:#222;}
+.pt-tile::after{content:"›";position:absolute;top:2px;right:7px;font-size:16px;font-weight:700;color:#B79358;}
+.pt-tile .pt-ic{font-size:24px;line-height:1;}
+.pt-tile .pt-tt{font-size:12px;font-weight:700;line-height:1.3;color:#1C2B40;}
+.pt-tile:active{transform:scale(.97);background:#F3EEE3;}
+.pt-note{margin:10px 2px 12px;font-size:12px;line-height:1.5;color:#666;}
+.pt-all{display:flex;align-items:center;justify-content:center;min-height:48px;background:#fff;border:1.5px solid #B79358;border-radius:10px;color:#7A5C1E;font-size:14px;font-weight:700;text-decoration:none;}
+.pt-all:active{background:#F3EEE3;}
+/* ===== PARTNER END ===== */
 </style>
 
 <div class="qtop">
@@ -358,7 +373,20 @@ div.ftile{border-style:solid;background:#F4F1EA;box-shadow:none;}
   <span class="c-ico">📞</span>
   <span class="c-txt"><b>フロントに電話する</b><small><mark class="ph">電話番号（確認中）</mark>｜10:00〜18:00（休憩 13:00〜14:00）／休業日 1月1日</small></span>
 </div>
-<a class="othbtn" href="#others"><span class="o-ico">🧩</span><span class="o-txt"><b>提携事業者のサービスを探す・申し込む</b><small>家事代行・パソコン・宅配など（事業者へ直接お申込み）</small></span><span class="o-go">›</span></a>
+<section class="pt" aria-labelledby="ptH">
+  <h2 id="ptH">暮らしを、もっと助けるサービス</h2>
+  <p class="pt-lead">家事・パソコン・お出かけまで。QLCがご紹介する専門会社が、お手伝いします。</p>
+  <div class="pt-grid">
+    <a class="pt-tile" href="#others"><span class="pt-ic">🧹</span><span class="pt-tt">クリーニング・修理</span></a>
+    <a class="pt-tile" href="#others"><span class="pt-ic">🤝</span><span class="pt-tt">家事・くらし</span></a>
+    <a class="pt-tile" href="#others"><span class="pt-ic">💻</span><span class="pt-tt">パソコン・スマホ</span></a>
+    <a class="pt-tile" href="#others"><span class="pt-ic">🚗</span><span class="pt-tt">お出かけ・お車</span></a>
+    <a class="pt-tile" href="#others"><span class="pt-ic">📦</span><span class="pt-tt">お届け・宅配</span></a>
+    <a class="pt-tile" href="#others"><span class="pt-ic">♻️</span><span class="pt-tt">買取・収納・引越</span></a>
+  </div>
+  <p class="pt-note">※各専門会社へ直接お申込みいただくサービスです（フロントのお取次ぎではありません）。</p>
+  <a class="pt-all" href="#others">すべてのサービスを見る ›</a>
+</section>
 </div>
 
 
