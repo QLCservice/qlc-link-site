@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<!-- SECURITY-META -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://form.run">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow">
+<!-- SECURITY-META -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QLC Link サービス一覧｜くらしのサポート（試作）</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="家事サポート・生活便利・荷物の保管など、暮らしのお困りごとをまとめてご案内。ネットで完結できる提携サービス一覧です。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="QLC Link｜くらしのサポートサービス一覧">
+<meta property="og:description" content="暮らしの中で、ちょっと助かる。そんなサービスを集めました。家事サポート・生活便利・荷物の保管など。">
+<meta property="og:image" content="https://www.qlc-service.com/ogp-image.png">
+<meta property="og:url" content="https://www.qlc-service.com/">
+<meta property="og:site_name" content="QLC Link">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* ▼▼DESIGN▼▼ この:root内は管理パネルの「デザイン」タブから自動生成されます（手で書かない） ▼▼ */
+  :root{
+    --navy-deep:#11213D;
+    --navy-mid:#1B2D52;
+    --brass:#C9A361;
+    --brass-light:#E3C988;
+    --cream:#F6F1E4;
+    --ink:#0B1626;
+    --text-scale:1;
+    --wide-max:1220px;
+    --texture:1;
+  }
+  /* ▲▲DESIGN▲▲ */
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;
+    background:var(--cream);
+    color:var(--navy-deep);
+  }
+  a{color:inherit;}
+  .serif{font-family:'Noto Serif JP',serif;}
+
+  /* ===== ヘッダー（ロゴ＋クイックナビを1段に統合） ===== */
+  .quick-nav{
+    position:sticky; top:0; z-index:20;
+    display:flex; align-items:center; gap:10px; overflow-x:auto;
+    background:var(--navy-deep);
+    padding:9px 12px;
+    border-bottom:2px solid var(--brass);
+  }
+  .quick-nav .brand{
+    flex:0 0 auto;
+    font-family:'Noto Serif JP',serif;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.04em;
+    color:var(--brass-light);
+    padding-right:6px;
+    border-right:1px solid rgba(201,163,97,0.3);
+    white-space:nowrap;
+  }
+  .quick-nav a{
+    flex:0 0 auto;
+    font-size:12px;
+    color:var(--cream);
+    background:rgba(246,241,228,0.06);
+    border:1px solid rgba(201,163,97,0.4);
+    border-radius:20px;
+    padding:6px 14px;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .quick-nav a:hover{background:rgba(201,163,97,0.2);}
+
+  /* ===== ヒーロー ===== */
+  .hero{
+    background:linear-gradient(165deg, var(--navy-deep), var(--navy-mid));
+    color:var(--cream);
+    text-align:center;
+    padding:26px 20px 22px;
+  }
+  .hero h1{
+    font-family:'Noto Serif JP',serif;
+    font-weight:700;
+    font-size:clamp(18px,4.2vw,26px);
+    margin:0 0 8px;
+    letter-spacing:.02em;
+  }
+  .hero p{
+    margin:0 auto 14px;
+    max-width:440px;
+    line-height:1.7;
+    font-size:calc(13.5px * var(--text-scale));
+    color:#DCE2EE;
+  }
+  .hero p.hero-note{
+    margin:-6px auto 14px;
+    font-size:calc(11.5px * var(--text-scale));
+    line-height:1.65;
+    color:#AEB9CF;
+  }
+  .nameplate{
+    display:inline-block;
+    background:linear-gradient(135deg,var(--brass-light),var(--brass));
+    color:var(--ink);
+    font-family:'Noto Serif JP',serif;
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:.22em;
+    padding:7px 22px;
+    border-radius:4px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+
+  a.nameplate{text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:rgba(255,255,255,.3);}
+  a.nameplate:active{filter:brightness(.92);}
+  /* 上部の固定バー（quick-nav）に見出しが隠れないよう、アンカー移動の位置をずらす */
+  html{scroll-padding-top:70px;}
+  .service-section{scroll-margin-top:70px;}
+
+  /* ===== TERMS (CSS) START（ご利用にあたって）===== */
+  .terms{max-width:760px;margin:6px auto 0;padding:0 16px 8px;scroll-margin-top:70px;}
+  .terms-card{background:#fff;border:1px solid rgba(201,163,97,.45);border-radius:12px;padding:16px 18px 14px;}
+  .terms h2{margin:0 0 8px;font-family:'Noto Serif JP',serif;font-size:15px;color:var(--navy-deep);}
+  .terms ul{margin:0;padding-left:1.2em;}
+  .terms li{font-size:12.5px;line-height:1.9;color:#33312C;margin-bottom:4px;}
+  .terms a{color:var(--navy-deep);text-decoration:underline;}
+  /* ===== TERMS (CSS) END ===== */
+
+  /* ===== QAパネル（全幅・お問い合わせもメニューに統合） ===== */
+  .intro{
+    max-width:760px;
+    margin:0 auto;
+    padding:18px 16px 28px;
+  }
+  .qa-divider{
+    border-top:1px solid rgba(201,163,97,0.25);
+    margin:6px 0 2px;
+  }
+
+  /* ===== QAウィジェット ===== */
+  .qa-widget{
+    background:linear-gradient(165deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+    border:1px solid rgba(201,163,97,0.25);
+    border-radius:12px;
+    box-shadow:0 10px 24px rgba(17,33,61,0.25);
+    display:flex; flex-direction:column;
+    overflow:hidden;
+    min-height:290px;
+  }
+  .qa-header{
+    display:flex; align-items:center; gap:8px;
+    padding:12px 16px;
+    background:linear-gradient(135deg,var(--brass-light),var(--brass));
+  }
+  .qa-header span.title{
+    font-family:'Noto Serif JP',serif; font-weight:700; font-size:13px;
+    letter-spacing:.04em; color:var(--ink);
+  }
+  .qa-log{
+    flex:1; overflow-y:auto; padding:14px 15px; max-height:360px;
+    color:var(--cream); font-size:calc(14px * var(--text-scale)); line-height:1.75;
+  }
+  .qa-log::-webkit-scrollbar{width:6px;}
+  .qa-log::-webkit-scrollbar-thumb{background:rgba(201,163,97,0.35); border-radius:3px;}
+  .qa-msg{margin-bottom:10px; animation:fade .2s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:translateY(0);}}
+  .qa-msg.user{text-align:right; color:var(--brass-light); font-weight:700;}
+  .qa-msg strong{font-family:'Noto Serif JP',serif; color:var(--brass-light); font-weight:500;}
+  .qa-options{display:flex; flex-direction:column; gap:6px; margin:8px 0;}
+  .qa-btn{
+    background:rgba(246,241,228,0.04);
+    border:1px solid rgba(201,163,97,0.3);
+    color:var(--cream);
+    padding:9px 14px;
+    border-radius:18px;
+    font-size:calc(13.5px * var(--text-scale));
+    text-align:left;
+    cursor:pointer;
+  }
+  .qa-btn:hover{background:rgba(201,163,97,0.14); border-color:var(--brass-light);}
+  .qa-link{
+    display:inline-block; margin-top:6px;
+    background:linear-gradient(135deg,var(--brass-light),var(--brass));
+    color:var(--ink); font-family:'Noto Serif JP',serif; font-weight:700;
+    font-size:12.5px; padding:8px 16px; border-radius:6px; text-decoration:none;
+    box-shadow:0 2px 6px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.3);
+  }
+
+  /* ===== サービスセクション ===== */
+  .service-section{max-width:980px; margin:0 auto; padding:0 16px 10px;}
+  .section-bar{
+    font-family:'Noto Serif JP',serif;
+    font-weight:700; font-size:15px; text-align:center;
+    color:var(--cream);
+    background:linear-gradient(90deg, var(--navy-deep), var(--navy-mid));
+    border-top:3px solid var(--brass);
+    border-bottom:3px solid var(--brass);
+    padding:11px 0;
+    margin:22px 0 16px;
+    letter-spacing:.06em;
+  }
+  .section-bar::before, .section-bar::after{content:"◆"; color:var(--brass-light); font-size:10px; margin:0 10px; vertical-align:middle;}
+  .card-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .card{
+    flex:1 1 150px;
+    background:#fff;
+    border:1px solid rgba(17,33,61,0.08);
+    border-left:4px solid var(--brass);
+    border-radius:8px;
+    padding:14px 12px;
+    text-decoration:none;
+    color:var(--navy-deep);
+    display:flex; flex-direction:column; gap:6px;
+    position:relative;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .soon-badge{
+    position:absolute; top:8px; right:8px;
+    background:linear-gradient(135deg,var(--brass-light),var(--brass));
+    color:var(--ink);
+    font-size:9.5px; font-weight:700;
+    padding:2px 9px; border-radius:10px;
+    letter-spacing:.04em;
+    box-shadow:0 1px 4px rgba(0,0,0,0.2);
+  }
+  .card:hover{transform:translateY(-2px); box-shadow:0 8px 18px rgba(17,33,61,0.15);}
+  .card .icon{font-size:23px;}
+  .card .title{font-weight:700; font-size:calc(14.5px * var(--text-scale)); line-height:1.4;}
+  .card .desc{font-size:calc(12.5px * var(--text-scale)); color:#5b6275; line-height:1.65;}
+
+  /* ===== フッター ===== */
+  footer{
+    background:var(--navy-deep); color:#B9C2D6;
+    text-align:center; padding:26px 16px; margin-top:26px;
+    font-size:11.5px; line-height:1.9;
+  }
+  footer a{color:var(--brass-light); text-decoration:none;}
+  footer .company{color:var(--cream); font-weight:700; font-family:'Noto Serif JP',serif; font-size:13px;}
+
+  /* =====================================================
+   * PC・タブレット横画面向け（900px以上）
+   * スマホの見た目は一切変更せず、広い画面のときだけ
+   * ①コンテンツ幅を広げる ②文字を大きくする
+   * ③余白を「意図的な背景」に見せる、の3点を調整します
+   * =====================================================*/
+  @media (min-width:900px){
+    body{
+      background-color:var(--cream);
+      background-image:
+        radial-gradient(ellipse 900px 600px at 8% 0%, rgba(201,163,97,calc(0.10 * var(--texture))), transparent 60%),
+        radial-gradient(ellipse 900px 700px at 100% 100%, rgba(27,45,82,calc(0.07 * var(--texture))), transparent 60%);
+      background-attachment:fixed;
+      background-repeat:no-repeat;
+    }
+    .quick-nav{ justify-content:center; }
+    .hero{ padding:46px 24px 38px; }
+    .hero h1{ font-size:30px; line-height:1.5; }
+    .hero p{ max-width:620px; font-size:calc(15px * var(--text-scale)); }
+    .nameplate{ font-size:13px; padding:8px 26px; }
+    .intro{ max-width:900px; padding:24px 16px 32px; }
+    .qa-widget{ min-height:340px; }
+    .qa-header{ padding:14px 20px; }
+    .qa-header span.title{ font-size:14.5px; }
+    .qa-log{ font-size:calc(15px * var(--text-scale)); padding:18px 22px; max-height:420px; }
+    .qa-btn{ font-size:calc(14.5px * var(--text-scale)); padding:11px 16px; }
+    .service-section{ max-width:var(--wide-max); padding:0 24px 14px; }
+    .section-bar{ font-size:17px; padding:13px 0; }
+    .card-grid{ gap:16px; }
+    .card{ flex:1 1 230px; padding:18px 16px; }
+    .card .icon{ font-size:27px; }
+    .card .title{ font-size:calc(16px * var(--text-scale)); }
+    .card .desc{ font-size:calc(13.5px * var(--text-scale)); line-height:1.7; }
+    footer{ font-size:12.5px; padding:32px 16px; }
+  }
+
+  /* 超ワイドモニター（1700px以上）でも幅が広がりすぎないよう上限を設定 */
+  @media (min-width:1700px){
+    .intro{ max-width:980px; }
+    .service-section{ max-width:1360px; }
+  }
+
+/* =====================================================
+ * 試作：スマホ型／一覧型を、同じHTMLで切り替える
+ * <html data-view="simple|list"> を、JSが画面幅（767px以下＝simple）・?view=・sessionStorage で決める。
+ * 一覧型＝いまの本番トップそのまま。スマホ型＝カテゴリのボタン→そのカテゴリの一覧。
+ * =====================================================*/
+.proto-ribbon{background:#FFF4B8;border-bottom:1.5px dashed #C9A227;color:#5A4A00;font-size:11px;padding:4px 12px;text-align:center;line-height:1.6;}
+.home-tiles,.vsw,.back-home{display:none;}
+.vsw{color:var(--brass-light);font-size:12px;}
+
+html[data-view="simple"] body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;}
+html[data-view="simple"] .proto-ribbon{order:-2;}
+html[data-view="simple"] .quick-nav{order:-1;justify-content:center;padding:10px 12px;}
+html[data-view="simple"] .quick-nav a{display:none;}
+html[data-view="simple"] .quick-nav .brand{border:none;padding:0;font-size:15px;}
+html[data-view="simple"] .hero{order:1;padding:16px 16px 14px;}
+html[data-view="simple"] .hero h1{font-size:18px;line-height:1.55;margin-bottom:0;}
+html[data-view="simple"] .hero p:not(.hero-note){display:none;}
+html[data-view="simple"] .hero p.hero-note{margin:8px auto 0;font-size:11px;}
+html[data-view="simple"] .nameplate{display:none;}
+html[data-view="simple"] .home-tiles{order:2;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 14px 6px;}
+html[data-view="simple"] .home-tiles .lead{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--navy-deep);padding:0 2px;}
+html[data-view="simple"] .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;text-decoration:none;background:#fff;border:1px solid rgba(17,33,61,.1);border-radius:16px;padding:16px 8px 14px;min-height:112px;color:var(--navy-deep);box-shadow:0 2px 6px rgba(17,33,61,.06);}
+html[data-view="simple"] .tile:active{transform:scale(.98);}
+html[data-view="simple"] .tile .ic{font-size:30px;line-height:1;}
+html[data-view="simple"] .tile .tt{font-size:14px;font-weight:700;line-height:1.4;}
+html[data-view="simple"] .tile small{display:block;font-size:11px;font-weight:400;color:#6b7387;margin-top:2px;}
+html[data-view="simple"] .tile.wide{grid-column:1/-1;flex-direction:row;min-height:0;gap:12px;padding:13px 14px;background:var(--navy-deep);color:var(--cream);border:none;}
+html[data-view="simple"] .tile.wide .ic{font-size:26px;}
+html[data-view="simple"] .tile.wide small{color:#C9D1E2;}
+html[data-view="simple"] .tile.wide .tx{text-align:left;}
+html[data-view="simple"] .service-section{display:none;order:3;padding:0 14px 8px;}
+html[data-view="simple"] .service-section.on{display:block;}
+html[data-view="simple"] .back-home{display:inline-flex;align-items:center;gap:6px;margin:12px 0 0;padding:8px 4px;color:var(--navy-deep);font-weight:700;font-size:14px;text-decoration:none;}
+html[data-view="simple"] .section-bar{margin:6px 0 12px;font-size:15px;padding:10px 0;}
+html[data-view="simple"] .card-grid{flex-direction:column;gap:8px;}
+html[data-view="simple"] .card{flex:none;display:grid;grid-template-columns:52px 1fr;column-gap:12px;row-gap:2px;align-items:center;border-left-width:1px;border-radius:14px;padding:11px 12px;min-height:64px;}
+html[data-view="simple"] .card:hover{transform:none;box-shadow:none;}
+html[data-view="simple"] .card .icon{grid-row:1/3;font-size:21px;line-height:1.15;text-align:center;background:#F3EEE3;border-radius:12px;padding:8px 2px;overflow:hidden;word-break:break-all;}
+html[data-view="simple"] .card .title{grid-column:2;font-size:14.5px;}
+html[data-view="simple"] .card .desc{grid-column:2;font-size:11.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+html[data-view="simple"] .soon-badge{top:6px;right:8px;}
+html[data-view="simple"] .intro{order:4;padding:6px 14px 16px;}
+html[data-view="simple"] .terms{order:5;}
+html[data-view="simple"] footer{order:6;margin-top:10px;}
+/* カテゴリを開いているあいだは、トップの案内を隠して一覧に集中させる */
+html[data-view="simple"] body.cat-open .hero,
+html[data-view="simple"] body.cat-open .intro,
+html[data-view="simple"] body.cat-open .terms{display:none;}
+
+@media print{
+  html[data-view] .home-tiles,html[data-view] .back-home,html[data-view] .vsw,html[data-view] .proto-ribbon{display:none !important;}
+  html[data-view="simple"] .service-section{display:block !important;}
+  html[data-view="simple"] .hero p:not(.hero-note){display:block !important;}
+  html[data-view="simple"] .intro,html[data-view="simple"] .terms{display:block !important;}
+  html[data-view="simple"] body.cat-open .hero{display:block !important;}
+}
+
+</style>
+</head>
+<body>
+<div class="proto-ribbon">🔧 試作（確認用）です。本番のトップは変わりません。画面幅でスマホ型／一覧型が切り替わります。</div>
+
+<nav class="quick-nav">
+  <span class="brand">QLC Link</span>
+  <a href="#house">🧹 クリーニング・リペア</a>
+  <a href="#help">🤝 家事・くらしのお手伝い</a>
+  <a href="#pcsmart">💻 パソコン・スマホ</a>
+  <a href="#drive">🚕 お出かけ・お車</a>
+  <a href="#delivery">🌷 お届け・宅配</a>
+  <a href="#storage">📦 リサイクル・買取・収納・お引越し</a>
+</nav>
+
+<section class="hero">
+  <h1>暮らしの中で、ちょっと助かる。<br>そんなサービスを集めました。</h1>
+  <p>アイコンをタップ（クリック）してお進みください。メニューにないサービスや、その他ご要望は、下のコンシェルジュの「お問い合わせ」メニューよりご連絡ください。</p>
+  <p class="hero-note" id="heroNote">全国版のため、お住まいのエリアによっては、ご利用いただけないサービスがあります。ご利用の前に、各事業者のサイトやお問い合わせ先で、対応エリアをご確認ください。</p>
+  <script>/* 全国版のみ表示。地域版（親のindex.htmlから自動生成されるため、ここで除く） */(function(){var f=(location.pathname||'').split('/').filter(Boolean)[0]||'';if(['kanto','kansai','tokai','west'].indexOf(f)>=0){var e=document.getElementById('heroNote');if(e&&e.parentNode)e.parentNode.removeChild(e);}})();</script>
+  <a class="nameplate" href="#qaLog">CONCIERGE</a>
+</section>
+
+<div class="home-tiles" id="homeTiles" aria-label="サービスのカテゴリ"></div>
+
+<div class="intro">
+  <div class="qa-widget">
+    <div class="qa-header"><span>🛎️</span><span class="title">QLC Link コンシェルジュ</span></div>
+    <div class="qa-log" id="qaLog">
+      <div class="qa-msg">お気軽にご質問をどうぞ。<strong>QLC Link</strong>の提携サービスについて案内人がご案内いたします。知りたいカテゴリを選択してください。</div>
+      <div class="qa-options" id="qaMain"></div>
+    </div>
+  </div>
+</div>
+
+<div id="house" class="service-section"></div>
+<div id="help" class="service-section"></div>
+<div id="pcsmart" class="service-section"></div>
+<div id="drive" class="service-section"></div>
+<div id="delivery" class="service-section"></div>
+<div id="storage" class="service-section"></div>
+
+<!-- ===== TERMS START（ご利用にあたって。文面を直すときは、このブロックだけ）===== -->
+<section class="terms" id="terms" aria-label="ご利用にあたって">
+  <div class="terms-card">
+    <h2>ご利用にあたって</h2>
+    <ul>
+      <li>QLC Linkは、株式会社クオリティライフ・コンシェルジュ（以下「当社」）が、暮らしのお困りごとに対応するサービスをご案内するものです。掲載のサービスは、各事業者がご提供するものです。</li>
+      <li>お申込み・ご契約・お支払いは、お客様と各事業者との直接のお取引です。お申込みの際にご入力いただく個人情報は、各事業者が取り扱います。</li>
+      <li>料金・受付時間・対応エリアなどは変わることがあります。お申込みの前に、各事業者のページで最新の内容をご確認ください。</li>
+      <li>事業者と連絡がつかないなど、ご利用中にお困りのときは、コンシェルジュの「お問い合わせ」からご連絡ください。当社から各事業者へ、可能な範囲でおつなぎします。お問い合わせでお預かりする情報は、ご対応のためにのみ使用します（<a href="https://www.qlc-service.com/qlc-link/privacy-policy">プライバシーポリシー</a>）。</li>
+    </ul>
+  </div>
+</section>
+<!-- ===== TERMS END ===== -->
+
+<footer>
+  <div class="company">株式会社クオリティライフ・コンシェルジュ</div>
+  [東京本社] 〒108-0014 東京都港区芝5-13-15<br>
+  <a href="#terms">ご利用にあたって</a> 　 <a href="https://www.qlc-service.com/qlc-link/privacy-policy">プライバシーポリシー</a> 　 <a href="https://www.qlc-service.com/qlc-link/compliance">コンプライアンスについて</a><br>
+  <a href="#" id="vsw" class="vsw"></a><br>
+  Copyright © 2026 QUALITY LIFE-CONCIERGE. All Rights Reserved
+</footer>
+
+<script>
+const BASE = 'https://www.qlc-service.com/qlc-link/';
+
+const ACCESS_BID = 'home-test';
+const ACCESS_LOG_URL = 'https://script.google.com/macros/s/AKfycbz07q7G3kYMk25qL6eu64IMKClKTscHtt4JWagyDkXWCW4c6SDmRiKUTqjCuh8UyfZH/exec';
+function logAccess(type, label) {
+  try {
+    var img = new Image();
+    img.src = ACCESS_LOG_URL + '?log=1&bid=' + encodeURIComponent(ACCESS_BID) + '&type=' + encodeURIComponent(type) + '&label=' + encodeURIComponent(label || '') + '&t=' + Date.now();
+  } catch (e) {}
+}
+/* pageview は下の表示切替のあとに送る */
+
+/* ▼▼ この2つは Google スプレッドシートの内容から自動生成されます（手で書かない） ▼▼ */
+const DATA = {
+  "house": {
+    "label": "クリーニング・リペア",
+    "icon": "🧹",
+    "items": [
+      {
+        "slug": "laundry-delivery",
+        "icon": "👕👔",
+        "title": "宅配クリーニング",
+        "desc": "衣類・布団の宅配クリーニング。保管12か月無料、送料無料（一部地域を除く）"
+      },
+      {
+        "slug": "futon-cleaning",
+        "icon": "🛏️✨",
+        "title": "布団クリーニング",
+        "desc": "羽毛布団・毛布まで、宅配でお預かり。保管12か月無料。居住者様は5%オフ"
+      },
+      {
+        "slug": "shoeshine",
+        "icon": "👞👟👜",
+        "title": "靴磨き・靴修理",
+        "desc": "職人による靴・革製品の本格メンテナンス。スニーカークリーニングも承ります。"
+      },
+      {
+        "slug": "knifesharpening",
+        "icon": "🔪",
+        "title": "包丁研ぎサービス",
+        "desc": "ご自宅の包丁を熟練の職人が一本一本丁寧に研ぎ上げます。"
+      },
+      {
+        "slug": "carwash",
+        "icon": "🚗✨",
+        "title": "出張洗車",
+        "desc": "ご自宅や勤務先の駐車場まで伺うウォーターレス出張洗車。初回ご利用は20%OFF。東京・神奈川・埼玉・大阪・兵庫・福岡の一部エリアで対応（詳しくは詳細ページへ）"
+      }
+    ]
+  },
+  "help": {
+    "label": "家事・くらしのお手伝い",
+    "icon": "🤝",
+    "items": [
+      {
+        "slug": "housekeeping",
+        "icon": "🧺",
+        "title": "家事代行",
+        "desc": "掃除・洗濯・料理など日常の家事をサポート"
+      },
+      {
+        "slug": "housecleaning",
+        "icon": "✨",
+        "title": "ハウスクリーニング",
+        "desc": "専門スタッフによる水まわり・空調等の徹底清掃"
+      },
+      {
+        "slug": "chef",
+        "icon": "🍳",
+        "title": "出張料理",
+        "desc": "食のエキスパートが自宅を訪問し、ご希望に合わせた料理を提供（首都圏エリア）"
+      },
+      {
+        "slug": "childcare",
+        "icon": "👶",
+        "title": "ベビーシッター",
+        "desc": "大切なお子様を安心してお任せできるチャイルドケア"
+      },
+      {
+        "slug": "senior-care",
+        "icon": "👵",
+        "title": "シニアケア",
+        "desc": "ご家族の暮らしや介護を優しくサポート"
+      },
+      {
+        "slug": "petcare",
+        "icon": "🐶",
+        "title": "ペットケア",
+        "desc": "大切なペットのシッター・ホテルサービス"
+      },
+      {
+        "slug": "medical-night",
+        "icon": "🏥",
+        "title": "夜間の救急・医療相談",
+        "desc": "夜間の急な不調を専門家に相談"
+      }
+    ]
+  },
+  "pcsmart": {
+    "label": "パソコン・スマホのお困りごと",
+    "icon": "💻",
+    "items": [
+      {
+        "slug": "pchospital",
+        "icon": "💻",
+        "title": "パソコン・ネット訪問サポート",
+        "desc": "デジタルのプロがご自宅に訪問し、データを守りながらPCのお困りごとを解決"
+      },
+      {
+        "slug": "smahospital",
+        "icon": "📱",
+        "title": "スマホ・タブレット宅配修理",
+        "desc": "故障したスマホ・タブレットを宅配でお預かりして修理"
+      },
+      {
+        "slug": "digitalhospital",
+        "icon": "🏠",
+        "title": "住まいのデジタルサポート",
+        "desc": "住まいのIoT化を、設置・設定・使い方までプロが訪問サポート"
+      }
+    ]
+  },
+  "drive": {
+    "label": "お出かけ・お車",
+    "icon": "🚕",
+    "items": [
+      {
+        "slug": "taxi",
+        "icon": "🚕",
+        "title": "タクシー手配",
+        "desc": "アプリで手軽に呼べる配車サービス"
+      },
+      {
+        "slug": "hirecar",
+        "icon": "🚘",
+        "title": "ハイヤー",
+        "desc": "大切な移動を支える上質なハイヤー"
+      },
+      {
+        "slug": "rentacarcontact",
+        "icon": "🚗",
+        "title": "レンタカー",
+        "desc": "お得な提携価格でご利用いただけます"
+      }
+    ]
+  },
+  "delivery": {
+    "label": "お届け・宅配",
+    "icon": "🌷",
+    "items": [
+      {
+        "slug": "water-delivery",
+        "icon": "💧",
+        "title": "お水の宅配",
+        "desc": "安心・美味しいお水のサーバー宅配"
+      },
+      {
+        "slug": "flower-delivery",
+        "icon": "🌹",
+        "title": "フラワーデリバリー",
+        "desc": "お祝いや日常に彩りを添えるお花の宅配"
+      },
+      {
+        "slug": "rental",
+        "icon": "🛠",
+        "title": "各種レンタル",
+        "desc": "ベビー用品やイベント用品を手軽にレンタル"
+      },
+      {
+        "slug": "futon-rental",
+        "icon": "🛏️",
+        "title": "布団レンタル",
+        "desc": "来客用の布団を必要な分だけ、全国どこでも宅配レンタル"
+      },
+      {
+        "slug": "delivery",
+        "icon": "📦",
+        "title": "宅配便の集荷連絡先",
+        "desc": "荷物発送に便利な集荷受付窓口"
+      }
+    ]
+  },
+  "storage": {
+    "label": "リサイクル・買取・収納・お引越し",
+    "icon": "📦",
+    "items": [
+      {
+        "slug": "reuse",
+        "icon": "👜👗",
+        "title": "不用品の宅配買取",
+        "desc": "箱に詰めて送るだけのリユース買取"
+      },
+      {
+        "slug": "book-reuse",
+        "icon": "📚",
+        "title": "本の買取・リユース",
+        "desc": "ブックオフが本・漫画を宅配買取"
+      },
+      {
+        "slug": "organizing",
+        "icon": "🗄️",
+        "title": "整理収納・おかたづけ",
+        "desc": "プロが収納の仕組み作りをサポート"
+      },
+      {
+        "slug": "storage",
+        "icon": "🧳",
+        "title": "宅配トランクルーム",
+        "desc": "スマホで預入・取出しできる収納サービス"
+      },
+      {
+        "slug": "lifeorganize",
+        "icon": "🌱",
+        "title": "ライフオーガナイズ",
+        "desc": "くらし全体の最適化をサポート"
+      },
+      {
+        "slug": "photo-digitize",
+        "icon": "📷🎞",
+        "title": "おもいで写真デジタイズ",
+        "desc": "古い写真・ビデオを劣化しないデータへ"
+      },
+      {
+        "slug": "moving",
+        "icon": "🚚",
+        "title": "お引越し案内",
+        "desc": "大手引越し業者を提携割引でご案内"
+      },
+      {
+        "slug": "postcard-print",
+        "icon": "✉️",
+        "title": "はがき印刷",
+        "desc": "年賀状・喪中・転居などのはがき・挨拶状をWebで注文（ネットメイシ）"
+      }
+    ]
+  }
+};
+const FAQDATA = [
+  {
+    "id": "F001",
+    "category": "提携サービス共通",
+    "question": "このサービスの料金はいくらですか？",
+    "answer": "料金の詳細は各サービスの案内ページをご確認ください。",
+    "order": 1
+  },
+  {
+    "id": "F004",
+    "category": "お問い合わせ",
+    "question": "回答はどのくらいで来ますか？",
+    "answer": "お問い合わせは緊急の連絡先ではございません。営業日に順番に内容を確認のうえ、担当より回答いたします。",
+    "order": 1
+  },
+  {
+    "id": "F002",
+    "category": "提携サービス共通",
+    "question": "申し込み方法を教えてください",
+    "answer": "案内ページに申し込み方法を記載しております。ページ内のご案内に沿ってお申し込みください。",
+    "order": 2
+  },
+  {
+    "id": "F003",
+    "category": "提携サービス共通",
+    "question": "このサービスは今すぐ使えますか？",
+    "answer": "サービスの提供可否や受付状況は案内ページにて最新情報をご確認いただけます。ご不明な点はお問い合わせボタンよりご連絡ください。",
+    "order": 3
+  }
+];
+/* ▲▲ ここまで自動生成 ▲▲ */
+
+const FAQINDEX = (function(){
+  const order = [];
+  const map = {};
+  FAQDATA.forEach(item => {
+    if (!map[item.category]) { map[item.category] = []; order.push(item.category); }
+    map[item.category].push(item);
+  });
+  order.forEach(c => map[c].sort((a,b) => (a.order||0) - (b.order||0)));
+  return { order, map };
+})();
+
+/* ---- カードグリッドを描画 ---- */
+Object.keys(DATA).forEach(key => {
+  const group = DATA[key];
+  const section = document.getElementById(key);
+  const bar = document.createElement('h2');
+  bar.className = 'section-bar';
+  bar.textContent = group.label;
+  const grid = document.createElement('div');
+  grid.className = 'card-grid';
+  group.items.forEach(item => {
+    const a = document.createElement('a');
+    a.className = 'card';
+    a.href = item.external_url || (BASE + item.slug + '.html');
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    const badge = item.soon ? '<span class="soon-badge">近日公開</span>' : '';
+    a.innerHTML = `${badge}<div class="icon">${item.icon}</div><div class="title">${item.title}</div><div class="desc">${item.desc}</div>`;
+    a.addEventListener('click', () => logAccess('click', item.title));
+    grid.appendChild(a);
+  });
+  section.appendChild(bar);
+  section.appendChild(grid);
+});
+
+/* ---- QAコンシェルジュ ---- */
+const qaLog = document.getElementById('qaLog');
+function scrollLog(){
+  if (qaLog.scrollTo) {
+    try { qaLog.scrollTo({top: qaLog.scrollHeight, behavior:'smooth'}); return; } catch(e) {}
+  }
+  qaLog.scrollTop = qaLog.scrollHeight;
+}
+const qaMain = document.getElementById('qaMain');
+
+function renderMain(){
+  qaMain.innerHTML = '';
+  Object.keys(DATA).forEach(key => {
+    const group = DATA[key];
+    const btn = document.createElement('button');
+    btn.className = 'qa-btn';
+    btn.textContent = `${group.icon} ${group.label}`;
+    btn.onclick = () => selectGroup(key);
+    qaMain.appendChild(btn);
+  });
+  if (FAQDATA.length > 0) {
+    const faqBtn = document.createElement('button');
+    faqBtn.className = 'qa-btn';
+    faqBtn.textContent = '❓ よくある質問';
+    faqBtn.onclick = selectFaqMain;
+    qaMain.appendChild(faqBtn);
+  }
+  const divider = document.createElement('div');
+  divider.className = 'qa-divider';
+  qaMain.appendChild(divider);
+  const inquiryBtn = document.createElement('button');
+  inquiryBtn.className = 'qa-btn';
+  inquiryBtn.textContent = '📩 お問い合わせ';
+  inquiryBtn.onclick = showInquiry;
+  qaMain.appendChild(inquiryBtn);
+}
+renderMain();
+
+function addMsg(html, isUser){
+  const div = document.createElement('div');
+  div.className = 'qa-msg' + (isUser ? ' user' : '');
+  div.innerHTML = html;
+  qaLog.appendChild(div);
+  scrollLog();
+  return div;
+}
+
+function showInquiry(){
+  addMsg('お問い合わせ', true);
+  setTimeout(() => {
+    addMsg('掲載しているサービスの内容やご連絡先は、提携事業者様のご都合により変更・終了となる場合がございます。おつながりにくい場合や情報が古いと感じられた際は、お手数ですがこちらからご連絡ください。最新の状況を確認のうえご案内いたします。<br>こちらのお問い合わせは、緊急のご連絡先ではございません。営業日に順番に内容を確認のうえ、担当よりご回答いたします。チャットのような即時のお返事ではない点、あらかじめご了承ください。<br><a class="qa-link" href="https://form.run/@ql-c-vQpklahxKsM7wKGR06T5" target="_blank" rel="noopener noreferrer">➔ お問い合わせフォームを開く</a>');
+    const optDiv = document.createElement('div');
+    optDiv.className = 'qa-options';
+    const back = document.createElement('button');
+    back.className = 'qa-btn';
+    back.textContent = '↩︎ 最初のメニューに戻る';
+    back.onclick = backToMain;
+    optDiv.appendChild(back);
+    qaLog.appendChild(optDiv);
+    scrollLog();
+  }, 250);
+}
+
+function selectGroup(key){
+  const group = DATA[key];
+  addMsg(group.label, true);
+  setTimeout(() => {
+    addMsg(`<strong>${group.label}</strong>ですね。気になる項目をお選びください。`);
+    const optDiv = document.createElement('div');
+    optDiv.className = 'qa-options';
+    group.items.forEach(item => {
+      const btn = document.createElement('button');
+      btn.className = 'qa-btn';
+      btn.textContent = `${item.icon} ${item.title}` + (item.soon ? '（近日公開）' : '');
+      btn.onclick = () => showDetail(key, item);
+      optDiv.appendChild(btn);
+    });
+    const back = document.createElement('button');
+    back.className = 'qa-btn';
+    back.textContent = '↩︎ 最初のメニューに戻る';
+    back.onclick = backToMain;
+    optDiv.appendChild(back);
+    qaLog.appendChild(optDiv);
+    scrollLog();
+  }, 250);
+}
+
+function showDetail(key, item){
+  setTimeout(() => {
+    const soonNote = item.soon ? `<br><span style="color:var(--brass-light);font-size:11.5px;">※現在サービス開発中です。公開まで今しばらくお待ちください。</span>` : '';
+    addMsg(`<strong>【${item.title}】</strong><br>${item.desc}。${soonNote}<br><a class="qa-link" href="${item.external_url || (BASE + item.slug + '.html')}" target="_blank" rel="noopener noreferrer">➔ ${item.title}専用ページを見る</a>`);
+    const optDiv = document.createElement('div');
+    optDiv.className = 'qa-options';
+    const back = document.createElement('button');
+    back.className = 'qa-btn';
+    back.textContent = '↩︎ 他のカテゴリを見る';
+    back.onclick = backToMain;
+    optDiv.appendChild(back);
+    qaLog.appendChild(optDiv);
+    scrollLog();
+  }, 200);
+}
+
+function selectFaqMain(){
+  addMsg('よくある質問', true);
+  setTimeout(() => {
+    addMsg('どのジャンルのご質問ですか？');
+    const optDiv = document.createElement('div');
+    optDiv.className = 'qa-options';
+    FAQINDEX.order.forEach(cat => {
+      const btn = document.createElement('button');
+      btn.className = 'qa-btn';
+      btn.textContent = `🔸 ${cat}`;
+      btn.onclick = () => selectFaqCategory(cat);
+      optDiv.appendChild(btn);
+    });
+    const back = document.createElement('button');
+    back.className = 'qa-btn';
+    back.textContent = '↩︎ 最初のメニューに戻る';
+    back.onclick = backToMain;
+    optDiv.appendChild(back);
+    qaLog.appendChild(optDiv);
+    scrollLog();
+  }, 250);
+}
+
+function selectFaqCategory(cat){
+  addMsg(cat, true);
+  setTimeout(() => {
+    addMsg(`<strong>${cat}</strong>に関するご質問です。気になる項目をお選びください。`);
+    const optDiv = document.createElement('div');
+    optDiv.className = 'qa-options';
+    FAQINDEX.map[cat].forEach(item => {
+      const btn = document.createElement('button');
+      btn.className = 'qa-btn';
+      btn.textContent = `❔ ${item.question}`;
+      btn.onclick = () => showFaqAnswer(item);
+      optDiv.appendChild(btn);
+    });
+    const back = document.createElement('button');
+    back.className = 'qa-btn';
+    back.textContent = '↩︎ 最初のメニューに戻る';
+    back.onclick = backToMain;
+    optDiv.appendChild(back);
+    qaLog.appendChild(optDiv);
+    scrollLog();
+  }, 250);
+}
+
+function showFaqAnswer(item){
+  setTimeout(() => {
+    addMsg(`<strong>Q. ${item.question}</strong><br>${item.answer}`);
+    const optDiv = document.createElement('div');
+    optDiv.className = 'qa-options';
+    const back = document.createElement('button');
+    back.className = 'qa-btn';
+    back.textContent = '↩︎ 最初のメニューに戻る';
+    back.onclick = backToMain;
+    optDiv.appendChild(back);
+    qaLog.appendChild(optDiv);
+    scrollLog();
+  }, 200);
+}
+
+function backToMain(){
+  addMsg('最初に戻る', true);
+  setTimeout(() => {
+    addMsg('知りたいカテゴリを選択してください。');
+    renderMain();
+    qaLog.appendChild(qaMain);
+    scrollLog();
+  }, 250);
+}
+
+/* ===== 試作：表示の切り替え（スマホ型 simple／一覧型 list） ===== */
+(function () {
+  var root = document.documentElement, body = document.body;
+  var mq = window.matchMedia('(max-width: 767px)');
+  var q = new URLSearchParams(location.search).get('view');
+  var saved = null;
+  try { saved = sessionStorage.getItem('qlcView'); } catch (e) {}
+  var ok = function (v) { return v === 'simple' || v === 'list'; };
+  var forced = ok(q) ? q : (ok(saved) ? saved : null);
+  var reason = ok(q) ? 'param' : (ok(saved) ? 'manual' : 'auto');
+  var view = null;
+
+  // カテゴリのボタン（スマホ型のホーム）を、いまのデータから作る
+  var tiles = document.getElementById('homeTiles');
+  var html = '<div class="lead">知りたいカテゴリを選んでください</div>';
+  Object.keys(DATA).forEach(function (key) {
+    var g = DATA[key];
+    html += '<a class="tile" href="#' + key + '" data-k="' + key + '"><span class="ic">' + g.icon + '</span><span class="tt">' + g.label + '<small>' + g.items.length + '件</small></span></a>';
+  });
+  html += '<a class="tile wide" href="#qaLog" data-k="qa"><span class="ic">💬</span><span class="tx"><span class="tt">よくある質問・お問い合わせ</span><small>コンシェルジュにたずねる</small></span></a>';
+  tiles.innerHTML = html;
+  tiles.addEventListener('click', function (e) {
+    var a = e.target.closest('a.tile'); if (a) logAccess('click', 'カテゴリ：' + a.getAttribute('data-k'));
+  });
+
+  // 各カテゴリの先頭に「もどる」を足す
+  Object.keys(DATA).forEach(function (key) {
+    var sec = document.getElementById(key);
+    var b = document.createElement('a');
+    b.className = 'back-home'; b.href = '#'; b.textContent = '← カテゴリにもどる';
+    sec.insertBefore(b, sec.firstChild);
+  });
+
+  function route() {
+    var h = decodeURIComponent((location.hash || '').slice(1));
+    var open = view === 'simple' && DATA[h] ? h : null;
+    Object.keys(DATA).forEach(function (k) { document.getElementById(k).classList.toggle('on', k === open); });
+    body.classList.toggle('cat-open', !!open);
+    if (open) window.scrollTo(0, 0);
+  }
+  function label() {
+    var s = document.getElementById('vsw');
+    s.textContent = view === 'simple' ? '一覧で見る（パソコン向けの表示）' : 'かんたん表示で見る（スマホ向け）';
+  }
+  function apply(first) {
+    var v = forced || (mq.matches ? 'simple' : 'list');
+    var changed = v !== view;
+    view = v;
+    root.setAttribute('data-view', view);
+    root.setAttribute('data-view-reason', reason);
+    label(); route();
+    if (first) logAccess('pageview', document.title + '｜表示:' + view + '(' + reason + ')');
+    return changed;
+  }
+  document.getElementById('vsw').addEventListener('click', function (e) {
+    e.preventDefault();
+    forced = view === 'simple' ? 'list' : 'simple'; reason = 'manual';
+    try { sessionStorage.setItem('qlcView', forced); } catch (x) {}
+    logAccess('click', '表示切替：' + forced);
+    apply(false);
+    window.scrollTo(0, 0);
+  });
+  var onMq = function () { if (!forced) apply(false); };
+  if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
+  window.addEventListener('hashchange', route);
+  apply(true);
+})();
+
+</script>
+
+<script src="/text-size.js"></script>
+</body>
+</html>
