@@ -369,6 +369,12 @@ body:has(dialog.qa-sheet[open]){overflow:hidden;}
   html[data-view="simple"] .section-bar{text-align:center !important;color:var(--cream) !important;background:var(--navy-deep) !important;}
 }
 
+.mcap{display:none;}
+html[data-view="simple"] .mcap{display:block;margin:6px 2px 0;font-size:13px;color:#7A5C1E;}
+html[data-view="simple"]:not([data-detail="on"]) .card{position:relative;box-shadow:0 2px 5px rgba(0,0,0,.08);}
+html[data-view="simple"]:not([data-detail="on"]) .card::after{content:"›";position:absolute;top:2px;right:7px;font-size:17px;font-weight:700;color:#888;}
+html[data-view="simple"] .card:active{transform:scale(.97);}
+
 </style>
 </head>
 <body>
@@ -992,7 +998,8 @@ function backToMain(){
     '</div>' +
     '<div class="seg" role="group" aria-label="表示のしかた"><span>表示：</span>' +
     '<button type="button" data-d="off" aria-pressed="true">アイコン</button>' +
-    '<button type="button" data-d="on" aria-pressed="false">くわしく</button></div>';
+    '<button type="button" data-d="on" aria-pressed="false">くわしく</button></div>' +
+    '<p class="mcap">気になるサービスを押すと、くわしい案内が開きます</p>';
   mbar.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.hasAttribute('data-q')) {
