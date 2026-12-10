@@ -314,7 +314,7 @@ html[data-view="simple"] .nameplate{display:none;}
 html[data-view="simple"] .home-tiles{order:2;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 14px 6px;}
 html[data-view="simple"] .home-tiles .lead{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--navy-deep);padding:0 2px;}
 html[data-view="simple"] .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;text-decoration:none;background:#fff;border:1px solid rgba(17,33,61,.1);border-radius:16px;padding:16px 8px 14px;min-height:112px;color:var(--navy-deep);box-shadow:0 2px 6px rgba(17,33,61,.06);}
-html[data-view="simple"] .tile:active{transform:scale(.98);}
+html[data-view="simple"] .tile:active,html[data-view="simple"] .card:active{opacity:.75;transform:scale(.98);}
 html[data-view="simple"] .tile .ic{font-size:30px;line-height:1;}
 html[data-view="simple"] .tile .tt{font-size:14.5px;font-weight:700;line-height:1.45;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;}
 html[data-view="simple"] .tile small{display:block;font-size:12px;font-weight:400;color:#6b7387;margin-top:2px;}
@@ -324,7 +324,7 @@ html[data-view="simple"] .tile.wide small{color:#C9D1E2;}
 html[data-view="simple"] .tile.wide .tx{text-align:left;}
 html[data-view="simple"] .service-section{display:none;order:3;padding:0 14px 8px;}
 html[data-view="simple"] .service-section.on{display:block;}
-html[data-view="simple"] .back-home{display:flex;align-items:center;gap:6px;position:sticky;top:44px;z-index:10;margin:0 -14px;padding:12px 18px;min-height:48px;background:var(--cream);border-bottom:1px solid rgba(201,163,97,.35);color:var(--navy-deep);font-weight:700;font-size:15px;text-decoration:none;}
+html[data-view="simple"] .back-home{display:flex;align-items:center;gap:6px;position:sticky;top:var(--nav-h,44px);z-index:10;margin:0 -14px;padding:12px 18px;min-height:48px;background:var(--cream);border-bottom:1px solid rgba(201,163,97,.35);color:var(--navy-deep);font-weight:700;font-size:15px;text-decoration:none;}
 html[data-view="simple"] .section-bar:focus{outline:none;}
 html[data-view="simple"] .section-bar{margin:14px 0 12px;font-size:15px;padding:10px 0;}
 html[data-view="simple"] .card-grid{flex-direction:column;gap:8px;}
@@ -333,11 +333,11 @@ html[data-view="simple"] .card:hover{transform:none;box-shadow:none;}
 html[data-view="simple"] .card .icon{grid-row:1/3;font-size:21px;line-height:1.15;text-align:center;background:#F3EEE3;border-radius:12px;padding:8px 2px;overflow:hidden;word-break:break-all;}
 html[data-view="simple"] .card .title{grid-column:2;font-size:15.5px;}
 html[data-view="simple"] .card::after{content:"›";grid-column:3;grid-row:1/3;color:var(--brass);font-size:24px;font-weight:700;align-self:center;}
-html[data-view="simple"] .card .desc{grid-column:2;font-size:12.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+html[data-view="simple"] .card .desc{grid-column:2;font-size:13.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 html[data-view="simple"] .soon-badge{top:6px;right:8px;}
 html[data-view="simple"] .intro{order:4;padding:6px 14px 16px;}
 html[data-view="simple"] .terms{order:5;}
-html[data-view="simple"] footer{order:6;margin-top:10px;}
+html[data-view="simple"] footer{order:6;margin-top:auto;}
 /* カテゴリを開いているあいだは、トップの案内を隠して一覧に集中させる */
 html[data-view="simple"] body.cat-open .home-tiles,
 html[data-view="simple"] body.cat-open .hero,
@@ -345,6 +345,13 @@ html[data-view="simple"] body.cat-open .intro,
 html[data-view="simple"] body.cat-open .terms{display:none;}
 
 @media print{
+  html[data-view="simple"] body{display:block !important;min-height:auto !important;}
+  html[data-view="simple"] .quick-nav a{display:inline-block !important;}
+  html[data-view="simple"] .card-grid{flex-direction:row !important;flex-wrap:wrap !important;}
+  html[data-view="simple"] .card{display:flex !important;flex-direction:column !important;min-height:0 !important;}
+  html[data-view="simple"] .card::after{display:none !important;}
+  html[data-view="simple"] .card .desc{display:block !important;-webkit-line-clamp:unset !important;}
+  html[data-view="simple"] .hero h1{font-size:26px !important;}
   html[data-view] .home-tiles,html[data-view] .back-home,html[data-view] .vsw,html[data-view] .proto-ribbon{display:none !important;}
   html[data-view="simple"] .service-section{display:block !important;}
   html[data-view="simple"] .hero p:not(.hero-note){display:block !important;}
@@ -917,7 +924,10 @@ function backToMain(){
   html += '<a class="tile wide" href="#qaLog" data-k="qa"><span class="ic">💬</span><span class="tx"><span class="tt">よくある質問・お問い合わせ</span><small>コンシェルジュにたずねる</small></span></a>';
   tiles.innerHTML = html;
   tiles.addEventListener('click', function (e) {
-    var a = e.target.closest('a.tile'); if (a) { fromHome = true; lastTile = a; logAccess('click', 'カテゴリ：' + a.getAttribute('data-k')); }
+    var a = e.target.closest('a.tile'); if (!a) return;
+    var k = a.getAttribute('data-k');
+    logAccess('click', 'カテゴリ：' + k);
+    if (DATA[k]) { fromHome = true; lastTile = a; } else { fromHome = false; lastTile = null; }
   });
 
   // 各カテゴリの先頭に「もどる」を足す
@@ -934,13 +944,25 @@ function backToMain(){
   });
 
   function route() {
-    var h = decodeURIComponent((location.hash || '').slice(1));
+    var h = ''; try { h = decodeURIComponent((location.hash || '').slice(1)); } catch (x) {}
     var open = view === 'simple' && DATA[h] ? h : null;
     Object.keys(DATA).forEach(function (k) { document.getElementById(k).classList.toggle('on', k === open); });
     body.classList.toggle('cat-open', !!open);
-    if (open) { window.scrollTo(0, 0); var bar = document.getElementById(open).querySelector('.section-bar'); bar.setAttribute('tabindex', '-1'); bar.focus({ preventScroll: true }); }
-    else if (lastTile && view === 'simple') { try { lastTile.focus({ preventScroll: true }); } catch (x) {} }
+    if (open) {
+      // ブラウザ標準のアンカー移動より後に、先頭へ戻して見出しにフォーカス
+      requestAnimationFrame(function () {
+        window.scrollTo(0, 0);
+        var bar = document.getElementById(open).querySelector('.section-bar');
+        bar.setAttribute('tabindex', '-1'); bar.focus({ preventScroll: true });
+      });
+    } else if (lastTile && view === 'simple' && !h) {
+      try { lastTile.focus({ preventScroll: true }); } catch (x) {}
+      lastTile = null;
+    }
   }
+  // 文字拡大の端末でも、戻るバーがヘッダーの下に収まるよう、ヘッダーの実高さを測る
+  function syncNavHeight() { var n = document.querySelector('.quick-nav'); if (n) root.style.setProperty('--nav-h', n.offsetHeight + 'px'); }
+  window.addEventListener('resize', syncNavHeight);
   function label() {
     var s = document.getElementById('vsw');
     s.textContent = view === 'simple' ? '一覧で見る（パソコン向けの表示）' : 'かんたん表示で見る（スマホ向け）';
@@ -951,7 +973,7 @@ function backToMain(){
     view = v;
     root.setAttribute('data-view', view);
     root.setAttribute('data-view-reason', reason);
-    label(); route();
+    syncNavHeight(); label(); route();
     if (first) logAccess('pageview', document.title + '｜表示:' + view + '(' + reason + ')');
     return changed;
   }
