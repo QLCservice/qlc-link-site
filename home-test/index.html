@@ -316,7 +316,7 @@ html[data-view="simple"] .home-tiles .lead{grid-column:1/-1;font-size:13px;font-
 html[data-view="simple"] .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;text-decoration:none;background:#fff;border:1px solid rgba(17,33,61,.1);border-radius:16px;padding:16px 8px 14px;min-height:112px;color:var(--navy-deep);box-shadow:0 2px 6px rgba(17,33,61,.06);}
 html[data-view="simple"] .tile:active{transform:scale(.98);}
 html[data-view="simple"] .tile .ic{font-size:30px;line-height:1;}
-html[data-view="simple"] .tile .tt{font-size:14px;font-weight:700;line-height:1.4;}
+html[data-view="simple"] .tile .tt{font-size:13.5px;font-weight:700;line-height:1.45;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;}
 html[data-view="simple"] .tile small{display:block;font-size:11px;font-weight:400;color:#6b7387;margin-top:2px;}
 html[data-view="simple"] .tile.wide{grid-column:1/-1;flex-direction:row;min-height:0;gap:12px;padding:13px 14px;background:var(--navy-deep);color:var(--cream);border:none;}
 html[data-view="simple"] .tile.wide .ic{font-size:26px;}
@@ -337,6 +337,7 @@ html[data-view="simple"] .intro{order:4;padding:6px 14px 16px;}
 html[data-view="simple"] .terms{order:5;}
 html[data-view="simple"] footer{order:6;margin-top:10px;}
 /* カテゴリを開いているあいだは、トップの案内を隠して一覧に集中させる */
+html[data-view="simple"] body.cat-open .home-tiles,
 html[data-view="simple"] body.cat-open .hero,
 html[data-view="simple"] body.cat-open .intro,
 html[data-view="simple"] body.cat-open .terms{display:none;}
