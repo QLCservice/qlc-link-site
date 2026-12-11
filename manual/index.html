@@ -12,19 +12,23 @@
 :root{--ink:#2b2118;--sub:#6b5d4f;--line:#b88a5a;--bg:#f6f1e8;--card:#fff;--zone:#3a2f27;--accent:#8a5a2b;--warn:#b3402a}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.6}
+body{padding-bottom:44px}
 .wrap{max-width:1100px;margin:0 auto;padding:16px}
 h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;font-size:clamp(22px,4.6vw,34px);text-align:center;margin:18px 0 4px;letter-spacing:.04em}
 .ver{text-align:right;font-size:12px;color:var(--sub)}
 .zone{background:var(--zone);color:#fff;font-weight:700;padding:6px 14px;margin:22px 0 12px;font-size:15px}
+.zone small{font-weight:400;font-size:12.5px;opacity:.85;margin-left:10px}
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:8px}}
 .tile{display:flex;flex-direction:column;text-align:left;background:var(--card);border:1px solid var(--line);padding:10px 11px;min-height:96px;text-decoration:none;color:inherit;cursor:pointer;font:inherit;position:relative}
+.tile:hover,.vendor:hover,.chip:hover,.res:hover{background:#fbf3e6}
 .tile:active{background:#fbf3e6}
 .tile b{font-size:15px;line-height:1.35}
 .tile small{color:var(--sub);font-size:11.5px;line-height:1.45;margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .tile .cnt{position:absolute;right:8px;top:8px;font-size:11px;background:var(--accent);color:#fff;border-radius:10px;padding:0 7px}
-.tile.empty{opacity:.55}
+.tile .prep{position:absolute;right:8px;top:8px;font-size:11px;color:var(--sub);border:1px solid #cdbba3;border-radius:10px;padding:0 7px}
+.tile.empty{opacity:.6}
 .crumb{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px;margin:10px 0}
 .crumb a{color:var(--accent);text-decoration:none;font-weight:700;padding:8px 2px}
 .crumb span{color:var(--sub)}
@@ -41,7 +45,7 @@ h2{font-size:clamp(20px,4vw,26px);margin:6px 0 4px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .btn{background:var(--accent);color:#fff;border:0;padding:12px 18px;font:inherit;font-weight:700;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block}
 .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
-.viewer{width:100%;height:78vh;min-height:480px;border:1px solid var(--line);background:#fff}
+.viewer{width:100%;height:calc(100vh - 250px);min-height:520px;border:1px solid var(--line);background:#fff}
 .viewer-img{max-width:100%;border:1px solid var(--line);background:#fff}
 .msg{padding:30px 0;text-align:center;color:var(--sub)}
 .err{color:var(--warn)}
@@ -62,7 +66,35 @@ h2{font-size:clamp(20px,4vw,26px);margin:6px 0 4px}
 .pick small{display:block;color:var(--sub);font-size:12px}
 .picks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 @media(max-width:700px){.picks{grid-template-columns:1fr}}
-.sticky{position:sticky;bottom:0;background:var(--bg);padding:10px 0;border-top:1px solid var(--line);margin-top:14px}
+.sticky{position:sticky;bottom:44px;background:var(--bg);padding:10px 0;border-top:1px solid var(--line);margin-top:14px}
+/* 検索 */
+.search{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin-top:8px}
+.search input{width:100%;padding:14px 16px;font-size:18px;border:2px solid var(--line);border-radius:8px;background:#fff;font-family:inherit}
+.search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(138,90,43,.18)}
+.search .hint{font-size:12px;color:var(--sub);margin:4px 2px 0}
+.res{display:block;background:var(--card);border:1px solid var(--line);padding:12px 16px;margin-bottom:8px;text-decoration:none;color:inherit}
+.res b{font-size:17px}
+.res small{display:block;color:var(--sub);font-size:12.5px;margin-top:2px}
+.res .vs{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.res .vs a{font-size:13px;background:#efe3d0;border-radius:4px;padding:2px 9px;color:#5a4630;text-decoration:none}
+.res .vs a:hover{background:#e6d3b5}
+.res mark{background:#ffe9a8;padding:0}
+.res .tagoff{font-size:11px;color:var(--sub);border:1px solid #cdbba3;border-radius:10px;padding:0 7px;margin-left:8px;font-weight:400}
+/* 資料タブ */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px}
+.tab{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:9px 14px;font:inherit;cursor:pointer;border-radius:6px 6px 0 0}
+.tab.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+.tab small{opacity:.8;margin-left:4px}
+/* 常時ヘルプ帯 */
+.helpbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--zone);color:#fff;font-size:13px;padding:8px 14px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.helpbar a{color:#ffd9a0}
+.helpbar button{background:transparent;color:#fff;border:1px solid #fff;border-radius:14px;padding:2px 12px;font:inherit;cursor:pointer}
+.helpbox{position:fixed;right:14px;bottom:52px;z-index:21;width:min(420px,calc(100vw - 28px));background:#fff;border:2px solid var(--zone);padding:14px 16px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.helpbox h3{margin:0 0 6px;font-size:16px}
+.helpbox ol{margin:6px 0 10px;padding-left:20px}
+.helpbox li{margin:4px 0}
+.code{width:100%;font:12px/1.4 monospace;padding:8px;border:1px solid #bbb;border-radius:6px}
+@media print{.helpbar,.search,.tools,.crumb,.bar,.tabs,.helpbox{display:none!important}.viewer{height:auto}}
 [hidden]{display:none!important}
 </style>
 <script src="/track.js" defer></script>
@@ -82,12 +114,75 @@ h2{font-size:clamp(20px,4vw,26px);margin:6px 0 4px}
 
 <div id="app" class="wrap" hidden></div>
 
+<div id="help" class="helpbar" hidden>
+  <span>判断に迷ったときは「確認して、ご連絡します」とお伝えし、サービス開発室（<a href="mailto:service-kaihatsu@ql-c.co.jp">service-kaihatsu@ql-c.co.jp</a>）へ。</span>
+  <button type="button" id="helpBtn">使い方</button>
+</div>
+<div id="helpBox" class="helpbox" hidden>
+  <h3>使い方（1分）</h3>
+  <ol>
+    <li><b>探す：</b>トップの検索欄に、居住者様のお困りごと（例：「エアコン」「布団」「靴」「熱」）を入れると、候補が出ます。キーボードの「/」で、検索欄に移れます。</li>
+    <li><b>開く：</b>業者を選ぶと、まず「取次シート」（1ページの手順書）が開きます。上のタブで、元の資料も見られます。</li>
+    <li><b>見やすく：</b>「別画面で大きく開く」で拡大、「印刷」で紙にできます。</li>
+    <li><b>自分の物件用に：</b>「自分の物件のサービスを選ぶ」で、メニューを絞れます（このパソコンに記憶されます）。</li>
+  </ol>
+  <button class="btn ghost" type="button" id="helpClose" style="padding:6px 14px">閉じる（Esc）</button>
+</div>
+
 <script>
 /* ===== 設定 ===== */
 // 本番：GASをウェブアプリとしてデプロイしたURL（…/exec）をここに貼る。空のままなら、手元(localhost)でのみデモ表示。
 var API_URL = 'https://script.google.com/macros/s/AKfycbwfCOGGEQtf5PmvLX-94V7SoXWXPCV1vBUdr4M8peT5JIU8YqsTnbc_bD22K6WpP4UlCw/exec';
 
 var DEMO = !API_URL && (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.protocol === 'file:');
+
+/* ゾーンの補足（新人向け） */
+var ZONE_NOTE = {
+  '受付・販売サービス': 'フロントで直接お受けする・販売するもの',
+  '取次・紹介サービス': '提携業者へお取り次ぎ・ご紹介するもの（契約・お支払いはお客様と業者）'
+};
+
+/* 検索用の言い換え（サービスkey別）。シート側に「キーワード」列ができたら、そちらを優先して足す */
+var KW = {
+  'information': ['近所', '周辺', '病院', 'クリニック', '銀行', 'ATM', '郵便局', 'バス', '電車', 'アクセス'],
+  'reception': ['届出', '申請', '手続き', '来客', '来訪者', '訪問者', '入館'],
+  'frontshop': ['フィルター', '換気口', 'レンジフード', '販売', '購入'],
+  'facility': ['ゲストルーム', '共用', '予約', '空き状況'],
+  'loan': ['貸し出し', '借りる', '脚立', 'きゃたつ', '台車', '空気入れ', '工具', 'ドライバー'],
+  'copyfax': ['コピー', '印刷', 'プリント', 'FAX', 'ファックス', '送信', '受信'],
+  'taxi': ['タクシー', '配車', '迎車', '車呼ぶ', '空港', '駅まで'],
+  'taxi-tel': ['タクシー', '配車', '迎車', '電話'],
+  'taxi-app': ['タクシー', '配車', 'アプリ', 'GO'],
+  'parcel': ['宅配', '宅急便', 'ゆうパック', '荷物', '発送', '送る', '着払い', '元払い', 'ヤマト', '郵便'],
+  'cleaning': ['せんたく', 'ふく', '服', '衣類', 'いるい', 'クリーニング', '洗濯', 'ワイシャツ', 'Yシャツ', 'スーツ', 'コート', 'ダウン', 'しみ抜き', '染み抜き', '衣替え'],
+  'cleaning-delivery': ['ふとん', 'せんたく', 'くりーにんぐ', '宅配クリーニング', '集荷', '保管', '預かり', '衣替え', '冬物', 'まとめ出し', '布団', 'コート', 'リナビス'],
+  'shoeshine': ['くつ', '靴', 'かばん', '鞄', '靴磨き', 'くつみがき', '靴修理', 'くつ修理', '革靴', 'ヒール', 'かかと', 'ソール', '靴底', 'スニーカー', 'バッグ'],
+  'knife': ['包丁研ぎ', '包丁', 'ほうちょう', '研ぎ', 'とぎ', '切れ味', '切れない', '刃こぼれ', 'ハサミ', 'はさみ'],
+  'futon-wash': ['布団', 'ふとん', '丸洗い', '毛布', '羽毛布団', '掛け布団', '敷き布団', 'ダニ'],
+  'futon-rental': ['ふとん', '布団', '貸布団', '貸し布団', 'かしぶとん', 'レンタル布団', '来客用', 'お泊まり', '宿泊', '急な来客', '布団セット', '枕'],
+  'housecleaning': ['おそうじ', 'お掃除', 'えあこん', 'ハウスクリーニング', '掃除', 'そうじ', 'エアコン', '換気扇', 'レンジフード', '浴室', 'お風呂', 'カビ', '水回り'],
+  'housekeeping': ['家事代行', 'かじだいこう', '掃除', '料理', '作り置き', '洗濯', 'アイロン', '片付け', 'お手伝い', 'ハウスキーピング'],
+  'babysitter': ['ベビーシッター', 'シッター', '託児', '子ども', '子供', '赤ちゃん', '預かり'],
+  'organizing': ['整理収納', '片付け', 'かたづけ', '断捨離', 'クローゼット', '収納', '散らかり', '引っ越し前', '模様替え', 'お片付け'],
+  'trunkroom': ['トランクルーム', '倉庫', '預かり', '保管', '荷物', '段ボール', 'ダンボール', '衣替え', '季節物', '収納'],
+  'buyback': ['不用品', '不要品', '買取', '買い取り', '売る', '査定', 'ブランド品', '貴金属'],
+  'book-buyback': ['古本', 'ふるほん', '本', '書籍', '漫画', 'マンガ', 'CD', 'DVD', '買取'],
+  'greeting-print': ['挨拶状', 'あいさつじょう', '年賀状', '喪中', '寒中見舞い', '転居', '引越しはがき', 'はがき', 'ハガキ', '印刷'],
+  'flower': ['はな', '花', 'お花', 'フラワー', '花束', 'アレンジメント', '胡蝶蘭', 'お祝い', 'お供え', '母の日', 'ギフト'],
+  'rental': ['レンタル', '借りる', 'ベビーベッド', 'ベビーカー', 'チャイルドシート', 'イベント', 'パーティー'],
+  'rentacar': ['レンタカー', '車借りる', 'ドライブ', '旅行', '日産'],
+  'hire': ['ハイヤー', '送迎', '貸切', '運転手付き', 'VIP', '役員', '空港送迎', '羽田', '成田', 'リムジン'],
+  'moving': ['ひっこし', '引越', '引越し', '引っ越し', 'ひっこし', '転居', '退去', '入居', '見積もり', '段ボール', '単身'],
+  'water': ['みず', 'おみず', '水', 'お水', 'ウォーターサーバー', 'ミネラルウォーター', 'ボトル', '宅配水', '飲料水', '備蓄', 'ハイコム', 'プレミアムウォーター'],
+  'petsitter': ['いぬ', 'ねこ', 'ぺっと', 'ペットシッター', 'ペット', '犬', 'いぬ', '猫', 'ねこ', '散歩', 'えさやり', '留守番', '旅行中'],
+  'night-clinic': ['びょういん', 'きゅうきゅう', 'ねつ', '夜間', '救急', '往診', '急病', '発熱', '熱', '体調不良', '医者', '病院', '休日診療'],
+  'silver-care': ['シルバー', '介護', 'かいご', '高齢者', 'シニア', '見守り', '付き添い', '生活支援', 'ヘルパー', 'マッサージ'],
+  'food-delivery': ['出前', 'でまえ', 'デリバリー', 'ケータリング', '仕出し', '弁当', 'お弁当', 'オードブル'],
+  'chef': ['出張料理', '出張シェフ', 'シェフ', 'ホームパーティー', '記念日', '誕生日', 'コース料理', 'お祝い', 'ディナー'],
+  'pc-smartphone': ['パソコン', 'PC', 'スマホ', 'スマートフォン', 'iPhone', 'Wi-Fi', 'ワイファイ', 'ネット繋がらない', '設定', 'プリンター'],
+  'photo-digitize': ['写真', 'アルバム', 'データ化', 'デジタル化', 'ネガ'],
+  'carwash': ['くるま', '自動車', '洗車', 'せんしゃ', '出張洗車', '車', '駐車場', 'ワックス', 'コーティング', '手洗い', '車内清掃']
+};
 
 /* ===== 状態 ===== */
 var S = { pw: '', services: [], vendors: [], blobUrl: '' };
@@ -105,7 +200,7 @@ function api(body) {
     .then(function (r) { return r.json(); })
     .catch(function () { return { ok: false, error: 'network' }; });
 }
-var ERR = { bad_password: '合言葉が違います。', locked: '失敗が続いたため、しばらく（約10分）入力できません。', not_configured: 'まだ公開準備中です。', network: '通信できませんでした。電波の良い場所でもう一度お試しください。' };
+var ERR = { bad_password: '合言葉が違います。', locked: '失敗が続いたため、しばらく（約10分）入力できません。', not_configured: 'まだ公開準備中です。', network: '通信できませんでした。ネットワークの接続を確認して、もう一度お試しください。' };
 
 /* ===== 起動 ===== */
 function boot() {
@@ -114,7 +209,7 @@ function boot() {
   if (saved) { S.pw = saved; fetchList(true); } else showGate();
 }
 function showGate(msg) {
-  $('app').hidden = true; $('gate').hidden = false; $('gateErr').textContent = msg || '';
+  $('app').hidden = true; $('help').hidden = true; $('helpBox').hidden = true; $('gate').hidden = false; $('gateErr').textContent = msg || '';
   $('pw').value = ''; if (!('ontouchstart' in window)) $('pw').focus();
 }
 $('gateForm').addEventListener('submit', function (e) {
@@ -127,10 +222,25 @@ function fetchList(silent) {
   api({ action: 'list', pw: S.pw }).then(function (r) {
     if (!r.ok) { store('pw', null); S.pw = ''; showGate(silent && r.error === 'bad_password' ? '' : (ERR[r.error] || '読み込めませんでした。')); return; }
     store('pw', S.pw); S.services = r.services; S.vendors = r.vendors;
-    $('gate').hidden = true; $('app').hidden = false; route();
+    $('gate').hidden = true; $('app').hidden = false; $('help').hidden = false; route();
   });
 }
 window.addEventListener('hashchange', function () { if (!$('app').hidden) route(); });
+
+/* ヘルプ・キーボード */
+$('helpBtn').addEventListener('click', function () { $('helpBox').hidden = !$('helpBox').hidden; });
+$('helpClose').addEventListener('click', function () { $('helpBox').hidden = true; });
+document.addEventListener('keydown', function (e) {
+  if ($('app').hidden) return;
+  var tag = (e.target && e.target.tagName) || '';
+  if (e.key === 'Escape') {
+    if (!$('helpBox').hidden) { $('helpBox').hidden = true; return; }
+    var q = $('q'); if (q && q.value) { q.value = ''; q.dispatchEvent(new Event('input')); return; }
+    if (location.hash && location.hash !== '#/' && location.hash !== '#') { history.length > 1 ? history.back() : (location.hash = '#/'); }
+    return;
+  }
+  if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') { var q2 = $('q'); if (q2) { e.preventDefault(); q2.focus(); q2.select(); } }
+});
 
 /* ===== 画面 ===== */
 function route() {
@@ -156,6 +266,45 @@ function addRecent(svc, v) {
 }
 function vendorsOf(key) { return S.vendors.filter(function (v) { return v.svc === key; }); }
 
+/* ===== 検索 ===== */
+function norm(s) {
+  return String(s == null ? '' : s).normalize('NFKC').toLowerCase()
+    .replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); })
+    .replace(/[\s　・･\-－ー]+/g, '');
+}
+function kwOf(s) { return (KW[s.key] || []).concat(Array.isArray(s.kw) ? s.kw : (s.kw ? String(s.kw).split(/[,、\s]+/) : [])); }
+function searchAll(q) {
+  var toks = String(q).normalize('NFKC').split(/[\s　]+/).filter(Boolean).map(norm).filter(Boolean);
+  if (!toks.length) return [];
+  var sel = getSel(), out = [];
+  S.services.forEach(function (s) {
+    var vs = vendorsOf(s.key);
+    var sHay = norm([s.name, s.desc, s.zone].concat(kwOf(s)).join(' '));
+    var vHays = vs.map(function (v) { return norm(v.name + ' ' + (v.area || '')); });
+    var all = sHay + ' ' + vHays.join(' ');
+    if (!toks.every(function (t) { return all.indexOf(t) >= 0; })) return;
+    // 業者名・エリアに当たった業者（サービス名側で当たっていれば、全業者を候補に）
+    var svcHit = toks.every(function (t) { return sHay.indexOf(t) >= 0; });
+    var hit = vs.filter(function (v, i) { return toks.every(function (t) { return (sHay + ' ' + vHays[i]).indexOf(t) >= 0; }); });
+    var score = (norm(s.name).indexOf(toks[0]) === 0 ? 0 : (svcHit ? 1 : 2));
+    out.push({ s: s, vs: svcHit ? vs : hit, score: score, off: !!(sel && !s.must && sel.indexOf(s.key) < 0) });
+  });
+  out.sort(function (a, b) { return a.score - b.score || (a.off - b.off); });
+  return out;
+}
+function renderResults(q) {
+  var box = $('qres'), body = $('topbody');
+  if (!q.trim()) { box.hidden = true; box.innerHTML = ''; body.hidden = false; return; }
+  var rs = searchAll(q);
+  body.hidden = true; box.hidden = false;
+  if (!rs.length) { box.innerHTML = '<div class="msg">「' + esc(q) + '」に合うサービスは見つかりませんでした。<br>別の言い方でお試しください。判断に迷うときは、画面下のサービス開発室へ。</div>'; return; }
+  box.innerHTML = rs.map(function (r) {
+    var s = r.s;
+    return '<div class="res"><a href="#/s/' + encodeURIComponent(s.key) + '" style="text-decoration:none;color:inherit;display:block"><b>' + esc(s.name) + '</b>' + (r.off ? '<span class="tagoff">この物件では未選択</span>' : '') + '<small>' + esc(s.zone) + '　／　' + esc(s.desc) + '</small></a>' +
+      (r.vs.length ? '<div class="vs">' + r.vs.map(function (v) { return '<a href="#/s/' + encodeURIComponent(s.key) + '/' + v.id + '">' + esc(v.name) + (v.area ? '（' + esc(v.area) + '）' : '') + ' ›</a>'; }).join('') + '</div>' : '<div class="vs"><span style="font-size:12.5px;color:var(--sub)">マニュアルは準備中です</span></div>') + '</div>';
+  }).join('');
+}
+
 function top_() {
   var zones = [], map = {};
   var sel = getSel();
@@ -163,21 +312,26 @@ function top_() {
   if (!shown.length) { shown = S.services; sel = null; }
   shown.forEach(function (s) { if (!map[s.zone]) { map[s.zone] = []; zones.push(s.zone); } map[s.zone].push(s); });
   var html = '<h1>コンシェルジュ サービスメニュー</h1><div class="ver">マニュアル</div>';
+  html += '<div class="search"><input id="q" type="search" placeholder="お困りごと・サービス名・業者名で探す（例：エアコン、布団、靴、熱）" autocomplete="off" aria-label="検索"><div class="hint">キーボードの「/」でもここに移れます。Esc で消せます。</div></div><div id="qres" hidden></div><div id="topbody">';
   html += '<div class="tools"><a class="btn ghost" href="#/pick">自分の物件のサービスを選ぶ</a>' + (sel ? '<a class="btn ghost" href="#" id="showall">すべて表示にする</a>' : '') + '</div>';
   var rec = (lsGet('qlc_manual_recent') || []).filter(function (x) { return S.vendors.some(function (v) { return v.id === x.v && v.name === x.n; }); });
   if (rec.length) html += '<div class="recent"><div class="zone">最近開いた資料</div><div class="chips">' + rec.map(function (x) { return '<a class="chip" href="#/s/' + encodeURIComponent(x.s) + '/' + x.v + '">' + esc(x.n) + ' <small>' + esc(x.sn) + '</small></a>'; }).join('') + '</div></div>';
   zones.forEach(function (z) {
-    html += '<div class="zone">' + esc(z) + '</div><div class="grid">';
+    html += '<div class="zone">' + esc(z) + (ZONE_NOTE[z] ? '<small>' + esc(ZONE_NOTE[z]) + '</small>' : '') + '</div><div class="grid">';
     map[z].forEach(function (s) {
       var n = vendorsOf(s.key).length;
-      html += '<a class="tile' + (n ? '' : ' empty') + '" href="#/s/' + encodeURIComponent(s.key) + '"><b>' + esc(s.name) + '</b><small>' + esc(s.desc) + '</small>' + (n ? '<span class="cnt">' + n + '</span>' : '') + '</a>';
+      html += '<a class="tile' + (n ? '' : ' empty') + '" href="#/s/' + encodeURIComponent(s.key) + '"><b>' + esc(s.name) + '</b><small>' + esc(s.desc) + '</small>' + (n ? '<span class="cnt">' + n + '</span>' : '<span class="prep">準備中</span>') + '</a>';
     });
     html += '</div>';
   });
-  html += '<div class="foot">サービス内容・業者・料金は変更になる場合があります。<br><a href="#" id="logout" style="color:inherit">ログアウト</a></div>';
+  html += '<div class="foot">サービス内容・業者・料金は変更になる場合があります。<br><a href="#" id="logout" style="color:inherit">ログアウト</a></div></div>';
   $('app').innerHTML = html;
   $('logout').addEventListener('click', function (e) { e.preventDefault(); store('pw', null); S.pw = ''; showGate(); });
   var sa = $('showall'); if (sa) sa.addEventListener('click', function (e) { e.preventDefault(); lsSet('qlc_manual_sel', null); top_(); });
+  var q = $('q');
+  q.addEventListener('input', function () { renderResults(q.value); });
+  q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var a = document.querySelector('#qres .res a'); if (a) { location.hash = a.getAttribute('href'); } } });
+  if (!('ontouchstart' in window) && !location.hash.replace('#', '')) q.focus();
 }
 
 function pick_() {
@@ -189,6 +343,9 @@ function pick_() {
       return '<label class="pick"><input type="checkbox" value="' + esc(s.key) + '"' + (s.must || !sel || sel.indexOf(s.key) >= 0 ? ' checked' : '') + (s.must ? ' disabled' : '') + '><span><b>' + esc(s.name) + '</b>' + (s.must ? ' <small style="display:inline">（必須・常に表示）</small>' : '') + '</span></label>';
     }).join('') + '</div>';
   });
+  html += '<div class="zone">この設定を控える・別のパソコンへ移す</div><p class="lead">下のコードを控えておくと、パソコンの交換やブラウザの初期化のあとでも、貼り付けるだけで同じ設定に戻せます。</p>' +
+    '<textarea id="pcode" class="code" rows="2" readonly></textarea><div class="bar"><button class="btn ghost" id="pcopy" type="button">コードをコピー</button></div>' +
+    '<input id="pin" class="code" placeholder="控えておいたコードを、ここに貼り付け" autocomplete="off"><div class="bar"><button class="btn ghost" id="prestore" type="button">このコードの設定にする</button><span id="pmsg" class="lead" style="align-self:center;margin:0"></span></div>';
   html += '<div class="bar sticky"><button class="btn" id="psave">保存してメニューへ</button><button class="btn ghost" id="pall">すべてにチェック</button><button class="btn ghost" id="pnone">すべて外す</button></div>';
   $('app').innerHTML = html;
   var boxes = function () { return [].slice.call(document.querySelectorAll('.pick input:not(:disabled)')); };
@@ -198,12 +355,31 @@ function pick_() {
     var on = boxes().filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
     lsSet('qlc_manual_sel', on.length < boxes().length ? (S.services.filter(function (x) { return x.must; }).map(function (x) { return x.key; }).concat(on)) : null); location.hash = '#/';
   });
+  // 設定コード（保存済みの設定のコード化）
+  function makeCode() { try { return btoa(unescape(encodeURIComponent(JSON.stringify({ v: 1, sel: getSel() })))); } catch (e) { return ''; } }
+  $('pcode').value = makeCode();
+  $('pcopy').addEventListener('click', function () {
+    var t = $('pcode'); t.select();
+    var done = function () { $('pmsg').textContent = 'コピーしました。'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(done, function () { try { document.execCommand('copy'); done(); } catch (e) {} });
+    else { try { document.execCommand('copy'); done(); } catch (e) {} }
+  });
+  $('prestore').addEventListener('click', function () {
+    var m = $('pmsg');
+    try {
+      var o = JSON.parse(decodeURIComponent(escape(atob($('pin').value.trim()))));
+      if (!o || o.v !== 1) throw 0;
+      var keys = S.services.map(function (s) { return s.key; });
+      var sel2 = Array.isArray(o.sel) ? o.sel.filter(function (k) { return keys.indexOf(k) >= 0; }) : null;
+      lsSet('qlc_manual_sel', sel2 && sel2.length ? sel2 : null); m.textContent = '設定を読み込みました。'; setTimeout(function () { location.hash = '#/'; route(); }, 500);
+    } catch (e) { m.textContent = 'このコードは読み込めませんでした。コピーし直してお試しください。'; }
+  });
 }
 
 function vendorList(svc) {
   var vs = vendorsOf(svc.key);
   var html = crumb(svc) + '<h2>' + esc(svc.name) + '</h2><p class="lead">業者・エリアを選ぶと、マニュアルが開きます。</p><div class="list">';
-  if (!vs.length) html += '<div class="msg">まだマニュアルが登録されていません。</div>';
+  if (!vs.length) html += '<div class="msg">まだマニュアルが登録されていません。判断に迷うときは、サービス開発室へご連絡ください。</div>';
   vs.forEach(function (v) {
     html += '<a class="vendor' + (v.hasManual ? '' : ' nomanual') + '" href="#/s/' + encodeURIComponent(svc.key) + '/' + v.id + '"><span><span class="n">' + esc(v.name) + '</span><br>' + (v.area ? '<span class="a">' + esc(v.area) + '</span>' : '') + '</span><span class="go">' + (v.hasManual ? 'マニュアル ›' : (v.detail ? 'サービス詳細 ›' : '補足を見る ›')) + '</span></a>';
   });
@@ -216,13 +392,17 @@ function crumb(svc, vendor) {
   return s + '</div>';
 }
 
+/* 資料の並び：「取次シート」を先頭に */
+function isSheet(f) { return /取次シート/.test(f.name); }
+function tabLabel(f) { var n = f.name.replace(/\.[A-Za-z0-9]{2,4}$/, ''); return isSheet(f) ? '取次シート' : n.replace(/^サービス取次(ぎ)?マニュアル_?/, '元資料：'); }
+
 function viewer(svc, vid) {
   var v = S.vendors.filter(function (x) { return x.id === vid; })[0];
   if (!v) return vendorList(svc);
   addRecent(svc, v);
   var head = crumb(svc, v) + '<h2>' + esc(v.name) + '</h2><p class="lead">' + esc(svc.name) + (v.area ? '　／　' + esc(v.area) : '') + (v.updated ? '　／　更新 ' + esc(v.updated) : '') + '</p>' + (v.note ? '<div class="note">' + esc(v.note) + '</div>' : '');
   if (v.detail && /^https:\/\//.test(v.detail)) head += '<div class="bar"><a class="btn" href="' + esc(v.detail) + '" target="_blank" rel="noopener noreferrer">サービスの詳細ページを開く</a></div>';
-  if (!v.hasManual) { $('app').innerHTML = head + (v.detail ? '' : '<div class="msg">この業者のマニュアルは準備中です。</div>'); return; }
+  if (!v.hasManual) { $('app').innerHTML = head + (v.detail ? '' : '<div class="msg">この業者のマニュアルは準備中です。判断に迷うときは、サービス開発室へご連絡ください。</div>'); return; }
   $('app').innerHTML = head + '<div id="vbody" class="msg">マニュアルを読み込んでいます…</div>';
   var stale = function () { return location.hash.indexOf('/' + vid) < 0; }; // 読み込み中に画面移動した
   var fail = function (r) {
@@ -231,9 +411,14 @@ function viewer(svc, vid) {
     box.className = 'msg err';
     box.textContent = r.error === 'too_large' ? 'ファイルが大きいため、ここでは表示できません。管理者に連絡してください。' : (ERR[r.error] || 'マニュアルを読み込めませんでした。');
   };
-  var openFile = function (fid, name, back) {
+  var files = [];
+  var tabsHtml = function (cur) {
+    if (files.length < 2) return '';
+    return '<div class="tabs" role="tablist">' + files.map(function (f, i) { return '<button type="button" class="tab' + (f.id === cur ? ' on' : '') + '" data-i="' + i + '" role="tab">' + esc(tabLabel(f)) + (f.updated ? '<small>' + esc(f.updated) + '</small>' : '') + '</button>'; }).join('') + '</div>';
+  };
+  var openFile = function (fid, name) {
     var box = $('vbody'); if (!box) return;
-    box.className = 'msg'; box.textContent = 'マニュアルを読み込んでいます…';
+    box.className = 'msg'; box.innerHTML = tabsHtml(fid) + '<div style="padding:20px 0">マニュアルを読み込んでいます…</div>'; bindTabs();
     api({ action: 'file', pw: S.pw, vid: vid, fid: fid }).then(function (r) {
       if (stale()) return;
       if (!r.ok) return fail(r);
@@ -242,32 +427,25 @@ function viewer(svc, vid) {
       for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
       var blob = new Blob([arr], { type: r.mime }); S.blobUrl = URL.createObjectURL(blob);
       var isImg = /^image\//.test(r.mime), isPdf = r.mime === 'application/pdf';
-      var out = '<div class="bar">' + (back ? '<a class="btn ghost" href="#" id="vback">‹ 資料の一覧</a>' : '') + '<a class="btn" href="' + S.blobUrl + '" target="_blank" rel="noopener">別画面で大きく開く</a><a class="btn ghost" href="' + S.blobUrl + '" download="' + esc(r.name.replace(/\.(pdf)?$/i, '') + (isPdf && !/\.pdf$/i.test(r.name) ? '.pdf' : '')) + '">保存</a></div>';
+      var out = tabsHtml(fid) + '<div class="bar"><a class="btn" href="' + S.blobUrl + '" target="_blank" rel="noopener">別画面で大きく開く</a>' + (isPdf ? '<button type="button" class="btn ghost" id="vprint">印刷</button>' : '') + '<a class="btn ghost" href="' + S.blobUrl + '" download="' + esc(r.name.replace(/\.(pdf)?$/i, '') + (isPdf && !/\.pdf$/i.test(r.name) ? '.pdf' : '')) + '">保存</a></div>';
       if (isImg) out += '<img class="viewer-img" alt="' + esc(v.name) + 'のマニュアル" src="' + S.blobUrl + '">';
-      else if (isPdf) out += '<iframe class="viewer" title="' + esc(r.name) + '" src="' + S.blobUrl + '"></iframe><p class="lead" style="margin-top:8px">スマホで全ページが表示されないときは「別画面で大きく開く」を押してください。</p>';
+      else if (isPdf) out += '<iframe class="viewer" id="vframe" title="' + esc(r.name) + '" src="' + S.blobUrl + '#view=FitH&navpanes=0"></iframe>';
       else out += '<div class="msg">この形式はここでは表示できません。「保存」から開いてください。</div>';
-      box.className = ''; box.innerHTML = out;
-      var bk = $('vback'); if (bk) bk.addEventListener('click', function (e) { e.preventDefault(); revoke(); showList(); });
+      box.className = ''; box.innerHTML = out; bindTabs();
+      var pr = $('vprint'); if (pr) pr.addEventListener('click', function () { var fr = $('vframe'); try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (e) { window.open(S.blobUrl, '_blank'); } });
     });
   };
-  var files = [];
-  var showList = function () {
-    var box = $('vbody'); if (!box) return;
-    box.className = '';
-    box.innerHTML = '<p class="lead">開く資料を選んでください。</p><div class="list">' + files.map(function (f, i) {
-      return '<a class="vendor" href="#" data-i="' + i + '"><span><span class="n">' + esc(f.name.replace(/\.[A-Za-z0-9]{2,4}$/, '')) + '</span>' + (f.updated ? '<br><span class="a">更新 ' + esc(f.updated) + '</span>' : '') + '</span><span class="go">開く ›</span></a>';
-    }).join('') + '</div>';
-    Array.prototype.forEach.call(box.querySelectorAll('a[data-i]'), function (a) {
-      a.addEventListener('click', function (e) { e.preventDefault(); var f = files[Number(a.getAttribute('data-i'))]; openFile(f.id, f.name, true); });
+  var bindTabs = function () {
+    Array.prototype.forEach.call(document.querySelectorAll('#vbody .tab'), function (b) {
+      b.addEventListener('click', function () { var f = files[Number(b.getAttribute('data-i'))]; openFile(f.id, f.name); });
     });
   };
   api({ action: 'files', pw: S.pw, vid: vid }).then(function (r) {
     if (stale()) return;
     if (!r.ok) return fail(r);
-    files = r.files || [];
-    if (!files.length) { if (r.legacy) return openFile('', '', false); var b = $('vbody'); if (b) { b.className = 'msg'; b.textContent = 'この業者のマニュアルは準備中です。'; } return; }
-    if (files.length === 1 && !r.legacy) return openFile(files[0].id, files[0].name, false);
-    showList();
+    files = (r.files || []).slice().sort(function (a, b) { return (isSheet(a) ? 0 : 1) - (isSheet(b) ? 0 : 1) || (a.name < b.name ? -1 : 1); });
+    if (!files.length) { if (r.legacy) return openFile('', ''); var b = $('vbody'); if (b) { b.className = 'msg'; b.textContent = 'この業者のマニュアルは準備中です。'; } return; }
+    openFile(files[0].id, files[0].name);   // 取次シートがあれば、それを最初に開く
   });
 }
 function revoke() { if (S.blobUrl) { URL.revokeObjectURL(S.blobUrl); S.blobUrl = ''; } }
@@ -276,6 +454,7 @@ function revoke() { if (S.blobUrl) { URL.revokeObjectURL(S.blobUrl); S.blobUrl =
 function demoApi(b) {
   if (b.pw !== 'demo') return { ok: false, error: 'bad_password' };
   if (b.action === 'list') return { ok: true, services: DEMO_SERVICES, vendors: DEMO_VENDORS };
+  if (b.action === 'files') return { ok: true, files: [{ id: 'f2', name: 'サービス取次マニュアル_元資料.pdf', updated: '2024/11/11' }, { id: 'f1', name: 'ホリウチ_取次シート.pdf', updated: '2026/12/11' }] };
   if (b.action === 'file') {
     var pdf = '%PDF-1.1\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 120]>>endobj\ntrailer<</Root 1 0 R>>';
     return { ok: true, name: 'sample.pdf', mime: 'application/pdf', b64: btoa(pdf) };
@@ -287,12 +466,14 @@ var DEMO_SERVICES = [
   {key:'reception',zone:'受付・販売サービス',name:'レセプション',desc:'各種届出等の受付や各種応対を致します。'},
   {key:'cleaning',zone:'取次・紹介サービス',name:'クリーニング',desc:'衣類のクリーニングを承ります。'},
   {key:'shoeshine',zone:'取次・紹介サービス',name:'靴磨き・靴修理',desc:'靴磨き、靴・バッグの修理を承ります。'},
-  {key:'futon-rental',zone:'取次・紹介サービス',name:'貸し布団',desc:'貸し布団の手配・取次を致します。'}
+  {key:'futon-rental',zone:'取次・紹介サービス',name:'貸し布団',desc:'貸し布団の手配・取次を致します。'},
+  {key:'housecleaning',zone:'取次・紹介サービス',name:'ハウスクリーニング',desc:'台所、風呂場等のハウスクリーニングの専門業者をご紹介致します。'}
 ];
 var DEMO_VENDORS = [
   {id:2,svc:'cleaning',name:'ホリウチ',area:'東京23区',hasManual:true,note:'',updated:'2026/11/01'},
   {id:3,svc:'cleaning',name:'サンプルクリーニング',area:'関西',hasManual:false,note:'マニュアル準備中',updated:''},
-  {id:4,svc:'shoeshine',name:'サブリナ',area:'全国',hasManual:true,note:'送料1,100円／1回',updated:'2026/10/20'}
+  {id:4,svc:'shoeshine',name:'サブリナ',area:'全国',hasManual:true,note:'送料1,100円／1回',updated:'2026/10/20'},
+  {id:5,svc:'housecleaning',name:'シェヴ',area:'東京23区・横浜市',hasManual:true,note:'',updated:'2026/12/11'}
 ];
 
 boot();
