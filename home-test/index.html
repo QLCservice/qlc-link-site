@@ -375,6 +375,13 @@ html[data-view="simple"]:not([data-detail="on"]) .card{position:relative;box-sha
 html[data-view="simple"]:not([data-detail="on"]) .card::after{content:"›";position:absolute;top:2px;right:7px;font-size:17px;font-weight:700;color:#888;}
 html[data-view="simple"] .card:active{transform:scale(.97);}
 
+/* 動詞つきの名札（スマホ型・アイコン表示のときだけ。くわしく／一覧型は元の名称） */
+.card .tv{display:none;}
+html[data-view="simple"]:not([data-detail="on"]) .card .title[data-verb] .tf{display:none;}
+html[data-view="simple"]:not([data-detail="on"]) .card .title[data-verb] .tv{display:block;}
+.card .tv .t1{display:block;font-size:12.5px;font-weight:700;line-height:1.3;color:var(--navy-deep);word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;}
+.card .tv .t2{display:block;margin-top:2px;font-size:10.5px;font-weight:400;line-height:1.3;color:#6b7080;word-break:keep-all;overflow-wrap:anywhere;}
+
 </style>
 </head>
 <body>
@@ -939,15 +946,20 @@ function backToMain(){
   }
   /* 名称は、語の切れ目（宅配｜クリーニング など）で折り返す */
   var wseg = (window.Intl && Intl.Segmenter) ? new Intl.Segmenter('ja', { granularity: 'word' }) : null;
+  /* スマホ型（アイコン表示）の名札：1行目＝動作（または名称）、2行目＝サービス名 */
+  var VERB = {"宅配クリーニング":["衣類を預ける","宅配クリーニング"],"布団クリーニング":["布団を洗う","布団クリーニング"],"靴磨き・靴修理":["靴を磨く・直す","靴磨き・靴修理"],"包丁研ぎサービス":["包丁を研ぐ","包丁研ぎ"],"出張洗車":["車を洗う","出張洗車"],"家事代行":["家事を頼む","家事代行"],"ハウスクリーニング":["家を掃除する","ハウスクリーニング"],"出張料理":["家で料理を頼む","出張料理"],"ベビーシッター":["ベビーシッター","お子様のお世話"],"シニアケア":["シニアケア","暮らし・介護の支援"],"ペットケア":["ペットケア","シッター・ホテル"],"夜間の救急・医療相談":["夜間・救急相談","医療相談窓口"],"パソコン・ネット訪問サポート":["PCを直す","PC・ネット訪問"],"スマホ・タブレット宅配修理":["スマホを直す","宅配修理"],"住まいのデジタルサポート":["機器を設定する","住まいのデジタル"],"タクシー手配":["タクシーを呼ぶ","手配・配車"],"ハイヤー":["ハイヤー","運転手付きの車"],"レンタカー":["車を借りる","レンタカー"],"お水の宅配":["お水の宅配","サーバー宅配"],"フラワーデリバリー":["お花を贈る","フラワー宅配"],"各種レンタル":["用品を借りる","ベビー・イベント用品"],"布団レンタル":["布団を借りる","布団レンタル"],"宅配便の集荷連絡先":["荷物を送る","宅配便の集荷"],"不用品の宅配買取":["不用品を売る","宅配買取"],"本の買取・リユース":["本を売る","本の買取"],"整理収納・おかたづけ":["部屋を片づける","整理収納"],"宅配トランクルーム":["荷物を預ける","トランクルーム"],"ライフオーガナイズ":["暮らしを整える","ライフオーガナイズ"],"おもいで写真デジタイズ":["写真をデータ化","おもいで写真"],"お引越し案内":["お引越し","業者のご案内"],"はがき印刷":["はがきを作る","はがき印刷"]};
   if (wseg) {
     Array.prototype.forEach.call(document.querySelectorAll('.card .title'), function (el) {
       var t = el.textContent, parts = [];
+      var vb = VERB[t];
       Array.from(wseg.segment(t), function (s) { return s.segment; }).forEach(function (p) {
         if (parts.length && /^[・、。）」]/.test(p)) parts[parts.length - 1] += p;   // 行頭に「・」を置かない
         else parts.push(p);
       });
       el.textContent = '';
-      parts.forEach(function (p, i) { if (i) el.appendChild(document.createElement('wbr')); el.appendChild(document.createTextNode(p)); });
+      var tf = document.createElement('span'); tf.className = 'tf'; el.appendChild(tf);
+      parts.forEach(function (p, i) { if (i) tf.appendChild(document.createElement('wbr')); tf.appendChild(document.createTextNode(p)); });
+      if (vb) { var tv = document.createElement('span'); tv.className = 'tv'; var b1 = document.createElement('b'); b1.className = 't1'; b1.textContent = vb[0]; var s2 = document.createElement('span'); s2.className = 't2'; s2.textContent = vb[1]; tv.appendChild(b1); tv.appendChild(s2); el.appendChild(tv); el.setAttribute('data-verb', '1'); }
     });
   }
   var icons = Array.prototype.slice.call(document.querySelectorAll('.card .icon'));
@@ -999,7 +1011,7 @@ function backToMain(){
     '<div class="seg" role="group" aria-label="表示のしかた"><span>表示：</span>' +
     '<button type="button" data-d="off" aria-pressed="true">アイコン</button>' +
     '<button type="button" data-d="on" aria-pressed="false">くわしく</button></div>' +
-    '<p class="mcap">気になるサービスを押すと、くわしい案内が開きます</p>';
+    '<p class="mcap">押すと、くわしい案内が開きます。押しただけで申し込みにはなりません</p>';
   mbar.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.hasAttribute('data-q')) {
