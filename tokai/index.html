@@ -620,6 +620,7 @@ Object.keys(DATA).forEach(key => {
   group.items.forEach(item => {
     const a = document.createElement('a');
     a.className = 'card';
+    a.dataset.slug = item.slug;
     a.href = item.external_url || (BASE + item.slug + '.html');
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
@@ -722,7 +723,7 @@ function selectGroup(key){
 function showDetail(key, item){
   setTimeout(() => {
     const soonNote = item.soon ? `<br><span style="color:var(--brass-light);font-size:11.5px;">※現在サービス開発中です。公開まで今しばらくお待ちください。</span>` : '';
-    addMsg(`<strong>【${item.title}】</strong><br>${item.desc}。${soonNote}<br><a class="qa-link" href="${item.external_url || (BASE + item.slug + '.html')}" target="_blank" rel="noopener noreferrer">➔ ${item.title}専用ページを見る</a>`);
+    addMsg(`<strong>【${item.title}】</strong><br>${item.desc}。${soonNote}${window.qlcAreaNote ? window.qlcAreaNote(item.slug) : ''}<br><a class="qa-link" href="${item.external_url || (BASE + item.slug + '.html')}" target="_blank" rel="noopener noreferrer">➔ ${item.title}専用ページを見る</a>`);
     const optDiv = document.createElement('div');
     optDiv.className = 'qa-options';
     const back = document.createElement('button');
@@ -808,5 +809,6 @@ function backToMain(){
 </script>
 
 <script src="/text-size.js"></script>
+<script src="/area-badges.js" defer></script>
 </body>
 </html>
