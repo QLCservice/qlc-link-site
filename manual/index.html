@@ -32,6 +32,8 @@ h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;font-siz
 .crumb{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:14px;margin:10px 0}
 .crumb a{color:var(--accent);text-decoration:none;font-weight:700;padding:8px 2px}
 .crumb span{color:var(--sub)}
+.navbtns{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
+.navbtns .btn{padding:10px 18px}
 h2{font-size:clamp(20px,4vw,26px);margin:6px 0 4px}
 .lead{color:var(--sub);font-size:14px;margin:0 0 14px}
 .list{display:grid;gap:10px}
@@ -94,7 +96,7 @@ h2{font-size:clamp(20px,4vw,26px);margin:6px 0 4px}
 .helpbox ol{margin:6px 0 10px;padding-left:20px}
 .helpbox li{margin:4px 0}
 .code{width:100%;font:12px/1.4 monospace;padding:8px;border:1px solid #bbb;border-radius:6px}
-@media print{.helpbar,.search,.tools,.crumb,.bar,.tabs,.helpbox{display:none!important}.viewer{height:auto}}
+@media print{.helpbar,.search,.tools,.crumb,.navbtns,.bar,.tabs,.helpbox{display:none!important}.viewer{height:auto}}
 [hidden]{display:none!important}
 </style>
 <script src="/track.js" defer></script>
@@ -337,7 +339,7 @@ function top_() {
 function pick_() {
   var sel = getSel(), zones = [], map = {};
   S.services.forEach(function (s) { if (!map[s.zone]) { map[s.zone] = []; zones.push(s.zone); } map[s.zone].push(s); });
-  var html = '<div class="crumb"><a href="#/">メニュー</a><span>›</span><span>自分の物件のサービスを選ぶ</span></div><h2>自分の物件のサービスを選ぶ</h2><p class="lead">この物件で取り扱うサービスにチェックを入れて「保存」を押すと、メニューにそのサービスだけが出ます。この端末（このパソコンのこのブラウザ）にだけ記憶され、いつでも変えられます。</p>';
+  var html = navButtons('') + '<div class="crumb"><a href="#/">メニュー</a><span>›</span><span>自分の物件のサービスを選ぶ</span></div><h2>自分の物件のサービスを選ぶ</h2><p class="lead">この物件で取り扱うサービスにチェックを入れて「保存」を押すと、メニューにそのサービスだけが出ます。この端末（このパソコンのこのブラウザ）にだけ記憶され、いつでも変えられます。</p>';
   zones.forEach(function (z) {
     html += '<div class="zone">' + esc(z) + '</div><div class="picks">' + map[z].map(function (s) {
       return '<label class="pick"><input type="checkbox" value="' + esc(s.key) + '"' + (s.must || !sel || sel.indexOf(s.key) >= 0 ? ' checked' : '') + (s.must ? ' disabled' : '') + '><span><b>' + esc(s.name) + '</b>' + (s.must ? ' <small style="display:inline">（必須・常に表示）</small>' : '') + '</span></label>';
@@ -386,8 +388,13 @@ function vendorList(svc) {
   $('app').innerHTML = html + '</div>';
 }
 
+/* 「戻る」は1つ上の画面へ（直接開いた場合でもサイトの外に出ないように、履歴は使わない） */
+function navButtons(back) {
+  return '<div class="navbtns">' + (back ? '<a class="btn ghost" href="' + back + '">← 戻る</a>' : '') + '<a class="btn ghost" href="#/">ホームに戻る</a></div>';
+}
+
 function crumb(svc, vendor) {
-  var s = '<div class="crumb"><a href="#/">メニュー</a><span>›</span>';
+  var s = navButtons(vendor ? '#/s/' + encodeURIComponent(svc.key) : '') + '<div class="crumb"><a href="#/">メニュー</a><span>›</span>';
   s += vendor ? '<a href="#/s/' + encodeURIComponent(svc.key) + '">' + esc(svc.name) + '</a><span>›</span><span>' + esc(vendor.name) + '</span>' : '<span>' + esc(svc.name) + '</span>';
   return s + '</div>';
 }
