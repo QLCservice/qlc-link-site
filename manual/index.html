@@ -301,7 +301,7 @@ function renderResults(q) {
   box.innerHTML = rs.map(function (r) {
     var s = r.s;
     return '<div class="res"><a href="#/s/' + encodeURIComponent(s.key) + '" style="text-decoration:none;color:inherit;display:block"><b>' + esc(s.name) + '</b>' + (r.off ? '<span class="tagoff">この物件では未選択</span>' : '') + '<small>' + esc(s.zone) + '　／　' + esc(s.desc) + '</small></a>' +
-      (r.vs.length ? '<div class="vs">' + r.vs.map(function (v) { return '<a href="#/s/' + encodeURIComponent(s.key) + '/' + v.id + '">' + esc(v.name) + (v.area ? '（' + esc(v.area) + '）' : '') + ' ›</a>'; }).join('') + '</div>' : '<div class="vs"><span style="font-size:12.5px;color:var(--sub)">マニュアルは準備中です</span></div>') + '</div>';
+      (r.vs.length ? '<div class="vs">' + r.vs.map(function (v) { return '<a href="#/s/' + encodeURIComponent(s.key) + '/' + v.id + '">' + esc(v.name) + (v.area ? '（' + esc(v.area) + '）' : '') + ' ›</a>'; }).join('') + '</div>' : '<div class="vs"><span style="font-size:12.5px;color:var(--sub)">物件ごとに異なります</span></div>') + '</div>';
   }).join('');
 }
 
@@ -320,7 +320,7 @@ function top_() {
     html += '<div class="zone">' + esc(z) + (ZONE_NOTE[z] ? '<small>' + esc(ZONE_NOTE[z]) + '</small>' : '') + '</div><div class="grid">';
     map[z].forEach(function (s) {
       var n = vendorsOf(s.key).length;
-      html += '<a class="tile' + (n ? '' : ' empty') + '" href="#/s/' + encodeURIComponent(s.key) + '"><b>' + esc(s.name) + '</b><small>' + esc(s.desc) + '</small>' + (n ? '<span class="cnt">' + n + '</span>' : '<span class="prep">準備中</span>') + '</a>';
+      html += '<a class="tile' + (n ? '' : ' empty') + '" href="#/s/' + encodeURIComponent(s.key) + '"><b>' + esc(s.name) + '</b><small>' + esc(s.desc) + '</small>' + (n ? '<span class="cnt">' + n + '</span>' : '<span class="prep">物件ごと</span>') + '</a>';
     });
     html += '</div>';
   });
@@ -379,7 +379,7 @@ function pick_() {
 function vendorList(svc) {
   var vs = vendorsOf(svc.key);
   var html = crumb(svc) + '<h2>' + esc(svc.name) + '</h2><p class="lead">業者・エリアを選ぶと、マニュアルが開きます。</p><div class="list">';
-  if (!vs.length) html += '<div class="msg">まだマニュアルが登録されていません。判断に迷うときは、サービス開発室へご連絡ください。</div>';
+  if (!vs.length) html += '<div class="msg">このサービスは物件ごとに異なります。各物件の資料をご確認ください。判断に迷うときは、サービス開発室へご連絡ください。</div>';
   vs.forEach(function (v) {
     html += '<a class="vendor' + (v.hasManual ? '' : ' nomanual') + '" href="#/s/' + encodeURIComponent(svc.key) + '/' + v.id + '"><span><span class="n">' + esc(v.name) + '</span><br>' + (v.area ? '<span class="a">' + esc(v.area) + '</span>' : '') + '</span><span class="go">' + (v.hasManual ? 'マニュアル ›' : (v.detail ? 'サービス詳細 ›' : '補足を見る ›')) + '</span></a>';
   });
