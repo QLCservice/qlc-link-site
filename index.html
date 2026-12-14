@@ -102,10 +102,24 @@
     color:#DCE2EE;
   }
   .hero p.hero-note{
-    margin:-6px auto 14px;
-    font-size:calc(11.5px * var(--text-scale));
-    line-height:1.65;
-    color:#AEB9CF;
+    margin:4px auto 16px;
+    padding:12px 14px 13px;
+    background:#FFF4D6;
+    border:2px solid var(--brass);
+    border-radius:10px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.28);
+    font-size:calc(13px * var(--text-scale));
+    line-height:1.75;
+    color:var(--ink);
+    text-align:left;
+  }
+  .hero p.hero-note strong{
+    display:block;
+    margin-bottom:4px;
+    font-size:calc(16px * var(--text-scale));
+    line-height:1.55;
+    text-align:center;
+    color:#9A2B12;
   }
   .nameplate{
     display:inline-block;
@@ -307,9 +321,9 @@
 
 <section class="hero">
   <h1>暮らしの中で、ちょっと助かる。<br>そんなサービスを集めました。</h1>
-  <p>アイコンをタップ（クリック）してお進みください。メニューにないサービスや、その他ご要望は、下のコンシェルジュの「お問い合わせ」メニューよりご連絡ください。</p>
-  <p class="hero-note" id="heroNote">全国版のため、お住まいのエリアによっては、ご利用いただけないサービスがあります。ご利用の前に、各事業者のサイトやお問い合わせ先で、対応エリアをご確認ください。</p>
+  <p class="hero-note" id="heroNote"><strong>⚠️ ご利用の前に<br>対応エリアをご確認ください</strong>全国版のため、お住まいのエリアによっては、ご利用いただけないサービスがあります。各事業者のサイトやお問い合わせ先で、ご確認ください。</p>
   <script>/* 全国版のみ表示。地域版（親のindex.htmlから自動生成されるため、ここで除く） */(function(){var f=(location.pathname||'').split('/').filter(Boolean)[0]||'';if(['kanto','kansai','tokai','west'].indexOf(f)>=0){var e=document.getElementById('heroNote');if(e&&e.parentNode)e.parentNode.removeChild(e);}})();</script>
+  <p>アイコンをタップ（クリック）してお進みください。メニューにないサービスや、その他ご要望は、下のコンシェルジュの「お問い合わせ」メニューよりご連絡ください。</p>
   <a class="nameplate" href="#qaLog">CONCIERGE</a>
 </section>
 
