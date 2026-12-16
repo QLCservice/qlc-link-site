@@ -709,6 +709,17 @@
   var R = document.documentElement, V = {'#p-campaign':1,'#p-qa':1,'#p-contact':1,'#p-battery':1,'#others':1};
   function sync(){ var on = !!V[location.hash]; R.classList.toggle('os-sub', on); window.scrollTo(0, 0); }
   window.addEventListener('hashchange', sync); sync();
+  // 「閉じる」は履歴を増やさない（閉じたあと、スマホの「戻る」で同じ画面が開き直さないように）
+  window.addEventListener('hashchange', function(e){
+    var from = ''; try { from = new URL(e.oldURL).hash; } catch (x) {}
+    if (V[location.hash] && !V[from]) history.replaceState({osIn:1}, '');
+  });
+  document.addEventListener('click', function(e){
+    var c = e.target.closest && e.target.closest('a.tp-close, a.tp-close-btm');
+    if (!c || !V[location.hash]) return;
+    e.preventDefault();
+    if (history.state && history.state.osIn) history.back(); else location.replace('#top-menu');
+  });
   document.addEventListener('click', function(e){
     var t = e.target.closest && e.target.closest('.pt-tile'); if (!t) return;
     var i = +t.getAttribute('data-i');
