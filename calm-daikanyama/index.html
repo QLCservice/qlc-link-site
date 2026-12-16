@@ -261,20 +261,48 @@
 
 <!-- ===== TOP-MENU START（キャンペーン／よくあるご質問／お問い合わせ。画面の最上部）===== -->
 <main class="topmain">
-<nav class="toptiles" id="top-menu" aria-label="お知らせ・ご質問・お問い合わせ">
+<div class="os-home" id="top-menu">
   <a class="tile tile-camp" id="tileCamp" href="#p-campaign">
-    <span class="t-ico"><svg class="qico ce" aria-hidden="true" focusable="false"><use href="/assets/icons-color.svg#ce-megaphone"/></svg></span>
-    <span class="t-txt"><b>お知らせ<span class="t-new" id="campNew" hidden>NEW</span></b><small id="campTease">最新のお知らせを見る</small></span>
+    <span class="t-ico">📢</span>
+    <span class="t-txt"><b>お知らせを見る<span class="t-new" id="campNew" hidden>NEW</span></b><small id="campTease">最新のお知らせを見る</small></span>
     <span class="t-badge" id="campBadge" hidden></span>
   </a>
-  <a class="tile" href="#p-qa"><span class="t-ico"><svg class="qico ce" aria-hidden="true" focusable="false"><use href="/assets/icons-color.svg#ce-balloon"/></svg></span><span class="t-txt"><b>よくあるご質問</b><small>お住まいのご案内</small></span></a>
-  <a class="tile" href="#p-contact"><span class="t-ico"><svg class="qico ce" aria-hidden="true" focusable="false"><use href="/assets/icons-color.svg#ce-envelope"/></svg></span><span class="t-txt"><b>お問い合わせ</b><small>コンシェルジュへ</small></span></a>
-</nav>
-<a class="callbar" id="callFront" href="tel:0334611001">
-  <span class="c-ico"><svg class="qico ce" aria-hidden="true" focusable="false"><use href="/assets/icons-color.svg#ce-phonerec"/></svg></span>
-  <span class="c-txt"><b>フロントに電話する</b><small>03-3461-1001｜月〜土 9:00〜16:30（日曜定休）</small></span>
-  <span class="c-go">電話</span>
-</a>
+  <div class="ogl">フロントで承ります</div>
+  <div class="otiles">
+    <a class="otile" href="https://www.qlc-service.com/calm-daikanyama/laundry.html" data-log="クリーニング"><span class="oic">👕</span><span class="ott">衣類を預ける<span class="ovb">クリーニング</span></span></a>
+    <a class="otile" href="https://www.qlc-service.com/calm-daikanyama/laundry-storage.html" data-log="クリーニング保管サービス"><span class="oic">🧳</span><span class="ott">衣替えで預ける<span class="ovb">季節保管</span></span></a>
+    <a class="otile" href="https://www.qlc-service.com/calm-daikanyama/delivery.html" data-log="宅配便"><span class="oic">📦</span><span class="ott">荷物を送る<span class="ovb">宅配便</span></span></a>
+    <a class="otile" href="https://www.qlc-service.com/calm-daikanyama/taxi.html" data-log="タクシー手配"><span class="oic">🚕</span><span class="ott">タクシーを呼ぶ<span class="ovb">手配・配車</span></span></a>
+    <a class="otile" href="https://www.qlc-service.com/calm-daikanyama/shoeshine.html" data-log="靴磨き・靴修理"><span class="oic">👞</span><span class="ott">靴・鞄を預ける<span class="ovb">靴磨き・靴修理</span></span></a>
+    <a class="otile" href="https://www.qlc-service.com/calm-daikanyama/futon.html" data-log="布団レンタル・布団クリーニング"><span class="oic">🛏️</span><span class="ott">布団を借りる<span class="ovb">レンタル・<wbr>クリーニング</span></span></a>
+    <a class="otile" href="https://www.qlc-service.com/calm-daikanyama/bulky.html" data-log="粗大ゴミ収集代行・ゴミ券販売"><span class="oic">🗑️</span><span class="ott">粗大ゴミを出す<span class="ovb">収集予約・ゴミ券</span></span></a>
+    <a class="otile" href="https://www.qlc-service.com/calm-daikanyama/copyfax.html" data-log="コピー・FAX代行"><span class="oic">🖨️</span><span class="ott">コピーを頼む<span class="ovb">コピー・FAX</span></span></a>
+    <a class="otile" href="https://www.qlc-service.com/calm-daikanyama/supplies.html" data-log="備品貸出"><span class="oic">🧰</span><span class="ott">傘・脚立を借りる<span class="ovb">備品貸出</span></span></a>
+    <a class="otile obatt" href="#p-battery" data-log="ラクセスキー電池"><span class="oic">🔋</span><span class="ott">ラクセスキー電池<span class="ovb">自動ドアの鍵の電池をフロントで販売しています</span></span></a>
+  </div>
+  <div class="orow2">
+    <a class="osq" href="#p-qa" data-log="上部メニュー：よくあるご質問"><span>💬</span>よくある質問を見る</a>
+    <a class="osq" href="#p-contact" data-log="上部メニュー：お問い合わせ"><span>✉️</span>コンシェルジュに相談する</a>
+  </div>
+  <a class="callbar" id="callFront" href="tel:0334611001">
+    <span class="c-ico">📞</span>
+    <span class="c-txt"><b>フロントに電話する</b><small>03-3461-1001｜月〜土 9:00〜16:30（日曜定休）</small></span>
+  </a>
+  <section class="pt" aria-labelledby="ptH">
+    <h2 id="ptH">暮らしを、もっと助けるサービス</h2>
+    <p class="pt-lead">家事・パソコン・お出かけまで。QLCがご紹介する専門会社が、お手伝いします。</p>
+    <div class="pt-grid">
+      <a class="pt-tile" data-i="0" href="#others"><span class="pt-ic">🧹</span><span class="pt-tt">クリーニング・<wbr>リペア</span></a>
+      <a class="pt-tile" data-i="1" href="#others"><span class="pt-ic">🤝</span><span class="pt-tt">家事・<wbr>くらし</span></a>
+      <a class="pt-tile" data-i="2" href="#others"><span class="pt-ic">💻</span><span class="pt-tt">パソコン・<wbr>スマホ</span></a>
+      <a class="pt-tile" data-i="3" href="#others"><span class="pt-ic">🚗</span><span class="pt-tt">お出かけ・<wbr>お車</span></a>
+      <a class="pt-tile" data-i="4" href="#others"><span class="pt-ic">📦</span><span class="pt-tt">お届け・<wbr>宅配</span></a>
+      <a class="pt-tile" data-i="5" href="#others"><span class="pt-ic">♻️</span><span class="pt-tt">買取・<wbr>収納・<wbr>引越</span></a>
+    </div>
+    <p class="pt-note">※各専門会社へ直接お申込みいただくサービスです（フロントのお取次ぎではありません）。</p>
+    <a class="pt-all" href="#others">すべてのサービスを見る ›</a>
+  </section>
+</div>
 
 <section class="tpanel" id="p-campaign" aria-label="お知らせ">
   <div class="tp-head"><h2><svg class="qico ce" aria-hidden="true" focusable="false"><use href="/assets/icons-color.svg#ce-megaphone"/></svg>お知らせ</h2><a class="tp-close" href="#top-menu">閉じる ✕</a></div>
@@ -477,93 +505,14 @@
   </div>
   <div class="tp-foot"><a class="tp-close-btm" href="#top-menu">コンシェルジュへのお問い合わせを閉じる ✕</a></div>
 </section>
-</main>
-<!-- ===== TOP-MENU END ===== -->
+<section class="tpanel" id="p-battery" aria-label="ラクセスキー専用電池の販売">
+  <div class="tp-head"><h2>🔋 ラクセスキー専用電池の販売</h2><a class="tp-close" href="#top-menu">閉じる ✕</a></div>
+  <p class="obp">自動ドアの反応が悪いと感じたら、まずは電池を交換してみてください。ラクセスキー用の専用電池は、フロントでもお求めいただけます。</p>
+  <p class="obp"><strong>価格：税込270円</strong></p>
+</section>
 
-<div class="hero">
-  <div class="eyebrow">SERVICE MENU</div>
-  <h1>ご利用いただけるサービス</h1>
-  <p>「コンシェルジュ取次ぎ」はフロントにお声がけください。「提携事業者のご紹介」は、各事業者へ直接お申込みいただくサービスです。アイコンをタップしてお進みください。</p>
-</div>
-
-<main>
-
-  <div class="zone zone-front">
-    <div class="ztitle"><span><svg class="qico ce" aria-hidden="true" focusable="false"><use href="/assets/icons-color.svg#ce-office"/></svg></span>CALM代官山コンシェルジュ取次ぎサービス</div>
-    <div class="zsub">コンシェルジュカウンターにお声がけください。お預かり・お手配はフロントが承ります。</div>
-  </div>
-  <div class="grid">
-    <a class="card featured" href="https://www.qlc-service.com/calm-daikanyama/laundry.html" target="_blank">
-      <span class="badge">フロント取次ぎ</span>
-      <div class="cicon"><svg class="qico ce" aria-hidden="true" focusable="false"><use href="/assets/icons-color.svg#ce-shirt"/></svg></div>
-      <h3>クリーニング</h3>
-      <p>ホリウチランドリーがお洋服のクリーニングを承ります。フロントでお預かり・お渡し。</p>
-      <span class="cta">詳しく見る</span>
-    </a>
-    <a class="card featured" href="https://www.qlc-service.com/calm-daikanyama/laundry-storage.html" target="_blank">
-      <span class="badge">フロント取次ぎ</span>
-      <div class="cicon"><svg class="qico ce" aria-hidden="true" focusable="false"><use href="/assets/icons-color.svg#ce-shirt"/></svg></div>
-      <h3>クリーニング保管サービス</h3>
-      <p>衣替えの衣類や寝具を、クリーニングのうえ次のシーズンまでお預かりします。</p>
-      <span class="cta">詳しく見る</span>
-    </a>
-    <a class="card featured" href="https://www.qlc-service.com/calm-daikanyama/delivery.html" target="_blank">
-      <span class="badge">フロント取次ぎ</span>
-      <div class="cicon"><svg class="qico ce" aria-hidden="true" focusable="false"><use href="/assets/icons-color.svg#ce-package"/></svg></div>
-      <h3>宅配便</h3>
-      <p>発送物をお預かりし、ヤマト運輸の集荷をお取次ぎいたします。ご自身での依頼も可能です。</p>
-      <span class="cta">詳しく見る</span>
-    </a>
-    <a class="card featured" href="https://www.qlc-service.com/calm-daikanyama/taxi.html" target="_blank">
-      <span class="badge">フロント取次ぎ</span>
-      <div class="cicon"><svg class="qico ce" aria-hidden="true" focusable="false"><use href="/assets/icons-color.svg#ce-taxi"/></svg></div>
-      <h3>タクシー手配</h3>
-      <p>フロントを通して手配すれば、ドライバーがエントランスを迷う心配がありません。<br><span style="font-size:11px;color:#8A5A1A;">※ご予約にあたってのご案内があります。「詳しく見る」からご確認ください。</span></p>
-      <span class="cta">詳しく見る</span>
-    </a>
-    <a class="card featured" href="https://www.qlc-service.com/calm-daikanyama/shoeshine.html" target="_blank">
-      <span class="badge">フロント取次ぎ</span>
-      <div class="cicon"><svg class="qico ce" aria-hidden="true" focusable="false"><use href="/assets/icons-color.svg#ce-shoe"/></svg></div>
-      <h3>靴磨き・靴修理</h3>
-      <p>集荷・納品ともにフロントへお持ちいただくだけ。鞄の修理・クリーニングも対応可能です。</p>
-      <span class="cta">詳しく見る</span>
-    </a>
-    <a class="card featured" href="https://www.qlc-service.com/calm-daikanyama/futon.html" target="_blank">
-      <span class="badge">フロント取次ぎ</span>
-      <div class="cicon"><svg class="qico ce" aria-hidden="true" focusable="false"><use href="/assets/icons-color.svg#ce-bedspark"/></svg></div>
-      <h3>布団レンタル・布団クリーニング</h3>
-      <p>来客用のお布団を、お部屋までお届け・お引取り。お布団のクリーニングも承ります。</p>
-      <span class="cta">詳しく見る</span>
-    </a>
-    <a class="card featured" href="https://www.qlc-service.com/calm-daikanyama/bulky.html" target="_blank">
-      <span class="badge">フロント取次ぎ</span>
-      <div class="cicon"><svg class="qico ce" aria-hidden="true" focusable="false"><use href="/assets/icons-color.svg#ce-wastebasket"/></svg></div>
-      <h3>粗大ゴミ収集代行・ゴミ券販売</h3>
-      <p>粗大ゴミ収集の代行予約と、ゴミ券の販売をフロントで承ります。</p>
-      <span class="cta">詳しく見る</span>
-    </a>
-    <a class="card featured" href="https://www.qlc-service.com/calm-daikanyama/copyfax.html" target="_blank">
-      <span class="badge">フロント取次ぎ</span>
-      <div class="cicon"><svg class="qico ce" aria-hidden="true" focusable="false"><use href="/assets/icons-color.svg#ce-printer"/></svg></div>
-      <h3>コピー・FAX代行</h3>
-      <p>コピーやFAX送信が必要なときは、フロントにお申し付けください。</p>
-      <span class="cta">詳しく見る</span>
-    </a>
-    <a class="card featured" href="https://www.qlc-service.com/calm-daikanyama/supplies.html" target="_blank">
-      <span class="badge">フロント取次ぎ</span>
-      <div class="cicon"><svg class="qico ce" aria-hidden="true" focusable="false"><use href="/assets/icons-color.svg#ce-toolbox"/></svg></div>
-      <h3>備品貸出</h3>
-      <p>傘・台車・脚立のほか、自転車の空気入れや簡単な工具などをお貸出しします。</p>
-      <span class="cta">詳しく見る</span>
-    </a>
-    <div class="card featured">
-      <span class="badge">フロント取次ぎ</span>
-      <div class="cicon"><svg class="qico ce" aria-hidden="true" focusable="false"><use href="/assets/icons-color.svg#ce-key"/></svg></div>
-      <h3>ラクセスキー専用電池の販売</h3>
-      <p>自動ドアの反応が悪いと感じたら、まずは電池を交換してみてください。ラクセスキー用の専用電池は、フロントでもお求めいただけます。<br><strong>販売価格：270円（税込）</strong></p>
-    </div>
-  </div>
-
+<section class="tpanel" id="others" aria-label="提携事業者のサービス">
+  <div class="tp-head"><h2>提携事業者のサービス</h2><a class="tp-close" href="#top-menu">もどる</a></div>
   <div class="zone zone-partner">
     <div class="ztitle"><span><svg class="qico ce" aria-hidden="true" focusable="false"><use href="/assets/icons-color.svg#ce-handshake"/></svg></span>提携事業者のご紹介</div>
     <div class="zsub">以下は提携事業者によるサービスです。詳細ページから、各事業者へ直接お申込み・お問い合わせください（コンシェルジュによるお取次ぎではありません）。</div>
@@ -650,7 +599,9 @@
     </details>
   </div>
 
+</section>
 </main>
+<!-- ===== TOP-MENU END ===== -->
 
 <footer>
   株式会社クオリティライフ・コンシェルジュ｜CALM代官山専用ページ
@@ -680,8 +631,15 @@
       log('click', h3 ? h3.textContent : a.href);
     });
   });
+  document.querySelectorAll('a.otile').forEach(function(a){
+    if (a.getAttribute('href').charAt(0) !== '#') a.href = a.href + '?' + backParam;
+    a.addEventListener('click', function(){ log('click', a.getAttribute('data-log')); });
+  });
+  document.querySelectorAll('a.osq').forEach(function(a){
+    a.addEventListener('click', function(){ log('click', a.getAttribute('data-log')); });
+  });
   document.querySelectorAll('a.tile').forEach(function(a){
-    a.addEventListener('click', function(){ var b = a.querySelector('b'); log('click', '上部メニュー：' + (b ? b.textContent : '')); });
+    a.addEventListener('click', function(){ log('click', '上部メニュー：お知らせ'); });
   });
   var cf = document.getElementById('callFront'); if (cf) cf.addEventListener('click', function(){ log('click', 'フロントに電話'); });
   document.querySelectorAll('details.cat').forEach(function(d){
@@ -746,6 +704,22 @@
 })();
 </script>
 
+<script>
+(function(){
+  var R = document.documentElement, V = {'#p-campaign':1,'#p-qa':1,'#p-contact':1,'#p-battery':1,'#others':1};
+  function sync(){ var on = !!V[location.hash]; R.classList.toggle('os-sub', on); window.scrollTo(0, 0); }
+  window.addEventListener('hashchange', sync); sync();
+  document.addEventListener('click', function(e){
+    var t = e.target.closest && e.target.closest('.pt-tile'); if (!t) return;
+    var i = +t.getAttribute('data-i');
+    setTimeout(function(){
+      var d = document.querySelectorAll('#others details.cat')[i]; if (!d) return;
+      d.open = true;
+      setTimeout(function(){ try { d.scrollIntoView({block:'start'}); window.scrollBy(0, -64); } catch (x) {} }, 60);
+    }, 80);
+  });
+})();
+</script>
 <script src="/text-size.js"></script>
 <!-- ===== ICONS-COLOR (CSS) START（カラーアイコン／閉じるボタン。アイコン素材：Fluent Emoji Flat, MIT）===== -->
 <style id="icons-color">
@@ -781,6 +755,41 @@
   .tp-close-btm:active{background:#E8DEC8;}
 </style>
 <!-- ===== ICONS-COLOR (CSS) END ===== -->
+<style id="onescreen">
+  html.os-sub .os-home, html.os-sub footer{display:none;}
+  .qtop{position:relative;padding:12px 18px 10px;}
+  #qlcTextSizeToggle{position:absolute!important;top:10px!important;right:12px!important;bottom:auto!important;left:auto!important;padding:5px 12px!important;font-size:12px!important;font-weight:700!important;transform:none!important;opacity:1!important;pointer-events:auto!important;box-shadow:none!important;background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid #D8BD8A!important;z-index:30!important;}
+  .topmain{max-width:520px;padding:10px 14px calc(14px + env(safe-area-inset-bottom));}
+  .os-home{display:flex;flex-direction:column;gap:8px;}
+  .os-home .tile-camp .t-ico{font-size:26px!important;}
+  .os-home .tile-camp{min-height:0;padding:9px 12px;border:2px solid #D8BD8A;border-radius:16px;background:#fff;}
+  .ogl{font-size:13px;font-weight:700;color:#1C2B40;padding:2px 2px 0;}
+  .otiles{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(56px,auto);gap:8px;}
+  .otile{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E8E0CE;border-radius:14px;padding:6px 8px;text-decoration:none;color:#1C2B40;min-width:0;-webkit-tap-highlight-color:rgba(183,147,88,.2);}
+  .otile:active,.osq:active{background:#FBF6EC;}
+  .oic{flex:none;width:34px;height:34px;border-radius:11px;background:#F3EEE3;display:flex;align-items:center;justify-content:center;font-size:22px;}
+  .ott{min-width:0;font-size:13px;font-weight:700;line-height:1.25;}
+  .ovb{display:block;font-size:11px;font-weight:400;color:#666;margin-top:1px;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere;}
+  .obatt .ovb{color:#8a6a2f;word-break:normal;}
+  .orow2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .osq{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 6px;background:#fff;border:1px solid #E8E0CE;border-radius:16px;text-decoration:none;color:#1C2B40;font-size:13px;font-weight:700;line-height:1.4;text-align:center;}
+  .osq span{font-size:22px;}
+  .os-home .callbar{margin-top:0;min-height:0;border-radius:16px;padding:10px 14px;}
+  .os-home .callbar .c-ico{font-size:22px;}
+  .obp{font-size:14.5px;line-height:1.9;margin:0 0 12px;}
+  #others .zone-partner{margin-top:0;}
+  .pt{margin-top:14px;padding:16px 12px 14px;background:#F9F6EE;border-top:2px solid #B79358;border-radius:14px;}
+  .pt h2{margin:0 0 4px;font-size:16px;line-height:1.4;color:#1C2B40;font-weight:700;}
+  .pt .pt-lead{margin:0 0 12px;font-size:13px;line-height:1.55;color:#4A4A4A;}
+  .pt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+  @media (max-width:359px){.pt-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  .pt-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:84px;padding:10px 4px 8px;background:#fff;border:1px solid rgba(183,147,88,.4);border-radius:12px;box-shadow:0 2px 4px rgba(183,147,88,.1);text-align:center;text-decoration:none;}
+  .pt-tile::after{content:"›";position:absolute;top:2px;right:7px;font-size:16px;font-weight:700;color:#B79358;}
+  .pt-ic{font-size:24px;line-height:1;}
+  .pt-tt{font-size:12.5px;font-weight:700;line-height:1.35;color:#1C2B40;word-break:keep-all;overflow-wrap:anywhere;}
+  .pt-note{margin:10px 2px 12px;font-size:12px;line-height:1.5;color:#666;}
+  .pt-all{display:flex;align-items:center;justify-content:center;min-height:48px;background:#fff;border:1.5px solid #B79358;border-radius:10px;color:#7A5C1E;font-size:14px;font-weight:700;text-decoration:none;}
+</style>
 <script src="/area-badges.js" data-area="off" defer></script>
 </body>
 </html>
