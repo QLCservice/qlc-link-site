@@ -38,6 +38,10 @@ h2.sub:first-of-type{margin-top:4px}
 .card::after{content:"";position:absolute;right:12px;top:50%;width:8px;height:8px;border-top:2px solid var(--o);border-right:2px solid var(--o);transform:translateY(-50%) rotate(45deg)}
 .new{position:absolute;left:0;top:0;background:#ef0600;color:#fff;font-size:10px;font-weight:700;padding:0 7px;letter-spacing:.06em}
 .note{margin-top:28px;font-size:12px;color:#555;background:#f8f8f8;padding:12px 14px;letter-spacing:.02em}
+.bgs{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.bg{display:inline-block;font-size:11px;font-weight:700;line-height:1.7;padding:0 8px;border-radius:10px;letter-spacing:.02em;white-space:nowrap;margin-right:4px}
+.bg.all{background:#e8f5df;color:#2f6b12;border:1px solid #9ccf7e}.bg.part{background:#fffcd7;color:#8a4b00;border:1px solid #e0c46a}.bg.ty{background:#fff;color:#555;border:1px solid #bbb}
+.an{display:block;margin-top:3px;font-size:12px;font-weight:700;color:#a85200;line-height:1.5;letter-spacing:.02em}
+.legend{margin:0 0 6px;padding:10px 12px;background:#f8f8f8;font-size:12px;line-height:2.1;color:#555;letter-spacing:.02em}.legend .bg{margin-right:6px}
 </style><script src="/track.js" defer></script>
 </head><body>
 <div class="proto">リニューアル案（確認用）です。この画面の内容が、サービス・ショッピングの中身になります。</div>
@@ -66,8 +70,12 @@ var S=[
 ['shop','💐','フラワーデリバリー','10％OFF','オーダーメード型のお花の注文サイト',L+'flower-delivery.html'],
 ['shop','📖','雑誌定期購読「MagDeli」','ポイント3倍','3,000誌以上の雑誌を定期購読',I+'4'],
 ['shop','🥬','九州・くまもとの野菜くだもの','初回送料無料ほか','産地直送の野菜・くだもの',I+'20']];
+var AREA={"宅配クリーニング「リナビス」":["all","","配送"],"布団クリーニング":["all","","配送"],"整理収納・おかたづけ":["part","対応：首都圏の一部（東京・神奈川・埼玉・千葉）","訪問"],"スマホ・タブレットの宅配修理":["all","","配送"],"夜間の救急・往診":["part","往診は一部の都市のみ",""],"出張洗車":["part","対応：東京・神奈川・埼玉・大阪・兵庫・福岡の一部","訪問"],"ハイヤー（日の丸リムジン）":["part","対応：東京・京都・大阪・福岡などの都市部",""],"日産レンタカー":["part","対応：店舗のある地域",""],"宅配トランクルーム「宅トラ」":["all","","配送"],"トレファク引越（引越＋買取）":["all","","訪問"],"不用品の宅配買取":["all","","配送"],"ブックオフ公式オンラインストア買取":["all","","配送"],"おもいで写真デジタイズ":["all","","配送"],"フラワーデリバリー":["part","北海道・東北・九州・沖縄・離島は対象外","配送"],"雑誌定期購読「MagDeli」":["all","","配送"],"九州・くまもとの野菜くだもの":["part","配送エリアは、ご注文ページでご確認ください","配送"]};
+function bd(n){var a=AREA[n]||[];var t=a[2]?'<span class="bg ty">'+a[2]+'</span>':'';var k=a[0]=='all'?'<span class="bg all">全国対応</span>':'<span class="bg part">一部地域のみ</span>';return '<span class="bgs">'+t+k+'</span>'}
+function an(n){var a=AREA[n]||[];return a[1]?'<span class="an">'+a[1]+'</span>':''}
 var h='<div class="jump">'+G.map(function(g){return '<a href="#g-'+g[0]+'">'+g[1].replace('のお手伝い','')+'</a>'}).join('')+'</div>';
-G.forEach(function(g){h+='<h2 class="sub" id="g-'+g[0]+'">'+g[1]+'</h2><ul class="list">'+S.filter(function(s){return s[0]==g[0]}).map(function(s){return '<li><a class="card" href="'+s[5]+'" target="_blank" rel="noopener">'+(s[6]?'<span class="new">NEW</span>':'')+'<span class="ic">'+s[1]+'</span><span class="tx"><span class="nm">'+s[2]+'</span><span class="perk">'+s[3]+'</span><span class="ds">'+s[4]+'</span></span></a></li>'}).join('')+'</ul>'});
+h+='<p class="legend"><span class="bg all">全国対応</span>全国から利用できます（離島などを除く）<br><span class="bg part">一部地域のみ</span>カード内の「対応」の地域でご利用いただけます<br><span class="bg ty">訪問</span>ご自宅などに伺います　<span class="bg ty">配送</span>配送・郵送で利用できます</p>';
+G.forEach(function(g){h+='<h2 class="sub" id="g-'+g[0]+'">'+g[1]+'</h2><ul class="list">'+S.filter(function(s){return s[0]==g[0]}).map(function(s){return '<li><a class="card" href="'+s[5]+'" target="_blank" rel="noopener">'+(s[6]?'<span class="new">NEW</span>':'')+'<span class="ic">'+s[1]+'</span><span class="tx"><span class="nm">'+s[2]+'</span><span class="perk">'+s[3]+'</span><span class="ds">'+s[4]+'</span>'+bd(s[2])+an(s[2])+'</span></a></li>'}).join('')+'</ul>'});
 h+='<p class="note">ご利用とお支払いは、お客様と各事業者との直接のお取引です。特典の内容・期限・対象は、事業者の都合で変わることがあります。コードや手順は、各サービスの詳細ページでご確認ください。</p>';
 document.getElementById('box').innerHTML=h;
 </script></body></html>
